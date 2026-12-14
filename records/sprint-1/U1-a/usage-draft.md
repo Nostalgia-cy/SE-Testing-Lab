@@ -2,7 +2,7 @@
 
 ## 打开预览
 
-按 [复跑说明](README.md#复跑页面测试) 启动控制台开发服务器。默认示例地址为 `http://localhost:3001/tests/simulation-preview.html`，按启动输出调整端口。页面顶部会显示「页面预览 · 模拟数据」，预览无需登录。
+按 [复跑说明](README.md#复跑页面测试) 安装依赖，在 `records/sprint-1/U1-a/preview` 运行 `npm run dev`。浏览器打开 `http://127.0.0.1:4181/tests/simulation-preview.html`。页面顶部会显示「页面预览 · 模拟数据」，预览无需登录。
 
 ## 运行算例
 

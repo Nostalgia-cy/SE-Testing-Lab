@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test.use({
-  baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3001',
-});
+if (process.env.PLAYWRIGHT_BASE_URL) {
+  test.use({ baseURL: process.env.PLAYWRIGHT_BASE_URL });
+}
 
 const preview = '/tests/simulation-preview.html';
 
