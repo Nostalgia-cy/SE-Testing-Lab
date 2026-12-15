@@ -27,11 +27,12 @@ test('runs the fixed case and prevents repeat submissions while pending', async 
     page.getByRole('columnheader', { name: '负载率（%）' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('cell', { name: '1.021', exact: true }),
+    page.getByRole('cell', { name: '1.021000', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('cell', { name: '42.6', exact: true }),
+    page.getByRole('cell', { name: '42.6000', exact: true }),
   ).toBeVisible();
+  await expect(page.getByText('875273ae-d5c2-45b2-8d09-a69fab2749c6')).toBeVisible();
   await expect(run).toBeEnabled();
 });
 
@@ -42,7 +43,7 @@ test('clears previous results as soon as another calculation starts', async ({
   const run = page.getByRole('button', { name: '运行仿真' });
   await run.click();
   await expect(
-    page.getByRole('cell', { name: '1.021', exact: true }),
+    page.getByRole('cell', { name: '1.021000', exact: true }),
   ).toBeVisible();
 
   await run.click();

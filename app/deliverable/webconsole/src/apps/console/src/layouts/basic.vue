@@ -8,6 +8,7 @@ import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
 import { SCONNECT_DOC_URL } from '#/constants';
+import { Authority } from '#/enums';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
@@ -18,16 +19,20 @@ const accessStore = useAccessStore();
 const userStore = useUserStore();
 const authStore = useAuthStore();
 const router = useRouter();
-const roleLabel = computed(() => {
-  const role = userStore.userInfo?.roles?.[0];
-  return role ? $t(`console.authority.${role}`) : '';
-});
+const role = computed(() => userStore.userInfo?.roles?.[0]);
+const roleLabel = computed(() =>
+  role.value ? $t(`console.authority.${role.value}`) : '',
+);
+const simulationEngineer = computed(
+  () => role.value === Authority.SIMULATION_ENGINEER,
+);
+const profileMenu = computed(() => ({
+  text: $t('account.menu'),
+  icon: 'lucide:user-round',
+  handler: () => router.push('/account/profile'),
+}));
 const menus = computed(() => [
-  {
-    text: $t('account.menu'),
-    icon: 'lucide:user-round',
-    handler: () => router.push('/account/profile'),
-  },
+  ...(simulationEngineer.value ? [] : [profileMenu.value]),
   {
     text: $t('account.actions.documentation'),
     icon: 'lucide:book-open',
@@ -64,7 +69,7 @@ const handleLogout = () => authStore.logout(false);
     @clear-preferences-and-logout="handleLogout"
   >
     <template #notification>
-      <NotificationBell />
+      <NotificationBell v-if="!simulationEngineer" />
     </template>
     <template #user-dropdown>
       <UserDropdown

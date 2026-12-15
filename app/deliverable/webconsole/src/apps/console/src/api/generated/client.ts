@@ -9,6 +9,8 @@
  * The transport is deliberately the existing `requestClient`: authentication,
  * the `/api` base URL, error reporting and token refresh stay in one place.
  */
+import type { AxiosResponse } from '@vben/request';
+
 import type { OpenApiMethod, OpenApiPath, OpenApiPaths } from './paths';
 
 import { requestClient } from '#/api/request';
@@ -97,11 +99,26 @@ export function buildUrl(
 }
 
 /** One typed request. `body` is only sent for methods that accept one. */
+export function apiCall<P extends OpenApiPath, M extends OpenApiMethod>(
+  method: M,
+  path: P,
+  args: CallArgs<Operation<P, M>>,
+  options: { responseReturn: 'raw'; timeout?: number },
+): Promise<AxiosResponse<OperationResponse<Operation<P, M>>>>;
+export function apiCall<P extends OpenApiPath, M extends OpenApiMethod>(
+  method: M,
+  path: P,
+  args?: CallArgs<Operation<P, M>>,
+): Promise<OperationResponse<Operation<P, M>>>;
 export async function apiCall<P extends OpenApiPath, M extends OpenApiMethod>(
   method: M,
   path: P,
   args?: CallArgs<Operation<P, M>>,
-): Promise<OperationResponse<Operation<P, M>>> {
+  options?: { responseReturn: 'raw'; timeout?: number },
+): Promise<
+  | AxiosResponse<OperationResponse<Operation<P, M>>>
+  | OperationResponse<Operation<P, M>>
+> {
   const {
     body,
     headers,
@@ -121,7 +138,7 @@ export async function apiCall<P extends OpenApiPath, M extends OpenApiMethod>(
     signal?: AbortSignal;
     skipErrorHandler?: boolean;
   };
-  const data = await requestClient.request(buildUrl(String(path), params), {
+  return requestClient.request(buildUrl(String(path), params), {
     data: body,
     headers,
     method: method.toUpperCase(),
@@ -129,8 +146,8 @@ export async function apiCall<P extends OpenApiPath, M extends OpenApiMethod>(
     paramsSerializer,
     signal,
     skipErrorHandler,
+    ...options,
   });
-  return data as OperationResponse<Operation<P, M>>;
 }
 
 /**

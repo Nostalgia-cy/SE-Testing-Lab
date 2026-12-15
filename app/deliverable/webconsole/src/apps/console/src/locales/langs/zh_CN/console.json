@@ -5,7 +5,11 @@
     "techSupport": "技术支持",
     "wechatQr": "扫码加微信"
   },
+  "simulation": {
+    "fixedCase": "固定电网仿真"
+  },
   "authority": {
+    "SIMULATION_ENGINEER": "仿真工程师",
     "SYS_ADMIN": "系统管理员",
     "TENANT_ADMIN": "租户管理员",
     "CUSTOMER_USER": "客户"
