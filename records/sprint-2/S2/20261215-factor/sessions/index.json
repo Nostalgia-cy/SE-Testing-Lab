@@ -1,0 +1,40 @@
+[
+  {
+    "id": "2c26a908-8818-47d5-a540-b8b3100650d0",
+    "parent": "session-614243e4-6c74-44c3-8152-da245ddc5fae",
+    "role": "核对第二轮边界与倍率",
+    "preset": "requirements-analyst",
+    "end": "completed",
+    "calls": 4,
+    "name": "2c26a908-8818-47d5-a540-b8b3100650d0.md",
+    "sha256": "82cc829cdf8d03c9d3fa988ab8f4c8ea115aca87f6702ebd932f4d1da9ea941c"
+  },
+  {
+    "id": "885ee9c1-3c4f-4a63-b13f-4e701dfedd7b",
+    "parent": "session-614243e4-6c74-44c3-8152-da245ddc5fae",
+    "role": "检查有功无功及独立性",
+    "preset": "developer",
+    "end": "completed",
+    "calls": 2,
+    "name": "885ee9c1-3c4f-4a63-b13f-4e701dfedd7b.md",
+    "sha256": "23579746417fc6664aba06f4dd4d2078c438237de89dd8e1e1ba71cb75e907ea"
+  },
+  {
+    "id": "f1448ce0-367d-475b-b591-8024d194aa9a",
+    "parent": "session-614243e4-6c74-44c3-8152-da245ddc5fae",
+    "role": "执行倍率因子单元测试",
+    "preset": "test-engineer",
+    "end": "completed",
+    "calls": 1,
+    "name": "f1448ce0-367d-475b-b591-8024d194aa9a.md",
+    "sha256": "b356ea2dd343b74d18aecdddd5d6cbd1e65cc7464896e8af46afd9c9abfdf0fd"
+  },
+  {
+    "id": "session-614243e4-6c74-44c3-8152-da245ddc5fae",
+    "role": "项目经理",
+    "end": "completed",
+    "calls": 6,
+    "name": "session-614243e4-6c74-44c3-8152-da245ddc5fae.md",
+    "sha256": "80c614bd079db10432287dbdf161fa06ca6145c99f9bd7e9e0702648df4c9615"
+  }
+]

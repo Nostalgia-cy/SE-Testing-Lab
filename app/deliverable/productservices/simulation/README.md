@@ -1,4 +1,4 @@
-# Sprint 1 固定电网潮流仿真
+# 电网潮流仿真与负载倍率
 
 S1-a 提供独立算例和解析参考。S1-b 实现供 SConnect core 调用的内部 HTTP 服务。内部接口遵循 [G0 v1](../../../../docs/architecture.md)，runId 由 core 生成。
 
@@ -18,6 +18,7 @@ $env:OPENBLAS_NUM_THREADS = '1'
 & $python -m app.deliverable.productservices.simulation.case
 & $python -B -m unittest discover -s "$sim/tests/case" -v
 & $python -B -m unittest discover -s "$sim/tests/http" -v
+& $python -B -m unittest discover -s "$sim/tests/factor" -v
 & .\.tmp\simulation-env\Scripts\waitress-serve.exe --listen=127.0.0.1:8080 --threads=2 app.deliverable.productservices.simulation.service:app
 ```
 
@@ -53,7 +54,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/simulate -ContentType 
 ## G0 v1 内部 HTTP 契约
 
 - `GET /health` 返回 HTTP 200 和 `{"status":"ok"}`，检查 HTTP 服务存活。
-- `POST /simulate` 接收 `Content-Type: application/json`，请求体为 `{"caseId":"two-bus-20kv-v1"}`，最大 4096 字节。S1 只接收这一个字段。
+- `POST /simulate` 接收 `Content-Type: application/json`，请求体为 `{"caseId":"two-bus-20kv-v1"}`，最大 4096 字节。Sprint 2 支持可选 JSON 数值 `loadFactor`，默认 1.0，范围 [0.5, 1.5]。例如 `{"caseId":"two-bus-20kv-v1","loadFactor":1.5}`。有功与无功同时乘以倍率，每次重新构造网络。越界、布尔、字符串、空值及非有限值返回 400 INVALID_INPUT。
 - 成功返回 HTTP 200。下例中的数值已经舍入，实际接口保留计算精度。
 
 ```json
