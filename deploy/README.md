@@ -4,7 +4,7 @@
 
 ## 同学首次使用
 
-准备Git、Docker Desktop（Linux容器）、Python3.10+、PowerShell7（pwsh）。不要求本机装JDK25/Maven。Docker当前实测分配约15GB内存；Kafka三节点和Cassandra占用较大，先保证Docker资源充足。
+准备 Git、Docker Desktop（Linux 容器）、Python 3.10+、PowerShell 7（pwsh）。不要求本机装 JDK 25 或 Maven。用 `docker info --format '{{.MemTotal}}'` 查看 Docker 引擎可用的总字节数。Kafka 三节点和 Cassandra 占用较大，启动后用 `docker stats --no-stream` 查看各容器用量和上限。
 
 以下命令均在仓库根目录执行，一步成功后再进行下一步。首次依赖下载和编译可能较久，不保证固定完成时间。
 
@@ -58,6 +58,8 @@ pwsh -File deploy/environment.ps1 build
 
 ### 4. 启动基础服务并首次初始化
 
+> 已有旧版 Kafka 容器时，先看下方的 [Kafka 升级与内存排查](#kafka-升级与内存排查)。直接运行 `infra` 可能重建容器，丢失旧容器内的消息。
+
 ```powershell
 pwsh -File deploy/environment.ps1 infra
 pwsh -File deploy/environment.ps1 initialize
@@ -83,7 +85,7 @@ pwsh -File deploy/environment.ps1 check
 
 ## 已有环境日常使用
 
-Docker重启后，先infra，再up和check；不要再次initialize。
+旧版 Kafka 首次升级前先检查数据目录。日常重启 Docker 后依次运行 infra、up 和 check，无需再次 initialize。
 
 ```powershell
 pwsh -File deploy/environment.ps1 infra
@@ -95,6 +97,61 @@ pwsh -File deploy/environment.ps1 stop
 stop只停止core/console，保留数据库服务和全部卷。停止基础服务可用原版xinfra.ps1 down，不用reset或down -v。
 
 后端源码当前是内部卷的工作副本，不会随app自动热更新。源码改动后先stop，再sync/build/up。sync为覆盖复制，会保留已删除的旧源文件；发生源码删除、重命名或版本切换时，应建立新构建卷并重新构建，不能把旧卷结果当作干净构建。
+
+### Kafka 升级与内存排查
+
+旧配置挂载了数据卷，但 Kafka 可能把消息和集群元数据写在容器的 `/tmp/kafka-logs`。升级前用以下只读命令检查默认项目的三个节点，已停止的容器也能检查。
+
+```powershell
+foreach ($i in 1..3) {
+    $node = "sconnect-kafka-$i-1"
+    docker inspect -f '{{.Name}} state={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' $node
+    docker diff $node | Select-String '/tmp/kafka-logs/meta.properties$'
+}
+```
+
+若发现旧的 `meta.properties`，先停止写入并停机，保留旧容器，逐节点备份整个日志目录。在核对三个 `cluster.id` 一致、`node.id` 分别为 1、2、3 后，将每份数据连同隐藏文件和权限复制到对应的空卷 `sconnect_kafkadata1` 至 `sconnect_kafkadata3`。目标卷已有文件时先核对来源，不能直接覆盖。迁移前不要执行 `down`、`reset` 或重建容器。PowerShell 和 Bash 的 `xinfra up/down` 检测到旧日志会中止，直接使用 Compose 不具备此保护。确认备份可恢复、逐文件校验完成并保留恢复镜像后，通过 Docker Desktop 仅移除已迁移的三个旧 Kafka 容器，保留卷，再执行 `infra`。
+
+本地配置将日志写入卷挂载点 `/var/lib/kafka/data`。每个容器上限为 1 GiB，Java 堆从 128 MiB 起步，最大 384 MiB，给线程、堆外缓冲区和文件缓存留出空间。若发现退出码 137，结合 `oom=true` 和内核日志判断是否超出内存限制。恢复后检查三个节点是否在运行，并验证副本同步及消息收发。仅检查控制台和核心接口无法判断 Kafka 是否可用。
+
+## 可选的内部仿真服务（E1-c）
+
+先完成本机配置，启动基础设施、core 和控制台。确认 core 已连接 `sconnect_net`。仿真服务沿用该网络，使用容器地址 `http://simulation:8080`，仅镜像内部声明端口。健康检查由镜像提供。
+
+[S1-b 已合入 main](https://github.com/k0mondor/SE-Testing-Lab/pull/12)。使用仓库内 [simulation](../app/deliverable/productservices/simulation/README.md) 目录的 Dockerfile 与锁定依赖，按 [G0 v1](../docs/architecture.md) 验证。以下命令从仓库根执行，需要支持 `--wait` 的 Docker Compose、含 curl 的 core 镜像和 Python 3.10+。前两行清除当前 PowerShell 进程可能残留的候选版本设置。
+
+```powershell
+$env:SC_SIMULATION_CONTEXT = $null
+$env:SC_SIMULATION_IMAGE = $null
+$compose = @('-f', 'deploy/compose.core.yml', '-f', 'deploy/compose.simulation.yml')
+docker compose @compose build simulation
+if ($LASTEXITCODE) { throw '仿真服务构建失败' }
+docker compose @compose up -d --no-build --pull never --no-deps --wait --wait-timeout 100 simulation
+if ($LASTEXITCODE) { throw '仿真服务未就绪' }
+python -B deploy/check_simulation.py
+```
+
+复跑时可直接重复上面的启动与检查命令。标准镜像标签为 `se-testing-lab/simulation:sprint1`。检查脚本先核对容器、网络和端口，再从运行中的 core 容器发出 `GET /health`、固定算例和未知算例请求。预期依次为 200、200、404，且固定算例收敛、节点电压与线路负载率在 [G0 的绝对容差](../docs/requirements.md) 内。失败时返回非零退出码。脚本末尾记录一次 CPU 和内存采样。详见[合并后的复验记录](../records/sprint-1/E1-c/20261215-main/report.md)。
+
+### Java 客户端复核
+
+本地 core 构建卷提供 Jackson 依赖。若已包含 [#10](https://github.com/k0mondor/SE-Testing-Lab/pull/10) 的新版 `SimulationClient.Response`，运行 `pwsh -File deploy/check_client.ps1`。否则可用以下步骤验证候选客户端。
+
+```powershell
+git fetch --no-tags https://github.com/k0mondor/SE-Testing-Lab.git refs/pull/10/head
+if ($LASTEXITCODE -or (git rev-parse FETCH_HEAD) -ne '2f7cdfe368a1352e9077ada59e75497d8afd0244') { throw '请核对 #10 新版本' }
+New-Item -ItemType Directory -Force -Path .tmp/b1-2f7cdfe | Out-Null
+git show FETCH_HEAD:app/deliverable/core/src/application/src/main/java/com/sconnect/server/service/simulation/SimulationClient.java | Set-Content -Encoding utf8NoBOM .tmp/b1-2f7cdfe/SimulationClient.java
+if ($LASTEXITCODE) { throw '客户端导出失败' }
+pwsh -File deploy/check_client.ps1 -ClientSource .tmp/b1-2f7cdfe/SimulationClient.java
+```
+
+校验器检查固定算例的 HTTP 200、字段、对象集合及原始精度，未知算例要求 HTTP 404 和 `UNKNOWN_CASE` 同时成立。另用合成响应排除 500 和状态码错配。正式 core 配置为 `simulation.endpoint=http://simulation:8080/simulate`、`simulation.connect-timeout-ms=2000`、`simulation.request-timeout-ms=5000`，均为该客户端所在控制器的默认值。页面通过 core 的 `POST /api/simulation/run` 发起请求，真实账号、角色和页面需要单独验收。查看日志或只停止仿真容器可用下列命令。
+
+```powershell
+docker compose @compose logs --tail 50 simulation
+docker compose @compose stop simulation
+```
 
 ## 配置与数据边界
 
