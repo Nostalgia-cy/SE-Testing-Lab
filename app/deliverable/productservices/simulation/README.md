@@ -1,6 +1,6 @@
 # Sprint 1 固定电网潮流仿真
 
-S1-a 提供独立算例和解析参考。S1-b 实现供 SConnect core 调用的内部 HTTP 服务。下文的 HTTP 契约供联调使用，待组长确认 G0 后对齐。
+S1-a 提供独立算例和解析参考。S1-b 实现供 SConnect core 调用的内部 HTTP 服务。内部接口遵循 [G0 v1](../../../../docs/architecture.md)，runId 由 core 生成。
 
 ## 本地运行
 
@@ -48,9 +48,9 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/simulate -ContentType 
 | `BUS-LOAD` | 电压幅值 | p.u. | 0.9991989968543008 | 1e-8 p.u. |
 | `LINE-1` | 线路负载率 | % | 30.162729307766934 | 1e-5 个百分点 |
 
-参考在 CPython 3.13.2（Windows x64）生成，容差在测试前选定，供成员 4 和组长核准。该算例检验固定输入下的量纲、数值、有限性、对象标识和重复性。pandapower 3.5.6 使用 BSD-3-Clause 许可证，网络建模和结果字段以其对应版本说明为依据。[pandapower 发布页](https://pypi.org/project/pandapower/3.5.6/) · [线路结果单位](https://pandapower.readthedocs.io/en/v3.5.6/elements/line.html)
+参考在 CPython 3.13.2（Windows x64）生成，容差在测试前选定，已纳入 [G0 验收基线](../../../../docs/requirements.md)。该算例检验固定输入下的量纲、数值、有限性、对象标识和重复性。pandapower 3.5.6 使用 BSD-3-Clause 许可证，网络建模和结果字段以其对应版本说明为依据。[pandapower 发布页](https://pypi.org/project/pandapower/3.5.6/) · [线路结果单位](https://pandapower.readthedocs.io/en/v3.5.6/elements/line.html)
 
-## 临时 HTTP 契约（待 G0 确认）
+## G0 v1 内部 HTTP 契约
 
 - `GET /health` 返回 HTTP 200 和 `{"status":"ok"}`，检查 HTTP 服务存活。
 - `POST /simulate` 接收 `Content-Type: application/json`，请求体为 `{"caseId":"two-bus-20kv-v1"}`，最大 4096 字节。S1 只接收这一个字段。
@@ -76,7 +76,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/simulate -ContentType 
 | 422 | `NOT_CONVERGED` | 求解器报告未收敛 |
 | 500 | `INTERNAL_ERROR` | 服务异常或输出包含非有限值 |
 
-供成员 2 核对的配置建议为 `simulation.endpoint=http://simulation:8080/simulate`、连接超时 2 秒、请求超时 5 秒。超时由 core 客户端处理。成员 3 可按 `voltagePu` 展示 6 位小数、`loadingPercent` 展示 4 位小数，页面通过 core 获取结果。数值验收使用 API 原始数值，界面按显示精度舍入。
+core 配置为 `simulation.endpoint=http://simulation:8080/simulate`、连接超时 2 秒、请求超时 5 秒。超时由 core 客户端处理。成员 3 可按 `voltagePu` 展示 6 位小数、`loadingPercent` 展示 4 位小数，页面通过 core 获取结果。数值验收使用 API 原始数值，界面按显示精度舍入。
 
 ## Docker 交接
 
