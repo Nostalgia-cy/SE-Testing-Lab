@@ -1,0 +1,574 @@
+{
+  "caseId": "two-bus-20kv-v1",
+  "successes": {
+    "a6b2974c-e1d9-446b-bc26-9f8cf75d0c06": {
+      "runId": "a6b2974c-e1d9-446b-bc26-9f8cf75d0c06",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.0,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9991989968543008
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 30.16272930776498
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 0.0,
+        "LINE-1": 1.9539925233402755e-12
+      },
+      "requestStartedMs": 1797495261444,
+      "requestFinishedMs": 1797495261569,
+      "createdAt": "2026-12-17T08:14:21.451Z",
+      "createdAtMs": 1797495261451
+    },
+    "50051c63-3546-41f3-a2b3-aad0b3b782bd": {
+      "runId": "50051c63-3546-41f3-a2b3-aad0b3b782bd",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 0.5,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.999599749450909
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 15.075318335628982
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 7.72715225139109e-14,
+        "LINE-1": 2.168878410202524e-09
+      },
+      "requestStartedMs": 1797495261570,
+      "requestFinishedMs": 1797495261625,
+      "createdAt": "2026-12-17T08:14:21.572Z",
+      "createdAtMs": 1797495261572
+    },
+    "f435f71e-869a-4d3b-9ef5-1a62c4b24507": {
+      "runId": "f435f71e-869a-4d3b-9ef5-1a62c4b24507",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 0.75,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9993994359976237
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 22.617509912307533
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 1.1102230246251565e-16,
+        "LINE-1": 5.968558980384842e-13
+      },
+      "requestStartedMs": 1797495261625,
+      "requestFinishedMs": 1797495261681,
+      "createdAt": "2026-12-17T08:14:21.628Z",
+      "createdAtMs": 1797495261628
+    },
+    "6faef1f4-9261-437a-bb8e-dc035b574cb4": {
+      "runId": "6faef1f4-9261-437a-bb8e-dc035b574cb4",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.0,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9991989968543008
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 30.16272930776498
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 0.0,
+        "LINE-1": 1.9539925233402755e-12
+      },
+      "requestStartedMs": 1797495261681,
+      "requestFinishedMs": 1797495261736,
+      "createdAt": "2026-12-17T08:14:21.684Z",
+      "createdAtMs": 1797495261684
+    },
+    "d6000428-9e14-4817-9ff4-877359fcb4c2": {
+      "runId": "d6000428-9e14-4817-9ff4-877359fcb4c2",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.25,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9989984318420349
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 37.71098120136547
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 2.220446049250313e-16,
+        "LINE-1": 2.8990143619012088e-12
+      },
+      "requestStartedMs": 1797495261736,
+      "requestFinishedMs": 1797495261791,
+      "createdAt": "2026-12-17T08:14:21.738Z",
+      "createdAtMs": 1797495261738
+    },
+    "ad8fb1d2-d0d0-43bb-9abd-cac7d61fd7ca": {
+      "runId": "ad8fb1d2-d0d0-43bb-9abd-cac7d61fd7ca",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.5,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9987977407815526
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 45.26227028175638
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 0.0,
+        "LINE-1": 5.329070518200751e-13
+      },
+      "requestStartedMs": 1797495261791,
+      "requestFinishedMs": 1797495261847,
+      "createdAt": "2026-12-17T08:14:21.794Z",
+      "createdAtMs": 1797495261794
+    },
+    "1169e5c7-fadf-437b-9e6f-21b50ffab49f": {
+      "runId": "1169e5c7-fadf-437b-9e6f-21b50ffab49f",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.1,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1.0
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9991187859636971
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 33.18166590312066
+        }
+      ],
+      "analyticDelta": {
+        "BUS-SLACK": 0.0,
+        "BUS-LOAD": 0.0,
+        "LINE-1": 4.831690603168681e-13
+      }
+    }
+  },
+  "checks": [
+    "sys_admin real password login",
+    "sys_admin authenticated profile",
+    "sys_admin token authority",
+    "tenant_admin_a real password login",
+    "tenant_admin_a authenticated profile",
+    "tenant_admin_a token authority",
+    "tenant_admin_b real password login",
+    "tenant_admin_b authenticated profile",
+    "tenant_admin_b token authority",
+    "customer_a real password login",
+    "customer_a authenticated profile",
+    "customer_a token authority",
+    "engineer_a1 real password login",
+    "engineer_a1 authenticated profile",
+    "engineer_a1 token authority",
+    "engineer_a2 real password login",
+    "engineer_a2 authenticated profile",
+    "engineer_a2 token authority",
+    "engineer_b1 real password login",
+    "engineer_b1 authenticated profile",
+    "engineer_b1 token authority",
+    "engineer wrong password rejected HTTP status",
+    "anonymous run rejected HTTP status",
+    "anonymous history rejected HTTP status",
+    "invalid token run rejected HTTP status",
+    "invalid token history rejected HTTP status",
+    "tampered token run rejected HTTP status",
+    "tampered token history rejected HTTP status",
+    "sys_admin run denied HTTP status",
+    "sys_admin list denied HTTP status",
+    "sys_admin detail denied HTTP status",
+    "tenant_admin_a run denied HTTP status",
+    "tenant_admin_a list denied HTTP status",
+    "tenant_admin_a detail denied HTTP status",
+    "tenant_admin_b run denied HTTP status",
+    "tenant_admin_b list denied HTTP status",
+    "tenant_admin_b detail denied HTTP status",
+    "customer_a run denied HTTP status",
+    "customer_a list denied HTTP status",
+    "customer_a detail denied HTTP status",
+    "engineer cannot assign engineer role",
+    "fresh engineer history list",
+    "fresh history shape",
+    "fresh history empty",
+    "below lower bound HTTP status",
+    "below lower bound error code",
+    "below lower bound safe message",
+    "above upper bound HTTP status",
+    "above upper bound error code",
+    "above upper bound safe message",
+    "boolean factor HTTP status",
+    "boolean factor error code",
+    "boolean factor safe message",
+    "string factor HTTP status",
+    "string factor error code",
+    "string factor safe message",
+    "null factor HTTP status",
+    "null factor error code",
+    "null factor safe message",
+    "array factor HTTP status",
+    "array factor error code",
+    "array factor safe message",
+    "object factor HTTP status",
+    "object factor error code",
+    "object factor safe message",
+    "forged tenantId HTTP status",
+    "forged tenantId error code",
+    "forged tenantId safe message",
+    "forged userId HTTP status",
+    "forged userId error code",
+    "forged userId safe message",
+    "forged runId HTTP status",
+    "forged runId error code",
+    "forged runId safe message",
+    "forged endpoint HTTP status",
+    "forged endpoint error code",
+    "forged endpoint safe message",
+    "missing case HTTP status",
+    "missing case error code",
+    "missing case safe message",
+    "blank case HTTP status",
+    "blank case error code",
+    "blank case safe message",
+    "unknown case rejected before history HTTP status",
+    "unknown case rejected before history error code",
+    "unknown case rejected before history safe message",
+    "empty body HTTP status",
+    "empty body error code",
+    "empty body safe message",
+    "malformed JSON HTTP status",
+    "malformed JSON error code",
+    "malformed JSON safe message",
+    "duplicate loadFactor HTTP status",
+    "duplicate loadFactor error code",
+    "duplicate loadFactor safe message",
+    "NaN literal HTTP status",
+    "NaN literal error code",
+    "NaN literal safe message",
+    "overflow literal HTTP status",
+    "overflow literal error code",
+    "overflow literal safe message",
+    "trailing JSON HTTP status",
+    "trailing JSON error code",
+    "trailing JSON safe message",
+    "non-JSON media type HTTP status",
+    "non-JSON media type error code",
+    "non-JSON media type safe message",
+    "oversize request rejected HTTP status",
+    "oversize request rejected error code",
+    "oversize request rejected safe message",
+    "all rejected requests leave history empty",
+    "engineer A1 default HTTP 200",
+    "engineer A1 default public fields",
+    "engineer A1 default case",
+    "engineer A1 default converged",
+    "engineer A1 default effective factor",
+    "engineer A1 default canonical UUID",
+    "engineer A1 default bus IDs",
+    "engineer A1 default line IDs",
+    "engineer A1 default independent analytic reference",
+    "engineer A1 lower bound HTTP 200",
+    "engineer A1 lower bound public fields",
+    "engineer A1 lower bound case",
+    "engineer A1 lower bound converged",
+    "engineer A1 lower bound effective factor",
+    "engineer A1 lower bound canonical UUID",
+    "engineer A1 lower bound bus IDs",
+    "engineer A1 lower bound line IDs",
+    "engineer A1 lower bound independent analytic reference",
+    "engineer A1 intermediate HTTP 200",
+    "engineer A1 intermediate public fields",
+    "engineer A1 intermediate case",
+    "engineer A1 intermediate converged",
+    "engineer A1 intermediate effective factor",
+    "engineer A1 intermediate canonical UUID",
+    "engineer A1 intermediate bus IDs",
+    "engineer A1 intermediate line IDs",
+    "engineer A1 intermediate independent analytic reference",
+    "engineer A1 explicit integer HTTP 200",
+    "engineer A1 explicit integer public fields",
+    "engineer A1 explicit integer case",
+    "engineer A1 explicit integer converged",
+    "engineer A1 explicit integer effective factor",
+    "engineer A1 explicit integer canonical UUID",
+    "engineer A1 explicit integer bus IDs",
+    "engineer A1 explicit integer line IDs",
+    "engineer A1 explicit integer independent analytic reference",
+    "engineer A1 intermediate high HTTP 200",
+    "engineer A1 intermediate high public fields",
+    "engineer A1 intermediate high case",
+    "engineer A1 intermediate high converged",
+    "engineer A1 intermediate high effective factor",
+    "engineer A1 intermediate high canonical UUID",
+    "engineer A1 intermediate high bus IDs",
+    "engineer A1 intermediate high line IDs",
+    "engineer A1 intermediate high independent analytic reference",
+    "engineer A1 upper bound HTTP 200",
+    "engineer A1 upper bound public fields",
+    "engineer A1 upper bound case",
+    "engineer A1 upper bound converged",
+    "engineer A1 upper bound effective factor",
+    "engineer A1 upper bound canonical UUID",
+    "engineer A1 upper bound bus IDs",
+    "engineer A1 upper bound line IDs",
+    "engineer A1 upper bound independent analytic reference",
+    "monotonic scaling",
+    "engineer B1 real run",
+    "engineer B1 public fields",
+    "engineer B1 case",
+    "engineer B1 converged",
+    "engineer B1 effective factor",
+    "engineer B1 canonical UUID",
+    "engineer B1 bus IDs",
+    "engineer B1 line IDs",
+    "engineer B1 independent analytic reference",
+    "same-tenant engineer A2 cannot see A1 history",
+    "tenant B engineer sees exactly own run",
+    "tenant A engineer A1 sees only own accepted runs",
+    "tenant A list excludes tenant B",
+    "forged owner query params ignored",
+    "forged query cannot add B history",
+    "engineer_a2 cannot read A1 detail HTTP status",
+    "engineer_a2 cannot read A1 detail error code",
+    "engineer_a2 cannot read A1 detail safe message",
+    "engineer_b1 cannot read A1 detail HTTP status",
+    "engineer_b1 cannot read A1 detail error code",
+    "engineer_b1 cannot read A1 detail safe message",
+    "owner nonexistent detail HTTP status",
+    "owner nonexistent detail error code",
+    "owner nonexistent detail safe message",
+    "invisible and nonexistent detail bodies indistinguishable",
+    "tenant A cannot read B detail HTTP status",
+    "tenant A cannot read B detail error code",
+    "tenant A cannot read B detail safe message",
+    "invalid history id HTTP status",
+    "invalid history id error code",
+    "invalid history id safe message",
+    "owner detail a6b2974c-e1d9-446b-bc26-9f8cf75d0c06",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "owner detail 50051c63-3546-41f3-a2b3-aad0b3b782bd",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "owner detail f435f71e-869a-4d3b-9ef5-1a62c4b24507",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "owner detail 6faef1f4-9261-437a-bb8e-dc035b574cb4",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "owner detail d6000428-9e14-4817-9ff4-877359fcb4c2",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "owner detail ad8fb1d2-d0d0-43bb-9abd-cac7d61fd7ca",
+    "success detail has stored result and no error",
+    "detail run maps to request",
+    "detail factor matches input",
+    "detail result exactly equals run response",
+    "stored fields correspond to runs",
+    "default page=0 pageSize=20",
+    "list items omit result",
+    "pagination size=1 page=0 status",
+    "pagination size=1 page=0 totals",
+    "pagination size=1 page=0 hasNext",
+    "pagination size=1 page=1 status",
+    "pagination size=1 page=1 totals",
+    "pagination size=1 page=1 hasNext",
+    "pagination size=1 page=2 status",
+    "pagination size=1 page=2 totals",
+    "pagination size=1 page=2 hasNext",
+    "pagination size=1 page=3 status",
+    "pagination size=1 page=3 totals",
+    "pagination size=1 page=3 hasNext",
+    "pagination size=1 page=4 status",
+    "pagination size=1 page=4 totals",
+    "pagination size=1 page=4 hasNext",
+    "pagination size=1 page=5 status",
+    "pagination size=1 page=5 totals",
+    "pagination size=1 page=5 hasNext",
+    "pagination size=1 page=6 status",
+    "pagination size=1 page=6 totals",
+    "pagination size=1 page=6 hasNext",
+    "pagination size=1 beyond last is empty",
+    "pagination size=1 stable full order",
+    "pagination size=2 page=0 status",
+    "pagination size=2 page=0 totals",
+    "pagination size=2 page=0 hasNext",
+    "pagination size=2 page=1 status",
+    "pagination size=2 page=1 totals",
+    "pagination size=2 page=1 hasNext",
+    "pagination size=2 page=2 status",
+    "pagination size=2 page=2 totals",
+    "pagination size=2 page=2 hasNext",
+    "pagination size=2 page=3 status",
+    "pagination size=2 page=3 totals",
+    "pagination size=2 page=3 hasNext",
+    "pagination size=2 beyond last is empty",
+    "pagination size=2 stable full order",
+    "pagination size=3 page=0 status",
+    "pagination size=3 page=0 totals",
+    "pagination size=3 page=0 hasNext",
+    "pagination size=3 page=1 status",
+    "pagination size=3 page=1 totals",
+    "pagination size=3 page=1 hasNext",
+    "pagination size=3 page=2 status",
+    "pagination size=3 page=2 totals",
+    "pagination size=3 page=2 hasNext",
+    "pagination size=3 beyond last is empty",
+    "pagination size=3 stable full order",
+    "pagination size=100 page=0 status",
+    "pagination size=100 page=0 totals",
+    "pagination size=100 page=0 hasNext",
+    "pagination size=100 page=1 status",
+    "pagination size=100 page=1 totals",
+    "pagination size=100 page=1 hasNext",
+    "pagination size=100 beyond last is empty",
+    "pagination size=100 stable full order",
+    "invalid pagination page=-1 pageSize=20 HTTP status",
+    "invalid pagination page=-1 pageSize=20 error code",
+    "invalid pagination page=-1 pageSize=20 safe message",
+    "invalid pagination page=0 pageSize=0 HTTP status",
+    "invalid pagination page=0 pageSize=0 error code",
+    "invalid pagination page=0 pageSize=0 safe message",
+    "invalid pagination page=0 pageSize=101 HTTP status",
+    "invalid pagination page=0 pageSize=101 error code",
+    "invalid pagination page=0 pageSize=101 safe message",
+    "invalid pagination page=-1 pageSize=101 HTTP status",
+    "invalid pagination page=-1 pageSize=101 error code",
+    "invalid pagination page=-1 pageSize=101 safe message",
+    "real S1 outage maps safely HTTP status",
+    "real S1 outage maps safely error code",
+    "real S1 outage maps safely safe message",
+    "real S1 restored and next run succeeds",
+    "engineer A1 recovery public fields",
+    "engineer A1 recovery case",
+    "engineer A1 recovery converged",
+    "engineer A1 recovery effective factor",
+    "engineer A1 recovery canonical UUID",
+    "engineer A1 recovery bus IDs",
+    "engineer A1 recovery line IDs",
+    "engineer A1 recovery independent analytic reference",
+    "failure and recovery both stored",
+    "one failed history item",
+    "failed item code and factor",
+    "failed detail HTTP 200",
+    "failed detail has safe summary and no fake result",
+    "failed detail state",
+    "failure has no result"
+  ],
+  "tenantB": {
+    "runId": "729e200c-27ee-4a15-9b1e-22d921455d31",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 0.8,
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1.0
+      },
+      {
+        "id": "BUS-LOAD",
+        "voltagePu": 0.9993593582298843
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 24.126311416218986
+      }
+    ],
+    "analyticDelta": {
+      "BUS-SLACK": 0.0,
+      "BUS-LOAD": 0.0,
+      "LINE-1": 1.0302869668521453e-13
+    }
+  },
+  "failure": {
+    "runId": "7d970a0f-9709-4435-89f4-81d4a1650206",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.2,
+    "createdAt": "2026-12-17T08:14:21.996Z",
+    "status": "SIMULATION_UNAVAILABLE",
+    "errorCode": "SIMULATION_UNAVAILABLE"
+  },
+  "recoveryRunId": "1169e5c7-fadf-437b-9e6f-21b50ffab49f",
+  "finalA1Total": 8
+}

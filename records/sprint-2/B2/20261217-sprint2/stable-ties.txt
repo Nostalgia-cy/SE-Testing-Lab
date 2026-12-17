@@ -1,0 +1,8 @@
+PASS controlled owner fixture: 4 rows, identical created_at=1797494400456
+PASS pageSize=1: identical timestamps stably ordered by runId DESC across 4 page(s)
+PASS pageSize=2: identical timestamps stably ordered by runId DESC across 2 page(s)
+PASS pageSize=3: identical timestamps stably ordered by runId DESC across 2 page(s)
+PASS pageSize=20: identical timestamps stably ordered by runId DESC across 1 page(s)
+PASS pageSize=100: identical timestamps stably ordered by runId DESC across 1 page(s)
+PASS success and failed rows with identical timestamps deserialize with their stored outcome
+PASS reverse isolation: A1 still sees only own 8 rows and cannot read A2's controlled detail

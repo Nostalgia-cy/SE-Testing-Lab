@@ -1,0 +1,10 @@
+PASS load factor below 0.5 rejected with SQLState 23514
+PASS load factor above 1.5 rejected with SQLState 23514
+PASS success without result rejected with SQLState 23514
+PASS success with error code rejected with SQLState 23514
+PASS failure with result rejected with SQLState 23514
+PASS error code differs from status rejected with SQLState 23514
+PASS unknown status rejected with SQLState 23514
+PASS result over 8192 UTF-8 bytes despite fitting VARCHAR(8192) rejected with SQLState 23514
+PASS result of exactly 8192 UTF-8 bytes accepted by database bound
+PASS duplicate run_id rejected with SQLState 23505
