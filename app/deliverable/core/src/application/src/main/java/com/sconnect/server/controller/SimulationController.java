@@ -3,14 +3,23 @@ package com.sconnect.server.controller;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.sconnect.server.common.data.id.TenantId;
+import com.sconnect.server.common.data.id.UserId;
+import com.sconnect.server.common.data.simulation.SimulationHistoryRecord;
+import com.sconnect.server.common.data.simulation.SimulationRunStatus;
+import com.sconnect.server.service.security.model.SecurityUser;
 import com.sconnect.server.service.simulation.SimulationClient;
+import com.sconnect.server.service.simulation.SimulationHistoryService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -21,6 +30,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -33,8 +43,10 @@ import java.util.UUID;
 public class SimulationController {
     private static final Logger log = LoggerFactory.getLogger(SimulationController.class);
     private static final String CASE_ID = "two-bus-20kv-v1";
-    private static final String INTERNAL_REQUEST = "{\"caseId\":\"" + CASE_ID + "\"}";
     private static final int MAX_REQUEST_BYTES = 4096;
+    private static final double DEFAULT_LOAD_FACTOR = 1.0;
+    private static final double MIN_LOAD_FACTOR = 0.5;
+    private static final double MAX_LOAD_FACTOR = 1.5;
     private static final Set<String> BUS_IDS = Set.of("BUS-SLACK", "BUS-LOAD");
     private static final Set<String> LINE_IDS = Set.of("LINE-1");
     private static final Set<String> DOWNSTREAM_CODES = Set.of(
@@ -54,7 +66,7 @@ public class SimulationController {
     private static final ErrorSpec SIMULATION_TIMEOUT =
             new ErrorSpec(504, "SIMULATION_TIMEOUT", "请求超时");
 
-    public record RunResponse(UUID runId, String caseId, boolean converged,
+    public record RunResponse(UUID runId, String caseId, double loadFactor, boolean converged,
                               List<BusResult> buses, List<LineResult> lines) {
     }
 
@@ -73,29 +85,49 @@ public class SimulationController {
     private record ErrorSpec(int status, String code, String message) {
     }
 
+    private sealed interface Outcome permits SuccessOutcome, FailureOutcome {
+    }
+
+    private record SuccessOutcome(ResponseEntity<?> response, String resultJson) implements Outcome {
+    }
+
+    private record FailureOutcome(ResponseEntity<?> response, SimulationRunStatus status) implements Outcome {
+    }
+
     private final SimulationClient client;
     private final ObjectMapper mapper;
+    private final SimulationHistoryService historyService;
+    private final Clock clock;
 
-    public SimulationController(ObjectMapper mapper,
+    @Autowired
+    public SimulationController(ObjectMapper mapper, SimulationHistoryService historyService,
             @Value("${simulation.endpoint:http://simulation:8080/simulate}") URI endpoint,
             @Value("${simulation.connect-timeout-ms:2000}") int connectMs,
             @Value("${simulation.request-timeout-ms:5000}") int requestMs) {
+        this(mapper, historyService, endpoint, connectMs, requestMs, Clock.systemUTC());
+    }
+
+    SimulationController(ObjectMapper mapper, SimulationHistoryService historyService,
+            URI endpoint, int connectMs, int requestMs, Clock clock) {
         this.mapper = mapper;
+        this.historyService = historyService;
         this.client = new SimulationClient(endpoint, Duration.ofMillis(connectMs), Duration.ofMillis(requestMs));
+        this.clock = clock;
     }
 
     @PostMapping("/run")
     @PreAuthorize("hasAuthority('SIMULATION_ENGINEER') and principal.id != null and principal.tenantId != null and !principal.tenantId.isNullUid()")
     public ResponseEntity<?> run(
             @RequestHeader(value = HttpHeaders.CONTENT_TYPE, required = false) String contentType,
-            @RequestBody(required = false) byte[] input) {
+            @RequestBody(required = false) byte[] input,
+            @AuthenticationPrincipal SecurityUser user) {
         if (!isJson(contentType)) {
             return error(UNSUPPORTED_MEDIA_TYPE);
         }
-        return handle(input);
+        return handle(input, user.getTenantId(), user.getId());
     }
 
-    ResponseEntity<?> handle(byte[] input) {
+    ResponseEntity<?> handle(byte[] input, TenantId tenantId, UserId userId) {
         if (input == null || input.length == 0) {
             return error(INVALID_INPUT);
         }
@@ -104,7 +136,9 @@ public class SimulationController {
         }
 
         JsonNode request = parseStrictJson(input);
-        if (request == null || !request.isObject() || request.size() != 1 || !request.has("caseId")) {
+        if (request == null || !request.isObject()
+                || !((request.size() == 1 && request.has("caseId"))
+                || (request.size() == 2 && request.has("caseId") && request.has("loadFactor")))) {
             return error(INVALID_INPUT);
         }
         JsonNode caseNode = request.get("caseId");
@@ -115,70 +149,105 @@ public class SimulationController {
             return error(UNKNOWN_CASE);
         }
 
+        double loadFactor = DEFAULT_LOAD_FACTOR;
+        if (request.has("loadFactor")) {
+            Double parsed = finiteNumber(request.get("loadFactor"));
+            if (parsed == null || parsed < MIN_LOAD_FACTOR || parsed > MAX_LOAD_FACTOR) {
+                return error(INVALID_INPUT);
+            }
+            loadFactor = parsed;
+        }
+
+        ObjectNode internalRequest = mapper.createObjectNode().put("caseId", CASE_ID);
+        if (request.has("loadFactor")) {
+            internalRequest.put("loadFactor", loadFactor);
+        }
+
         UUID runId = UUID.randomUUID();
+        long createdAt = clock.millis();
         logAccepted(runId);
+        Outcome outcome;
         try {
-            SimulationClient.Response response = client.run(INTERNAL_REQUEST);
-            ResponseEntity<?> result = mapResponse(response, runId);
-            logCompleted(runId, result);
-            return result;
+            SimulationClient.Response response = client.run(internalRequest.toString());
+            outcome = mapResponse(response, runId, loadFactor);
         } catch (HttpTimeoutException e) {
-            return error(SIMULATION_TIMEOUT);
+            outcome = failure(SIMULATION_TIMEOUT);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return error(SIMULATION_UNAVAILABLE);
+            outcome = failure(SIMULATION_UNAVAILABLE);
         } catch (IOException e) {
-            return error(SIMULATION_UNAVAILABLE);
+            outcome = failure(SIMULATION_UNAVAILABLE);
         } catch (RuntimeException e) {
-            return error(SIMULATION_BAD_RESPONSE);
+            outcome = failure(SIMULATION_BAD_RESPONSE);
         }
+        return finish(outcome, runId, createdAt, loadFactor, tenantId, userId);
     }
 
-    private ResponseEntity<?> mapResponse(SimulationClient.Response response, UUID runId) {
+    private Outcome mapResponse(SimulationClient.Response response, UUID runId, double loadFactor) {
         int status = response.statusCode();
         if (status == 200) {
-            return success(response.body(), runId);
+            return success(response.body(), runId, loadFactor);
         }
         if (status == 503) {
-            return error(SIMULATION_UNAVAILABLE);
+            return failure(SIMULATION_UNAVAILABLE);
         }
         if (status == 500) {
-            return error(SIMULATION_BAD_RESPONSE);
+            return failure(SIMULATION_BAD_RESPONSE);
         }
 
         String code = controlledDownstreamCode(response.body());
         if (status == 400 && "INVALID_INPUT".equals(code)) {
-            return error(INVALID_INPUT);
+            return failure(INVALID_INPUT);
         }
         if (status == 404 && "UNKNOWN_CASE".equals(code)) {
-            return error(UNKNOWN_CASE);
+            return failure(UNKNOWN_CASE);
         }
         if (status == 413 && "PAYLOAD_TOO_LARGE".equals(code)) {
-            return error(PAYLOAD_TOO_LARGE);
+            return failure(PAYLOAD_TOO_LARGE);
         }
         if (status == 415 && "UNSUPPORTED_MEDIA_TYPE".equals(code)) {
-            return error(UNSUPPORTED_MEDIA_TYPE);
+            return failure(UNSUPPORTED_MEDIA_TYPE);
         }
         if (status == 422 && "NOT_CONVERGED".equals(code)) {
-            return error(NOT_CONVERGED);
+            return failure(NOT_CONVERGED);
         }
-        return error(SIMULATION_BAD_RESPONSE);
+        return failure(SIMULATION_BAD_RESPONSE);
     }
 
-    private ResponseEntity<?> success(String body, UUID runId) {
+    private Outcome success(String body, UUID runId, double loadFactor) {
         JsonNode result = parseStrictJson(body.getBytes(StandardCharsets.UTF_8));
         if (!hasExactFields(result, "caseId", "converged", "buses", "lines")
                 || !CASE_ID.equals(result.path("caseId").textValue())
                 || !result.path("converged").isBoolean()
                 || !result.path("converged").booleanValue()) {
-            return error(SIMULATION_BAD_RESPONSE);
+            return failure(SIMULATION_BAD_RESPONSE);
         }
         List<BusResult> buses = buses(result.get("buses"));
         List<LineResult> lines = lines(result.get("lines"));
         if (buses == null || lines == null) {
-            return error(SIMULATION_BAD_RESPONSE);
+            return failure(SIMULATION_BAD_RESPONSE);
         }
-        return ResponseEntity.ok(new RunResponse(runId, CASE_ID, true, buses, lines));
+        RunResponse response = new RunResponse(runId, CASE_ID, loadFactor, true, buses, lines);
+        return new SuccessOutcome(ResponseEntity.ok(response), mapper.valueToTree(response).toString());
+    }
+
+    private FailureOutcome failure(ErrorSpec error) {
+        return new FailureOutcome(error(error), SimulationRunStatus.valueOf(error.code()));
+    }
+
+    private ResponseEntity<?> finish(Outcome outcome, UUID runId, long createdAt, double loadFactor,
+                                     TenantId tenantId, UserId userId) {
+        if (outcome instanceof SuccessOutcome success) {
+            historyService.save(new SimulationHistoryRecord(runId, tenantId.getId(), userId.getId(), CASE_ID,
+                    loadFactor, createdAt, SimulationRunStatus.SUCCESS, success.resultJson(), null));
+            logCompleted(runId, success.response());
+            return success.response();
+        }
+        FailureOutcome failure = (FailureOutcome) outcome;
+        historyService.save(new SimulationHistoryRecord(runId, tenantId.getId(), userId.getId(), CASE_ID,
+                loadFactor, createdAt, failure.status(), null, failure.status().name()));
+        logCompleted(runId, failure.response());
+        return failure.response();
     }
 
     private List<BusResult> buses(JsonNode records) {

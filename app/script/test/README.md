@@ -39,7 +39,10 @@ browser — stays where it was: `script/deploy/scenarios.py` (`dashboard`, `alar
 | `common/transport/lwm2m` | `LwM2MTopicParsingTest` | versioned paths (`/3_1.0/0/1`), version fallback, the bootstrap/registration trigger paths |
 | `application` | `ReportStoreContractTest` | `POST /api/v2/report` takes tenant and author from the session *before* the permission check, ignores them in the request body, stores the document byte for byte |
 | `application` | `CustomerAssignmentRoutesTest` | the four dashboard assignment routes exist, are tenant-admin only, and call the DAO with the dashboard tenant; un-publishing without a public customer is a no-op |
-| `application` | `SimulationControllerTest` | only a tenant-bound simulation engineer reaches the internal solver; the G0 request limit, run ID, strict success envelope and every downstream response mapping produce the confirmed safe response |
+| `application` | `SimulationControllerTest` | only a tenant-bound simulation engineer reaches the internal solver; optional bounded load factor, request limit, run ID, strict success envelope, every downstream mapping and accepted-only history retention |
+| `application` | `SimulationHistoryControllerTest` | engineer-only history API, trusted owner scoping, UTC timestamps, stable descending pagination, omit result from list, safe failed-detail shape, and indistinguishable invisible/missing records |
+| `application` | `SimulationHistoryServiceTest` | persisted factor/result/error invariants, 8192-byte boundary, invalid identity rejection and owner-scoped DAO delegation |
+| `application` | `SimulationHistorySchemaTest` | fresh install and formal 4.4.2.0 upgrade keep identical table/index DDL, byte/outcome/range database backstops, and the released 4.4.1.0 slot remains untouched |
 | `application` | `SimulationClientTest` | the HTTP client preserves every downstream status and body, enforces the total timeout through the complete response body read, and distinguishes timeout from other connection failures |
 | `application` | `SimulationJwtTest` | the existing JWT factory round-trips user, tenant and authority for the simulation engineer without weakening the three existing roles |
 | `application` | `UserRoleAssignmentTest` | ordinary users, system administrators and other-tenant administrators cannot assign the simulation engineer role |

@@ -1,5 +1,7 @@
 # Sprint 1 后端接口与账号说明
 
+> 历史阶段说明：第一轮 `4.4.1-SNAPSHOT` 的已验收契约记录在此。当前分支已由 [Sprint 2 后端说明](backend-sprint2.md) 扩展可选 `loadFactor`、历史持久化和查询；下文“第一轮拒绝 `loadFactor`”“不提供按 `runId` 查询”等限制只描述 Sprint 1 基线，不再是当前接口行为。
+
 本文记录同学 2 按 **G0 v1（2026-12-15）** 实现的固定算例运行接口、角色权限和内部仿真调用。G0 来源为组长分支 `docs/g0-simulation-v1` 的 `requirements.md` 与 `architecture.md`；本分支的下列约定与 G0 一致。
 
 ## 角色与租户边界
