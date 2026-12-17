@@ -1,0 +1,11 @@
+$ python3 app/script/gen/openapi-client.py --spec "$U1B_OPENAPI_SPEC" --check
+openapi: generated client up to date (719 paths)
+
+$ pnpm -F webconsole typecheck
+$ vue-tsc --noEmit --skipLibCheck
+
+$ pnpm build (selected final lines)
+(!) Some chunks are larger than 2000 kB after minification. Consider:
+✓ built in 4.66s
+
+Exit code for each command: 0
