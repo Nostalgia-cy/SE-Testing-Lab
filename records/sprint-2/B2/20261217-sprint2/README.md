@@ -1,6 +1,6 @@
 # Sprint 2 核心后端：倍率、历史、迁移与隔离
 
-执行日期：2026-12-17。基线为已合并 Sprint 1 的 `main`（`7edd452`），任务分支 `feat/26-sprint2-history`，跟踪 [Issue #26](https://github.com/k0mondor/SE-Testing-Lab/issues/26)。这里是本地实现与验收记录，尚未推送或提交 PR。
+执行日期：2026-12-17。基线为已合并 Sprint 1 的 `main`（`7edd452`），任务分支 `feat/26-sprint2-history`，跟踪 [Issue #26](https://github.com/k0mondor/SE-Testing-Lab/issues/26)，已提交 [PR #27](https://github.com/k0mondor/SE-Testing-Lab/pull/27) 请求组长审查。本记录归档的是提交时的实现与验收结果，组长验收和外部依赖状态以 GitHub 为准。
 
 ## 结论
 
