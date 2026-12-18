@@ -1,0 +1,78 @@
+{
+  "environment": {
+    "core": "8f13a3b",
+    "solver": "2ead691",
+    "container": "9998670684a5305351dbc5b90f69fec20dd5dddf0bad0013719f070178fd2b0f"
+  },
+  "expectedInput": {
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.2
+  },
+  "historyWhilePaused": {
+    "http": 200,
+    "totalElements": 50
+  },
+  "failedRun": {
+    "http": 504,
+    "elapsedMs": 5097,
+    "body": {
+      "error": {
+        "code": "SIMULATION_TIMEOUT",
+        "message": "请求超时"
+      }
+    }
+  },
+  "persistedSummary": {
+    "runId": "bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.2,
+    "createdAt": "2026-12-18T10:32:05.553Z",
+    "status": "SIMULATION_TIMEOUT",
+    "errorCode": "SIMULATION_TIMEOUT"
+  },
+  "persistedDetail": {
+    "runId": "bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.2,
+    "createdAt": "2026-12-18T10:32:05.553Z",
+    "status": "SIMULATION_TIMEOUT",
+    "errorCode": "SIMULATION_TIMEOUT"
+  },
+  "recoveredRun": {
+    "http": 200,
+    "body": {
+      "runId": "11393e43-d196-41f4-863e-2e7030525673",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.2,
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1
+        },
+        {
+          "id": "BUS-LOAD",
+          "voltagePu": 0.9990385549226024
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 36.20108799790337
+        }
+      ]
+    }
+  },
+  "recoveredSummary": {
+    "runId": "11393e43-d196-41f4-863e-2e7030525673",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.2,
+    "createdAt": "2026-12-18T10:32:11.244Z",
+    "status": "SUCCESS"
+  },
+  "historyTotalElements": {
+    "before": 50,
+    "afterFailure": 51,
+    "afterRecovery": 52
+  }
+}

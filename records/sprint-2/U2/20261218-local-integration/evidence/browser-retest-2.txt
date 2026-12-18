@@ -1,0 +1,24 @@
+PASS U2-01 real initial factor and input style { width: '100px', border: 'rgb(16, 86, 198)' }
+PASS U2-07/U2-09 browser loading, injected list failure, real retry and pagination
+PASS U2-02/U2-03/U2-04/U2-05 real UI run, validation, duplicate click, comparison 8d15d60f-0cb6-440d-84cb-8ed7cbb8e19d 6c21f1a4-53d6-4384-b295-7a18a29babcc
+PASS U2-08 browser success detail
+PASS U2-08 controlled failed summary and detail, without a result
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: getByRole('cell', { name: '0.999199', exact: true }) resolved to 2 elements:
+    1) <td scope="row" class="ant-table-cell">…</td> aka getByRole('cell', { name: '0.999199' }).first()
+    2) <td scope="row" class="ant-table-cell">…</td> aka getByRole('cell', { name: '0.999199' }).nth(1)
+
+Call log:
+[2m  - waiting for getByRole('cell', { name: '0.999199', exact: true }) to be visible[22m
+
+    at successfulRun (deploy/.local/u2-20261218/integration/verify-browser.mjs:65:72)
+    at async deploy/.local/u2-20261218/integration/verify-browser.mjs:189:21 {
+  log: [
+    "  - waiting for getByRole('cell', { name: '0.999199', exact: true }) to be visible"
+  ]
+}
+
+Node.js v22.16.0

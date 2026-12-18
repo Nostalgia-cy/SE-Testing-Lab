@@ -1,0 +1,24 @@
+
+--- naming
+Checking forbidden names in deliverable/ and script/ ...
+No forbidden names found.
+Exit status: 0
+
+--- scripts
+Script pairs are consistent.
+Exit status: 0
+
+--- service-types
+service types: 11 configured values, all referenced through ScServiceTypes
+Exit status: 0
+
+--- endpoints on Core #27 candidate
+core routes: 894, console calls: 318
+every console call is served by a controller, with that method
+Exit status: 0
+
+--- widgets and generated OpenAPI client
+widgets: 7 widget types documented, matrix up to date
+Exit status: 0
+openapi: generated client up to date (721 paths)
+Exit status: 0

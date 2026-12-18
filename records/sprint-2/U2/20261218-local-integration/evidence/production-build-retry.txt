@@ -1,0 +1,25 @@
+$ pnpm vite build --mode production
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 12470 modules transformed.
+rendering chunks...
+✨configuration file is build successfully!
+dist/_app-config-4.4.0-4deb3559.js                    0.17 kB
+dist/index.html                                       1.61 kB
+dist/ttf/codicon-Brq4_Ui5.ttf                       140.95 kB
+[assets listing omitted]
+dist/js/form-C_KP8ASR.js                            140.63 kB
+dist/js/config-I-z6Y0v4.js                          171.93 kB
+dist/js/table-B66IYGnL.js                           177.11 kB
+dist/js/date-picker-w8cvFgDN.js                     221.04 kB
+dist/js/basic-Bnuzwllm.js                           312.58 kB
+dist/js/xlsx-_ZPYsVBG.js                            330.13 kB
+dist/js/client-CS227zAK.js                          447.24 kB
+dist/js/component-DM8dqwnt.js                       473.55 kB
+dist/js/editor-C8KGUCRW.js                          601.47 kB
+dist/js/time-filter-DTXpWHn1.js                     676.63 kB
+dist/js/wordPartOperations-C1AlPntS.js            1,154.93 kB
+dist/js/editor.api-DOvRieol.js                    2,655.20 kB
+
+✓ built in 19.68s
+Exit status: 0

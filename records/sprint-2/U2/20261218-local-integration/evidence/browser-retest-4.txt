@@ -1,0 +1,23 @@
+PASS U2-01 real initial factor and input style { width: '100px', border: 'rgb(16, 86, 198)' }
+PASS U2-07/U2-09 browser loading, injected list failure, real retry and pagination
+PASS U2-02/U2-03/U2-04/U2-05 real UI run, validation, duplicate click, comparison 4e469292-d6d1-4344-b535-2504580834ac 8c1ab405-5a80-441d-ad6c-18473cd4e21c
+PASS U2-08 browser success detail
+PASS U2-08 controlled failed summary and detail, without a result
+PASS U2-06 browser injected timeout, cleared result, real recovery 5fe66cf8-cd04-4b92-9838-759f756b28cc
+PASS U2-07/U2-12 same-browser account switch while a real history response is delayed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for getByText('抱歉，您没有权限访问此页面。', { exact: true }) to be visible[22m
+
+    at deploy/.local/u2-20261218/integration/verify-browser.mjs:226:59 {
+  log: [
+    "  - waiting for getByText('抱歉，您没有权限访问此页面。', { exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.16.0

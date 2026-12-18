@@ -1,0 +1,33 @@
+test_all_brokers_leave_native_memory_and_use_their_own_volume (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_failed_initializer_fails_startup (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_failed_readiness_stops_before_initializer (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_failure_to_inspect_logs_stops_startup (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_legacy_kafka_logs_stop_before_recreation (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_startup_waits_for_services_then_runs_one_shot_initializer (test_infra_startup.InfraStartupTests) ... skipped 'PowerShell 7 is required for the infrastructure entry'
+test_authenticated_proxy_is_rejected (test_prepare.PrepareTests) ... ok
+test_database_injection_is_rejected (test_prepare.PrepareTests) ... ok
+test_fresh_local_configuration_uses_lf_and_random_secret (test_prepare.PrepareTests) ... ok
+test_repeat_preserves_credentials_and_core_environment (test_prepare.PrepareTests) ... ok
+test_simulation_shares_core_network_without_publishing_ports (test_simulation.SimulationDeploymentTests) ... ok
+test_accepts_reference_values_by_id (test_simulation.SimulationResultTests) ... ok
+test_g0_rejects_extra_response_fields (test_simulation.SimulationResultTests) ... ok
+test_g0_requires_only_id_and_measurement_in_each_row (test_simulation.SimulationResultTests) ... ok
+test_rejects_duplicate_bus_and_out_of_tolerance_values (test_simulation.SimulationResultTests) ... ok
+test_rejects_incorrect_loading_units (test_simulation.SimulationResultTests) ... ok
+test_rejects_wrong_case_and_unconverged_result (test_simulation.SimulationResultTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.995s
+
+OK (skipped=6)
+test_existing_run_cannot_be_overwritten (test_capture.CaptureTests) ... ok
+test_launch_error_records_reason (test_capture.CaptureTests) ... ok
+test_nonzero_exit_retains_both_streams (test_capture.CaptureTests) ... ok
+test_timeout_preserves_partial_output (test_capture.CaptureTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK
+
+Exit status: deploy=0 evidence=0 bash=0

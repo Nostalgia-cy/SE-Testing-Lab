@@ -1,0 +1,9 @@
+PASS U2-07/U2-11/U2-12 real empty state, login, roles, and paging validation
+PASS U2-01/U2-02/U2-04/U2-08 factor=None runId=c5fe31c8-dd81-40aa-acd3-ed7261ce5c6b
+PASS U2-01/U2-02/U2-04/U2-08 factor=1.0 runId=4e178851-766e-4d9a-b7ac-dd49a8ce65a1
+PASS U2-01/U2-02/U2-04/U2-08 factor=0.5 runId=bdf00f94-a66d-4974-8fe9-fd7157399b56
+PASS U2-01/U2-02/U2-04/U2-08 factor=1.25 runId=67fb4311-c949-4f3d-b635-3a6d9be83c73
+PASS U2-01/U2-02/U2-04/U2-08 factor=1.5 runId=15c3400c-45f0-43bb-a250-6ea42f1a5e66
+PASS U2-03/U2-10 five invalid multipliers rejected without history writes
+PASS U2-11 owns result, both other engineers see empty and indistinguishable 404
+PASS U2-09 default 20, 26 unique across 2 pages, past-end page

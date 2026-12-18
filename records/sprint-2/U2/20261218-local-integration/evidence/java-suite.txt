@@ -1,0 +1,26 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx768m
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------< org.apache.maven:standalone-pom >-------------------
+[INFO] Building Maven Stub Project (No POM) 1
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:get (default-cli) @ standalone-pom ---
+[INFO] Resolving org.junit.platform:junit-platform-launcher:jar:1.12.2 with transitive dependencies
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.574 s
+[INFO] Finished at: 2026-12-18T11:04:31Z
+[INFO] ------------------------------------------------------------------------
+
+=== java module tests
+--- common/data: PermissionModelTest,SchedulerScheduleTest
+--- common/transport/mqtt: MqttTopicMatchingTest
+--- common/transport/lwm2m: LwM2MTopicParsingTest
+--- application: ReportStoreContractTest,CustomerAssignmentRoutesTest,SimulationControllerTest,SimulationHistoryControllerTest,SimulationHistoryServiceTest,SimulationHistorySchemaTest,SimulationClientTest,SimulationJwtTest,UserRoleAssignmentTest,SimulationEngineerValidatorTest,UnreadableRequestBodyHandlerTest,BaseControllerExceptionMappingTest
+--- common/queue: PropertyUtilsTest,QueueKeyTest,PartitionChangeEventTest
+
+== summary
+  ok      java module tests
+all suites passed
