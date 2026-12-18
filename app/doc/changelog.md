@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 (course simulation comparison and history)
+
+- Added the load factor and a comparison against the fixed-case reference.
+- Added the engineer's paginated run history, UTC acceptance times, results,
+  and failure details. The console refreshes history after a run and clears
+  results and pending queries when the session changes.
+
 ## 2026-12-15 (course fixed-case simulation)
 
 - Added the simulation engineer's fixed-case console page using the authenticated

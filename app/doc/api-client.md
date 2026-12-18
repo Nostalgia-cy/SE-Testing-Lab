@@ -11,7 +11,7 @@ script/gen/openapi-client.sh --report        # rewrite this document from the mo
 script/check/openapi.sh                      # fail when the generated files are stale
 ```
 
-The document describes 719 paths and 853 operations.
+The document describes 721 paths and 855 operations.
 
 ## Hand-written modules
 
@@ -55,7 +55,7 @@ path and method of every call must appear in the document. This is stricter than
 | `resource.ts` | 8 | 8 | 8 | yes |
 | `rule-chain.ts` | 14 | 14 | 14 | yes |
 | `scheduler-event.ts` | 6 | 6 | 6 | yes |
-| `simulation.ts` | 1 | 1 | 1 | yes |
+| `simulation.ts` | 3 | 3 | 3 | yes |
 | `system-info.ts` | 1 | 1 | 1 | yes |
 | `telemetry.ts` | 16 | 16 | 16 | yes |
 | `tenant-profile.ts` | 9 | 9 | 9 | yes |
@@ -66,7 +66,7 @@ path and method of every call must appear in the document. This is stricter than
 | `widget-type.ts` | 4 | 4 | 4 | yes |
 | `widgets-bundle.ts` | 4 | 4 | 4 | yes |
 
-Total: 44 modules, 315 calls (315 through the typed helpers), 315 described by the document.
+Total: 44 modules, 317 calls (317 through the typed helpers), 317 described by the document.
 
 ## Calls the document does not describe
 

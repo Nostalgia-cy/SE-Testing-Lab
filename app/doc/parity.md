@@ -287,6 +287,7 @@ CoAP/LwM2M/SNMP into the rule engine; see the transport rows below.
 | Capability | API | UI | Verified | Status | Next step |
 | --- | --- | --- | --- | --- | --- |
 | Course fixed-case simulation | ✔ | ✔ | real browser and G0 API | done | verified with the Sprint 1 core and simulation candidates |
+| Course simulation load factor and personal history | ✔ | ✔ | real browser, G0 v2 API, and isolated PostgreSQL | part | verified on the Sprint 2 candidates; repeat on the unified release candidate |
 | Reports and report templates | ✔ | ✔ | manual + `--scenario=report` | done | the console lists, renders, stores, downloads and deletes reports; the separate report service stays unused because the renderer runs in-core |
 | Report scheduling | ✔ | ✔ | manual + `--scenario=schedule` | done | "Schedule…" on the report page creates a `generateReport` scheduler event (every N minutes/hours/days until a date); the list below offers pause and delete |
 | Secrets / encryption keys | ✔ | ✖ | - | gap | UI, rotation test |

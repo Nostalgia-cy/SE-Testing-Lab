@@ -6,6 +6,41 @@ if (process.env.PLAYWRIGHT_BASE_URL) {
 
 const preview = '/tests/simulation-preview.html';
 
+test('shows the default multiplier and compares both allowed endpoints with the reference', async ({
+  page,
+}) => {
+  await page.goto(preview + '?multiplier');
+  const multiplier = page.getByRole('spinbutton', { name: '负载倍率' });
+  const run = page.getByRole('button', { name: '运行仿真' });
+  await expect(multiplier).toHaveValue('1.0');
+  for (const [factor, loading] of [['0.5', '15.0753'], ['1.5', '45.2623']]) {
+    await multiplier.fill(factor);
+    await run.click();
+    await expect(multiplier).toBeDisabled();
+    await expect(page.getByRole('table')).toHaveCount(0);
+    await expect(page.getByText(`本次倍率 ${factor} · 基准倍率 1.0`)).toBeVisible();
+    await expect(page.getByRole('cell', { name: loading, exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: '30.1627', exact: true })).toBeVisible();
+  }
+});
+
+test('keeps empty or out-of-range input out of the calculation', async ({ page }) => {
+  await page.goto(preview + '?multiplier');
+  const multiplier = page.getByRole('spinbutton', { name: '负载倍率' });
+  const run = page.getByRole('button', { name: '运行仿真' });
+  for (const value of ['', '0.49999', '1.50001']) {
+    await multiplier.fill(value);
+    await run.click();
+    await expect(multiplier).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByText('请输入 0.5 至 1.5 之间的负载倍率。')).toBeVisible();
+    await expect(page.getByRole('table')).toHaveCount(0);
+    await expect(run).toBeEnabled();
+  }
+  await multiplier.fill('1');
+  await run.click();
+  await expect(page.getByText('仿真已收敛。')).toBeVisible();
+});
+
 test('runs the fixed case and prevents repeat submissions while pending', async ({
   page,
 }) => {

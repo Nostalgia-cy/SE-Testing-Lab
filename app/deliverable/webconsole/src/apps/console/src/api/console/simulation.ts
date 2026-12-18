@@ -1,13 +1,23 @@
 import type {
   ConvergedSimulationResult,
+  SimulationHistoryDetail,
+  SimulationHistoryError,
+  SimulationHistoryItem,
+  SimulationHistoryPage,
+  SimulationHistoryResponse,
   SimulationRun,
   SimulationRunError,
 } from '#/types/simulation';
 
 import { apiCall } from '#/api/generated/client';
-import { FIXED_CASE_ID } from '#/types/simulation';
+import {
+  FIXED_CASE_ID,
+  isValidLoadFactor,
+  SIMULATION_HISTORY_FAILURES,
+} from '#/types/simulation';
 
 const requestTimeout = 10_000;
+const runIdPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const errorByStatus: Partial<Record<number, SimulationRunError>> = {
   400: 'invalidInput',
   401: 'loginRequired',
@@ -49,18 +59,126 @@ function isFixedCaseResult(value: unknown): value is ConvergedSimulationResult {
     value.caseId === FIXED_CASE_ID &&
     value.converged === true &&
     typeof value.runId === 'string' &&
-    /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(
-      value.runId,
-    ) &&
+    runIdPattern.test(value.runId) &&
     hasExpectedRows(value.buses, ['BUS-SLACK', 'BUS-LOAD'], 'voltagePu') &&
     hasExpectedRows(value.lines, ['LINE-1'], 'loadingPercent')
   );
 }
 
-export async function runFixedCase(signal: AbortSignal): Promise<SimulationRun> {
+function isHistoryItem(value: unknown): value is SimulationHistoryItem {
+  return (
+    isRecord(value) &&
+    typeof value.runId === 'string' &&
+    runIdPattern.test(value.runId) &&
+    value.caseId === FIXED_CASE_ID &&
+    isValidLoadFactor(value.loadFactor) &&
+    typeof value.createdAt === 'string' &&
+    value.createdAt.endsWith('Z') &&
+    Number.isFinite(Date.parse(value.createdAt)) &&
+    (value.status === 'SUCCESS'
+      ? value.errorCode === undefined
+      : value.errorCode === value.status &&
+        SIMULATION_HISTORY_FAILURES.some((status) => status === value.status))
+  );
+}
+
+function isHistoryPage(value: unknown): value is SimulationHistoryPage {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.data) &&
+    value.data.every((item) => isHistoryItem(item) && !('result' in item)) &&
+    typeof value.hasNext === 'boolean' &&
+    typeof value.totalElements === 'number' &&
+    Number.isSafeInteger(value.totalElements) &&
+    value.totalElements >= value.data.length &&
+    typeof value.totalPages === 'number' &&
+    Number.isSafeInteger(value.totalPages) &&
+    value.totalPages >= 0
+  );
+}
+
+function isHistoryDetail(value: unknown): value is SimulationHistoryDetail {
+  const result = isRecord(value) ? value.result : undefined;
+  if (!isHistoryItem(value)) return false;
+  return value.status === 'SUCCESS'
+    ? isFixedCaseResult(result) &&
+        result.runId === value.runId &&
+        result.loadFactor === value.loadFactor
+    : result === undefined;
+}
+
+const historyErrorByStatus: Partial<Record<number, SimulationHistoryError>> = {
+  400: 'invalidInput',
+  401: 'loginRequired',
+  403: 'forbidden',
+  404: 'notFound',
+  504: 'timeout',
+};
+
+async function readHistory<T>(
+  request: Promise<{ data: unknown; status: number }>,
+  isExpected: (data: unknown) => data is T,
+): Promise<SimulationHistoryResponse<T>> {
+  try {
+    const { data, status } = await request;
+    if (status === 200 && isExpected(data)) return data;
+    return { error: 'failed' };
+  } catch (error: unknown) {
+    const response = isRecord(error) ? error.response : undefined;
+    const status = isRecord(response) ? response.status : undefined;
+    if (typeof status === 'number') {
+      return { error: historyErrorByStatus[status] ?? 'failed' };
+    }
+    const timedOut =
+      isRecord(error) &&
+      (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT');
+    return { error: timedOut ? 'timeout' : 'failed' };
+  }
+}
+
+export function listSimulationHistory(
+  page: number,
+  pageSize: number,
+  signal: AbortSignal,
+): Promise<SimulationHistoryResponse<SimulationHistoryPage>> {
+  return readHistory(
+    apiCall(
+      'get',
+      '/api/simulation/history',
+      { query: { page, pageSize }, signal, skipErrorHandler: true },
+      { responseReturn: 'raw', timeout: requestTimeout },
+    ),
+    isHistoryPage,
+  );
+}
+
+export function getSimulationHistoryDetail(
+  runId: string,
+  signal: AbortSignal,
+): Promise<SimulationHistoryResponse<SimulationHistoryDetail>> {
+  return readHistory(
+    apiCall(
+      'get',
+      '/api/simulation/history/{runId}',
+      { params: { runId }, signal, skipErrorHandler: true },
+      { responseReturn: 'raw', timeout: requestTimeout },
+    ),
+    (data): data is SimulationHistoryDetail =>
+      isHistoryDetail(data) && data.runId === runId.toLowerCase(),
+  );
+}
+
+export async function runFixedCase(
+  signal: AbortSignal,
+  loadFactor?: number,
+): Promise<SimulationRun> {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   if (signal.aborted) return { error: 'failed' };
+  if (loadFactor !== undefined && !isValidLoadFactor(loadFactor)) {
+    return { error: 'invalidInput' };
+  }
+  const payload = { caseId: FIXED_CASE_ID, loadFactor };
   signal.addEventListener('abort', cancel, { once: true });
 
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -77,14 +195,18 @@ export async function runFixedCase(signal: AbortSignal): Promise<SimulationRun> 
       'post',
       '/api/simulation/run',
       {
-        body: JSON.stringify({ caseId: FIXED_CASE_ID }),
+        body: JSON.stringify(payload),
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         skipErrorHandler: true,
       },
       { responseReturn: 'raw', timeout: requestTimeout },
     ).then(({ data, status }): SimulationRun =>
-      status === 200 && isFixedCaseResult(data) ? data : { error: 'failed' },
+      status === 200 &&
+      isFixedCaseResult(data) &&
+      (loadFactor === undefined || data.loadFactor === loadFactor)
+        ? data
+        : { error: 'failed' },
     );
     return await Promise.race([response, deadline]);
   } catch (error: unknown) {
