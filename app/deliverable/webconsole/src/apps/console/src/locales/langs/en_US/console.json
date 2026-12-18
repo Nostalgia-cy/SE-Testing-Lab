@@ -5,7 +5,11 @@
     "techSupport": "Tech Support",
     "wechatQr": "Scan to add WeChat"
   },
+  "simulation": {
+    "fixedCase": "Fixed-Case Simulation"
+  },
   "authority": {
+    "SIMULATION_ENGINEER": "Simulation Engineer",
     "SYS_ADMIN": "System Admin",
     "TENANT_ADMIN": "Tenant Admin",
     "CUSTOMER_USER": "Customer"
