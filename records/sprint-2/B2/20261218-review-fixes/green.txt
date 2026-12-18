@@ -1,0 +1,68 @@
+PASS sys_admin login
+PASS customer_a login
+PASS tenant_admin_a login
+PASS tenant_admin_b login
+BASELINE database user count=7
+PASS customer_a: tenantId UUID string fixed message
+PASS customer_a: tenantId UUID string errorCode
+PASS customer_a: tenantId UUID string returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS customer_a: tenantId number fixed message
+PASS customer_a: tenantId number errorCode
+PASS customer_a: tenantId number returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS customer_a: tenantId array fixed message
+PASS customer_a: tenantId array errorCode
+PASS customer_a: tenantId array returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS customer_a: tenantId object with invalid UUID fixed message
+PASS customer_a: tenantId object with invalid UUID errorCode
+PASS customer_a: tenantId object with invalid UUID returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS customer_a: malformed JSON syntax fixed message
+PASS customer_a: malformed JSON syntax errorCode
+PASS customer_a: malformed JSON syntax returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS tenant_admin_a: tenantId UUID string fixed message
+PASS tenant_admin_a: tenantId UUID string errorCode
+PASS tenant_admin_a: tenantId UUID string returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS tenant_admin_a: tenantId number fixed message
+PASS tenant_admin_a: tenantId number errorCode
+PASS tenant_admin_a: tenantId number returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS tenant_admin_a: tenantId array fixed message
+PASS tenant_admin_a: tenantId array errorCode
+PASS tenant_admin_a: tenantId array returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS tenant_admin_a: tenantId object with invalid UUID fixed message
+PASS tenant_admin_a: tenantId object with invalid UUID errorCode
+PASS tenant_admin_a: tenantId object with invalid UUID returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS tenant_admin_a: malformed JSON syntax fixed message
+PASS tenant_admin_a: malformed JSON syntax errorCode
+PASS tenant_admin_a: malformed JSON syntax returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS sys_admin: tenantId UUID string fixed message
+PASS sys_admin: tenantId UUID string errorCode
+PASS sys_admin: tenantId UUID string returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS sys_admin: tenantId number fixed message
+PASS sys_admin: tenantId number errorCode
+PASS sys_admin: tenantId number returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS sys_admin: tenantId array fixed message
+PASS sys_admin: tenantId array errorCode
+PASS sys_admin: tenantId array returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS sys_admin: tenantId object with invalid UUID fixed message
+PASS sys_admin: tenantId object with invalid UUID errorCode
+PASS sys_admin: tenantId object with invalid UUID returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS sys_admin: malformed JSON syntax fixed message
+PASS sys_admin: malformed JSON syntax errorCode
+PASS sys_admin: malformed JSON syntax returned safe HTTP 400 BAD_REQUEST_PARAMS without parser internals
+PASS malformed bodies create no accounts
+PASS customer_a valid foreign tenant object denied
+PASS tenant_admin_a valid foreign tenant object denied
+PASS tenant_admin_b valid foreign tenant object denied
+PASS sys_admin valid foreign tenant object denied
+PASS authorization and cross-tenant denials create no accounts
+PASS owning tenant admin creates engineer without tenantId
+PASS created user assigned caller tenant
+PASS created user authority
+PASS one accepted request adds one account
+PASS activation link for new engineer
+PASS activate new engineer
+PASS new engineer password login
+PASS new engineer token role
+PASS owning tenant admin explicit own tenant object accepted
+PASS explicit tenant object normalized to caller tenant
+PASS second accepted request adds one account
+SUMMARY Issue #31 safe 400, authorization 403, same-tenant creation and account-count checks passed

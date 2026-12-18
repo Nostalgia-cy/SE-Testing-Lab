@@ -1,0 +1,6 @@
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=d39b3a44-fb5a-4ad0-b1e1-ea55c554f7b5
+c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=d39b3a44-fb5a-4ad0-b1e1-ea55c554f7b5, failureType=REQUEST_TIMEOUT, elapsedMs=5008
+c.s.s.controller.SimulationController    : Simulation run completed: runId=d39b3a44-fb5a-4ad0-b1e1-ea55c554f7b5, status=504, code=SIMULATION_TIMEOUT
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=8c7cf4f8-14e2-4c6f-9626-d33af7ce3b93
+c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=8c7cf4f8-14e2-4c6f-9626-d33af7ce3b93, failureType=REQUEST_TIMEOUT, elapsedMs=5001
+c.s.s.controller.SimulationController    : Simulation run completed: runId=8c7cf4f8-14e2-4c6f-9626-d33af7ce3b93, status=504, code=SIMULATION_TIMEOUT
