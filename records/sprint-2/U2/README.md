@@ -10,4 +10,4 @@
 
 为同学 4 提供的证据包含 [测试清单与复跑入口](20261218-local-integration/report.md)、[真实成功详情](20261218-local-integration/evidence/history-success.png)、[真实失败详情](20261218-local-integration/evidence/history-failure-live.png)、[真实 API 响应](20261218-local-integration/evidence/api-responses.json) 和 [真实故障响应](20261218-local-integration/evidence/live-outage-responses.json)。[第二轮汇报材料与演示步骤](sprint-2-demo.md) 标明了受控异常和实际求解各自的证据。
 
-正式联验使用组长确认的同一候选版本、镜像与数据，系统回归由同学 4 独立执行。
+[本轮 DSH 四角色补审查与复测](20261218-local-integration/dsh/README.md) 记录了独立需求对照、代码审查和实际测试。正式联验使用组长确认的同一候选版本、镜像与数据，系统回归由同学 4 独立执行。

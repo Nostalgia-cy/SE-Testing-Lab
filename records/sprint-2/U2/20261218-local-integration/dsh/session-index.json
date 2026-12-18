@@ -1,0 +1,46 @@
+[
+  {
+    "id": "5593f049-2315-4aab-a3ec-c8d23502502e",
+    "preset": "test-engineer",
+    "parent": "session-f75716fd-b104-4219-aad8-7adf5de3dc94",
+    "createdAt": 1797609388294,
+    "model": "deepseek-flash",
+    "calls": 9,
+    "results": 9,
+    "completedTurns": 1,
+    "sourceSha256": "97d657d7cca8dba04313d0ec80b3026ed9896cfe0376a7c6a7652dc242551b34"
+  },
+  {
+    "id": "78b1f4f3-be60-4039-993a-f65a32d89fc7",
+    "preset": "developer",
+    "parent": "session-f75716fd-b104-4219-aad8-7adf5de3dc94",
+    "createdAt": 1797609388294,
+    "model": "deepseek-flash",
+    "calls": 18,
+    "results": 18,
+    "completedTurns": 1,
+    "sourceSha256": "4467f2ea90e1b268581a216421c18d55d44ad263c919cc25df1d5f6fded8a6c9"
+  },
+  {
+    "id": "b64817c5-737e-42ee-acfc-1da2e8ab5293",
+    "preset": "requirements-analyst",
+    "parent": "session-f75716fd-b104-4219-aad8-7adf5de3dc94",
+    "createdAt": 1797609327543,
+    "model": "deepseek-flash",
+    "calls": 18,
+    "results": 18,
+    "completedTurns": 2,
+    "sourceSha256": "c98987ce7a284842ddef56ba4f0f0e16745ec9401b95b7c98ec24d2cfed49393"
+  },
+  {
+    "id": "session-f75716fd-b104-4219-aad8-7adf5de3dc94",
+    "preset": "project-manager",
+    "parent": null,
+    "createdAt": 1797609068132,
+    "model": "deepseek-flash",
+    "calls": 30,
+    "results": 30,
+    "completedTurns": 1,
+    "sourceSha256": "3cd06deb46a6a0417ed76ce5aaec89688c3f32e8d785e0a4eb25860c7795537b"
+  }
+]

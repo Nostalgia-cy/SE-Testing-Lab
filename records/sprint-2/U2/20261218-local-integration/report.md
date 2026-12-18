@@ -58,8 +58,12 @@ node --experimental-strip-types --test app/deliverable/webconsole/src/apps/conso
 | Java 离线模块套件 | #27 候选补齐 Surefire 与 JUnit 启动器后，`bash script/test/run.sh java` 通过。 [首测](evidence/java-suite-initial.txt) · [第一次复测](evidence/java-suite-retest-1.txt) · [通过结果](evidence/java-suite.txt) |
 | 仓库结构相关检查 | 本机运行部署配置 17 项（6 项跳过）、运行记录采集 4 项和 Bash 构建脚本语法检查。Windows 专用检查交由仓库的 GitHub Actions。 [结构检查](evidence/structure-checks.txt) |
 
+## DSH 四角色补审查
+
+四个实际预设的脱敏会话、交接与测试输出已归档。测试工程师独立复跑 10 项请求测试通过。评审后的默认倍率回包、UUID 大小写与分页校验分别补了回归用例，作者复跑 13 项通过。 [四角色记录和复测](dsh/README.md)
+
 ## 原始结果与交付边界
 
 倍率红测为在 Sprint 1 基线上执行新增的 U2 倍率断言后产生的有效失败，实际差异是请求遗漏倍率以及非法值进入请求。随后同组测试全部通过。历史请求验证增加至 10 项。浏览器和类型检查首测及复测分别保留，环境配置、资源和选择器问题没有计为功能 TDD 红灯。 [红灯](evidence/request-red.txt) · [对应绿灯](evidence/request-green.txt)
 
-本记录覆盖前端、Core 与求解器的隔离联调。前端没有更改公共锁文件或部署配置。团队统一候选的独立系统回归、部署与非功能验收、三轮最终 PPT 及完整的本轮 DSH 四角色会话仍需按各任务负责人和组长流程补齐。
+本记录覆盖前端、Core 与求解器的隔离联调。前端没有更改公共锁文件或部署配置。团队统一候选的独立系统回归、部署与非功能验收、三轮最终 PPT 仍需按各任务负责人和组长流程补齐。

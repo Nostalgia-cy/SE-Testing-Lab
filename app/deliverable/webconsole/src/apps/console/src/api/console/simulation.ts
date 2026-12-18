@@ -11,6 +11,7 @@ import type {
 
 import { apiCall } from '#/api/generated/client';
 import {
+  DEFAULT_LOAD_FACTOR,
   FIXED_CASE_ID,
   isValidLoadFactor,
   SIMULATION_HISTORY_FAILURES,
@@ -82,10 +83,15 @@ function isHistoryItem(value: unknown): value is SimulationHistoryItem {
   );
 }
 
-function isHistoryPage(value: unknown): value is SimulationHistoryPage {
+function isHistoryPage(
+  value: unknown,
+  page: number,
+  pageSize: number,
+): value is SimulationHistoryPage {
   return (
     isRecord(value) &&
     Array.isArray(value.data) &&
+    value.data.length <= pageSize &&
     value.data.every((item) => isHistoryItem(item) && !('result' in item)) &&
     typeof value.hasNext === 'boolean' &&
     typeof value.totalElements === 'number' &&
@@ -93,7 +99,9 @@ function isHistoryPage(value: unknown): value is SimulationHistoryPage {
     value.totalElements >= value.data.length &&
     typeof value.totalPages === 'number' &&
     Number.isSafeInteger(value.totalPages) &&
-    value.totalPages >= 0
+    value.totalPages === Math.ceil(value.totalElements / pageSize) &&
+    value.hasNext === (page + 1 < value.totalPages) &&
+    (value.data.length === 0 || page < value.totalPages)
   );
 }
 
@@ -102,7 +110,7 @@ function isHistoryDetail(value: unknown): value is SimulationHistoryDetail {
   if (!isHistoryItem(value)) return false;
   return value.status === 'SUCCESS'
     ? isFixedCaseResult(result) &&
-        result.runId === value.runId &&
+        result.runId.toLowerCase() === value.runId.toLowerCase() &&
         result.loadFactor === value.loadFactor
     : result === undefined;
 }
@@ -148,7 +156,7 @@ export function listSimulationHistory(
       { query: { page, pageSize }, signal, skipErrorHandler: true },
       { responseReturn: 'raw', timeout: requestTimeout },
     ),
-    isHistoryPage,
+    (data): data is SimulationHistoryPage => isHistoryPage(data, page, pageSize),
   );
 }
 
@@ -164,7 +172,7 @@ export function getSimulationHistoryDetail(
       { responseReturn: 'raw', timeout: requestTimeout },
     ),
     (data): data is SimulationHistoryDetail =>
-      isHistoryDetail(data) && data.runId === runId.toLowerCase(),
+      isHistoryDetail(data) && data.runId.toLowerCase() === runId.toLowerCase(),
   );
 }
 
@@ -179,6 +187,7 @@ export async function runFixedCase(
     return { error: 'invalidInput' };
   }
   const payload = { caseId: FIXED_CASE_ID, loadFactor };
+  const expectedLoadFactor = loadFactor ?? DEFAULT_LOAD_FACTOR;
   signal.addEventListener('abort', cancel, { once: true });
 
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -204,7 +213,9 @@ export async function runFixedCase(
     ).then(({ data, status }): SimulationRun =>
       status === 200 &&
       isFixedCaseResult(data) &&
-      (loadFactor === undefined || data.loadFactor === loadFactor)
+      (data.loadFactor === expectedLoadFactor ||
+        // Omitted runs also support the Sprint 1 response shape.
+        (loadFactor === undefined && data.loadFactor === undefined))
         ? data
         : { error: 'failed' },
     );

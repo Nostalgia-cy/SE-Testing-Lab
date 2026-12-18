@@ -19,5 +19,5 @@
 ## 开发过程和材料索引
 
 - 展示倍率红测中的请求遗漏 `loadFactor` 和参数校验失败，随后同组测试转绿。再展示扩展到历史后的 10 项请求测试、10 项 API 契约检查与真实浏览器回归。 [倍率红灯](20261218-local-integration/evidence/request-red.txt) · [对应绿灯](20261218-local-integration/evidence/request-green.txt) · [本轮记录](20261218-local-integration/report.md)
-- Sprint 1 的四角色交接用既有真实记录举例。Sprint 2 的前端数据来自本轮实际执行。三轮汇报中的独立系统回归数字由同学 4 提供，非功能、部署和恢复数据由同学 5 提供，组长确认后纳入最终 PPT。 [Sprint 1 四角色记录](../../sprint-1/U1-b/20261215-g0/report.md) · [分工和三轮计划](../../../docs/team-plan/01-overall-plan.md)
+- Sprint 1 的四角色交接用既有真实记录举例。Sprint 2 已归档四角色补审查，含独立复测和三项审查后回归。 [Sprint 2 四角色记录](20261218-local-integration/dsh/README.md)三轮汇报中的独立系统回归数字由同学 4 提供，非功能、部署和恢复数据由同学 5 提供，组长确认后纳入最终 PPT。 [Sprint 1 四角色记录](../../sprint-1/U1-b/20261215-g0/report.md) · [分工和三轮计划](../../../docs/team-plan/01-overall-plan.md)
 - 本轮隔离环境的真实求解、受理留档和会话隔离用于说明前端及接口行为。故障截图对应真 `504`，列表查询失败、部分延迟和未收敛显示使用受控响应。
