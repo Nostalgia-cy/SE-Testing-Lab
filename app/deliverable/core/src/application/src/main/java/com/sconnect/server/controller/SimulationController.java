@@ -27,8 +27,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.URI;
+import java.net.UnknownHostException;
+import java.net.http.HttpConnectTimeoutException;
 import java.net.http.HttpTimeoutException;
+import java.nio.channels.UnresolvedAddressException;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
@@ -166,18 +170,24 @@ public class SimulationController {
         UUID runId = UUID.randomUUID();
         long createdAt = clock.millis();
         logAccepted(runId);
+        long startedNanos = System.nanoTime();
         Outcome outcome;
         try {
             SimulationClient.Response response = client.run(internalRequest.toString());
             outcome = mapResponse(response, runId, loadFactor);
         } catch (HttpTimeoutException e) {
+            logDownstreamFailure(runId, failureType(e), startedNanos);
             outcome = failure(SIMULATION_TIMEOUT);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            logDownstreamFailure(runId, "INTERRUPTED", startedNanos);
             outcome = failure(SIMULATION_UNAVAILABLE);
         } catch (IOException e) {
-            outcome = failure(SIMULATION_UNAVAILABLE);
+            String type = failureType(e);
+            logDownstreamFailure(runId, type, startedNanos);
+            outcome = failure("CONNECT_TIMEOUT".equals(type) ? SIMULATION_TIMEOUT : SIMULATION_UNAVAILABLE);
         } catch (RuntimeException e) {
+            logDownstreamFailure(runId, "RESPONSE_PROCESSING_ERROR", startedNanos);
             outcome = failure(SIMULATION_BAD_RESPONSE);
         }
         return finish(outcome, runId, createdAt, loadFactor, tenantId, userId);
@@ -356,5 +366,47 @@ public class SimulationController {
         String code = response.getBody() instanceof ErrorResponse error ? error.error().code() : "OK";
         log.info("Simulation run completed: runId={}, status={}, code={}",
                 runId, response.getStatusCode().value(), code);
+    }
+
+    private void logDownstreamFailure(UUID runId, String failureType, long startedNanos) {
+        log.warn("Simulation run downstream failure: runId={}, failureType={}, elapsedMs={}", runId, failureType,
+                Duration.ofNanos(System.nanoTime() - startedNanos).toMillis());
+    }
+
+    static String failureType(Throwable failure) {
+        if (failure instanceof HttpConnectTimeoutException) {
+            return "CONNECT_TIMEOUT";
+        }
+        if (failure instanceof HttpTimeoutException) {
+            return "REQUEST_TIMEOUT";
+        }
+        for (Throwable current = failure; current != null; current = current.getCause()) {
+            if (current instanceof UnknownHostException || current instanceof UnresolvedAddressException) {
+                return "DNS_RESOLUTION_FAILED";
+            }
+            if (current instanceof java.net.NoRouteToHostException) {
+                return "NO_ROUTE_TO_HOST";
+            }
+            if (current instanceof ConnectException) {
+                String message = current.getMessage();
+                // The JDK asynchronous client reports a closed loopback port as ConnectException(null) with a
+                // ClosedChannelException cause. Preserve that as refused for diagnostics; explicit other connect
+                // errors such as "network is unreachable" remain CONNECTION_FAILED.
+                if (message != null) {
+                    String normalized = message.toLowerCase(java.util.Locale.ROOT);
+                    if (normalized.contains("timed out") || normalized.contains("timeout")) {
+                        return "CONNECT_TIMEOUT";
+                    }
+                    if (!normalized.contains("refused")) {
+                        return "CONNECTION_FAILED";
+                    }
+                }
+                return "CONNECTION_REFUSED";
+            }
+            if (current.getCause() == current) {
+                break;
+            }
+        }
+        return "IO_FAILURE";
     }
 }

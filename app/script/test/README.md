@@ -39,7 +39,7 @@ browser — stays where it was: `script/deploy/scenarios.py` (`dashboard`, `alar
 | `common/transport/lwm2m` | `LwM2MTopicParsingTest` | versioned paths (`/3_1.0/0/1`), version fallback, the bootstrap/registration trigger paths |
 | `application` | `ReportStoreContractTest` | `POST /api/v2/report` takes tenant and author from the session *before* the permission check, ignores them in the request body, stores the document byte for byte |
 | `application` | `CustomerAssignmentRoutesTest` | the four dashboard assignment routes exist, are tenant-admin only, and call the DAO with the dashboard tenant; un-publishing without a public customer is a no-op |
-| `application` | `SimulationControllerTest` | only a tenant-bound simulation engineer reaches the internal solver; optional bounded load factor, request limit, run ID, strict success envelope, every downstream mapping and accepted-only history retention |
+| `application` | `SimulationControllerTest` | only a tenant-bound simulation engineer reaches the internal solver; optional bounded load factor, request limit, run ID, strict success envelope, every downstream mapping, accepted-only history retention and safe failure-kind logs |
 | `application` | `SimulationHistoryControllerTest` | engineer-only history API, trusted owner scoping, UTC timestamps, stable descending pagination, omit result from list, safe failed-detail shape, and indistinguishable invisible/missing records |
 | `application` | `SimulationHistoryServiceTest` | persisted factor/result/error invariants, 8192-byte boundary, invalid identity rejection and owner-scoped DAO delegation |
 | `application` | `SimulationHistorySchemaTest` | fresh install and formal 4.4.2.0 upgrade keep identical table/index DDL, byte/outcome/range database backstops, and the released 4.4.1.0 slot remains untouched |
@@ -47,6 +47,8 @@ browser — stays where it was: `script/deploy/scenarios.py` (`dashboard`, `alar
 | `application` | `SimulationJwtTest` | the existing JWT factory round-trips user, tenant and authority for the simulation engineer without weakening the three existing roles |
 | `application` | `UserRoleAssignmentTest` | ordinary users, system administrators and other-tenant administrators cannot assign the simulation engineer role |
 | `application` | `SimulationEngineerValidatorTest` | a simulation engineer belongs to the current tenant without a customer, while existing role validation remains available |
+| `application` | `UnreadableRequestBodyHandlerTest` | wrong JSON property types and malformed bodies return fixed safe HTTP 400 without Jackson type names or parser locations, while valid tenant objects still reach the controller |
+| `application` | `BaseControllerExceptionMappingTest` | controller-layer exception mapping classifies message conversion failures as BAD_REQUEST_PARAMS with the same fixed client-safe message |
 
 Add a module test next to the module (`src/test/java/...`) and register it in
 `script/test/run.sh` under `module_tests` so the runner picks it up. `script/test/run.sh

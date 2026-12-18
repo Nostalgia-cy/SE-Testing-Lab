@@ -12,6 +12,7 @@ import com.sconnect.server.common.data.simulation.SimulationRunStatus;
 import com.sconnect.server.dao.simulation.SimulationHistoryDao;
 import com.sconnect.server.service.security.model.SecurityUser;
 import com.sconnect.server.service.simulation.InMemorySimulationHistoryDao;
+import com.sconnect.server.service.simulation.SimulationClient;
 import com.sconnect.server.service.simulation.SimulationHistoryPersistenceException;
 import com.sconnect.server.service.simulation.SimulationHistoryService;
 import org.junit.jupiter.api.AfterEach;
@@ -25,8 +26,14 @@ import org.springframework.security.authentication.TestingAuthenticationToken;
 import org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.net.ConnectException;
 import java.net.InetSocketAddress;
+import java.net.NoRouteToHostException;
 import java.net.URI;
+import java.net.UnknownHostException;
+import java.net.http.HttpConnectTimeoutException;
+import java.net.http.HttpTimeoutException;
+import java.nio.channels.UnresolvedAddressException;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
@@ -446,5 +453,29 @@ class SimulationControllerTest {
         assertEquals(SimulationHistoryPersistenceException.SAFE_MESSAGE, error.getMessage());
         assertFalse(error.getMessage().contains("database"));
         assertEquals(1, calls, "a persistence failure must not dispatch the calculation again");
+    }
+
+    @Test
+    void downstreamFailureLogCategoriesStaySeparateWithoutChangingPublicMapping() throws Exception {
+        assertEquals("CONNECT_TIMEOUT", SimulationController.failureType(new HttpConnectTimeoutException("connect")));
+        assertEquals("REQUEST_TIMEOUT", SimulationController.failureType(new HttpTimeoutException("request")));
+        assertEquals("CONNECTION_REFUSED", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new ConnectException("Connection refused"))));
+        var asynchronousRefusal = new ConnectException();
+        asynchronousRefusal.initCause(new java.nio.channels.ClosedChannelException());
+        assertEquals("CONNECTION_REFUSED", SimulationController.failureType(
+                new SimulationClient.UnavailableException(asynchronousRefusal)));
+        assertEquals("CONNECTION_FAILED", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new ConnectException("network is unreachable"))));
+        assertEquals("CONNECT_TIMEOUT", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new ConnectException("Connection timed out"))));
+        assertEquals("DNS_RESOLUTION_FAILED", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new UnknownHostException("simulation"))));
+        assertEquals("DNS_RESOLUTION_FAILED", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new UnresolvedAddressException())));
+        assertEquals("NO_ROUTE_TO_HOST", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new NoRouteToHostException("No route to host"))));
+        assertEquals("IO_FAILURE", SimulationController.failureType(
+                new SimulationClient.UnavailableException(new java.io.IOException("connection reset"))));
     }
 }
