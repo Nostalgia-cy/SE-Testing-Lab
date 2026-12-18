@@ -1,0 +1,7 @@
+> sconnect-sprint1-preview@1.0.0 verify
+> node stage.mjs && vue-tsc --noEmit -p tsconfig.json && vite build && playwright test
+
+.preview-work/src/types/simulation.ts(4,13): error TS2300: Duplicate identifier 'SimulationResult'.
+.preview-work/src/types/simulation.ts(24,13): error TS2300: Duplicate identifier 'SimulationResult'.
+
+Exit code: 2

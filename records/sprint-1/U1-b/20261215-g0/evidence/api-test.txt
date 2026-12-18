@@ -1,0 +1,13 @@
+✔ posts the fixed case through the authenticated core client (0.878625ms)
+✔ rejects invalid success bodies without displaying a partial result (0.298792ms)
+✔ maps each core rejection to a page status without returning response text (0.741667ms)
+✔ enforces the page deadline even when the shared client is waiting (0.265208ms)
+✔ cancels a pending transport when its page is disposed (0.105917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.110416

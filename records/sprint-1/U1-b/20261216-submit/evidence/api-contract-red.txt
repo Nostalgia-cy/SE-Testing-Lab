@@ -1,0 +1,42 @@
+test_every_call_is_served_with_its_verb (test_api_contract.ConsoleCallContract.test_every_call_is_served_with_its_verb) ... ok
+test_the_allowlist_is_empty (test_api_contract.ConsoleCallContract.test_the_allowlist_is_empty) ... ok
+test_the_console_makes_calls (test_api_contract.ConsoleCallContract.test_the_console_makes_calls) ... ok
+test_every_generated_path_is_served (test_api_contract.GeneratedClientContract.test_every_generated_path_is_served) ... ok
+test_every_served_route_is_documented_or_recorded (test_api_contract.GeneratedClientContract.test_every_served_route_is_documented_or_recorded) ... FAIL
+test_the_generated_client_declares_operations (test_api_contract.GeneratedClientContract.test_the_generated_client_declares_operations) ... ok
+test_the_generated_exceptions_are_still_needed (test_api_contract.GeneratedClientContract.test_the_generated_exceptions_are_still_needed) ... ok
+test_the_undocumented_list_has_no_stale_entries (test_api_contract.GeneratedClientContract.test_the_undocumented_list_has_no_stale_entries) ... ok
+test_every_module_that_calls_the_api_imports_a_helper (test_api_contract.ModuleContract.test_every_module_that_calls_the_api_imports_a_helper) ... ok
+test_no_module_calls_request_client_directly (test_api_contract.ModuleContract.test_no_module_calls_request_client_directly) ... ok
+
+======================================================================
+FAIL: test_every_served_route_is_documented_or_recorded (test_api_contract.GeneratedClientContract.test_every_served_route_is_documented_or_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/project/script/test/test_api_contract.py", line 167, in test_every_served_route_is_documented_or_recorded
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [], missing,
+        ^^^^^^^^^^^^
+        "controllers serve these routes but neither the document nor "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "undocumented-routes.txt mentions them (document the endpoint, or add it with a "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "reason):\n" + "\n".join(missing))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['/api/simulation/run']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'/api/simulation/run'
+
+- []
++ ['/api/simulation/run'] : controllers serve these routes but neither the document nor undocumented-routes.txt mentions them (document the endpoint, or add it with a reason):
+/api/simulation/run
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.428s
+
+FAILED (failures=1)
+
+Exit code: 1

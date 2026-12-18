@@ -6,6 +6,7 @@ const consoleRoot = new URL(
 );
 const previewRoot = new URL('./.preview-work/', import.meta.url);
 const files = [
+  'src/types/simulation.ts',
   'src/views/console/simulation/fixed-case.vue',
   'tests/simulation-preview.html',
   'tests/simulation.spec.mjs',

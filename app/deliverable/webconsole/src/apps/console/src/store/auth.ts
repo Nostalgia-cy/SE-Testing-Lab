@@ -16,6 +16,7 @@ import { defineStore } from 'pinia';
 import { getUserInfoApi } from '#/api';
 import { loginApi, logoutApi } from '#/api/console/auth';
 import { getUserToken } from '#/api/console/user';
+import { Authority } from '#/enums';
 import { $t } from '#/locales';
 import { resetRoutes } from '#/router';
 import { getLoginRedirect, getTokenClaims } from '#/utils/auth';
@@ -49,7 +50,9 @@ export const useAuthStore = defineStore('auth', () => {
       throw new Error('Session changed');
     }
     updatePreferences({ app: { locale } });
-    await useSystemStore().loadSystemParams();
+    if (userInfo.scUser.authority !== Authority.SIMULATION_ENGINEER) {
+      await useSystemStore().loadSystemParams();
+    }
     if (version !== sessionVersion.value) {
       throw new Error('Session changed');
     }
@@ -70,7 +73,7 @@ export const useAuthStore = defineStore('auth', () => {
       (pair.scope && pair.scope !== scope) ||
       (!restricted &&
         (!pair.refreshToken ||
-          !['CUSTOMER_USER', 'SYS_ADMIN', 'TENANT_ADMIN'].includes(scope)))
+          !['CUSTOMER_USER', 'SIMULATION_ENGINEER', 'SYS_ADMIN', 'TENANT_ADMIN'].includes(scope)))
     )
       throw new Error($t('authentication.session.invalid'));
     resetRoutes();
