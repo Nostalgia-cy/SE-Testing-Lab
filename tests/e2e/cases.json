@@ -1,0 +1,385 @@
+[
+  {
+    "id": "SIM-ROLE",
+    "requirement_or_risk": "角色分配与登录",
+    "module": "core/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "B1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "租户管理员/仿真工程师",
+    "input": "新仿真账号",
+    "steps": [
+      "管理员创建指定角色",
+      "登录并查询本人",
+      "尝试越权分配角色"
+    ],
+    "expected": "角色正确；越权拒绝；原角色仍可登录",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-MENU",
+    "requirement_or_risk": "菜单与直接页面权限",
+    "module": "webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "U1/B1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师/普通用户",
+    "input": "仿真页面 URL",
+    "steps": [
+      "分别检查菜单和直接路由",
+      "普通用户直接打开"
+    ],
+    "expected": "授权可见可操作；未授权页面拒绝",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-RUN",
+    "requirement_or_risk": "固定真实链路",
+    "module": "core/productservices/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "S1/B1/U1/E1-c；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "固定算例",
+    "steps": [
+      "页面提交",
+      "对照 core 请求、内部调用和结果"
+    ],
+    "expected": "真实 pandapower 结果；成功与收敛明确；不得使用模拟数据",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-ANONYMOUS",
+    "requirement_or_risk": "未登录",
+    "module": "core",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "无账号",
+    "input": "合法运行请求",
+    "steps": [
+      "不带认证直接调用 core"
+    ],
+    "expected": "按 G0 返回未登录错误；无结果/历史副作用",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-FORBIDDEN",
+    "requirement_or_risk": "直接 API 越权",
+    "module": "core",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "普通用户",
+    "input": "合法运行请求",
+    "steps": [
+      "绕过页面直接调用 core"
+    ],
+    "expected": "按 G0 拒绝且不调用计算服务",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-NUMERIC",
+    "requirement_or_risk": "数值、单位与标识",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "S1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "two-bus-20kv-v1 候选",
+    "steps": [
+      "计算并按 ID 对齐节点线路",
+      "核对单位、有限性和容差",
+      "对照页面精度"
+    ],
+    "expected": "电压 p.u./负载率%；对象不缺不重；与独立参考在批准容差内",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-UNKNOWN",
+    "requirement_or_risk": "未知算例",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/S1/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "不存在的 caseId",
+    "steps": [
+      "发送未知算例",
+      "再发合法算例"
+    ],
+    "expected": "明确参数错误；不回退到默认结果；后续合法请求不受污染",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-DEFAULT",
+    "requirement_or_risk": "倍率默认值",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "省略倍率与显式默认倍率",
+    "steps": [
+      "分别计算并按 ID 对照"
+    ],
+    "expected": "默认含义与 G0 一致；相同输入结果一致",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-BOUNDARY",
+    "requirement_or_risk": "倍率上下边界",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "G0 下限/上限和各自邻近合法值",
+    "steps": [
+      "每值独立运行",
+      "记录倍率实际作用的负荷"
+    ],
+    "expected": "边界规则正确；真实结果响应负荷变化",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-RANGE",
+    "requirement_or_risk": "倍率超界",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "下限-ε、上限+ε",
+    "steps": [
+      "分别直接调用 core"
+    ],
+    "expected": "明确参数错误；不启动计算或保存成功结果",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-TYPE",
+    "requirement_or_risk": "类型与空值",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "null、字符串、布尔、数组、对象、空请求体",
+    "steps": [
+      "逐个独立提交",
+      "记录各响应"
+    ],
+    "expected": "按合同拒绝非法类型；布尔不当作数值；默认与空值规则明确",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-NONFINITE",
+    "requirement_or_risk": "非有限数",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "原始 JSON NaN、Infinity、-Infinity、1e309",
+    "steps": [
+      "分别发送原始请求体"
+    ],
+    "expected": "拒绝非标准/溢出数值；无 NaN 成功结果",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-PENDING",
+    "requirement_or_risk": "等待与重复提交",
+    "module": "productservices/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "U1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "可观察等待的测试算例",
+    "steps": [
+      "运行中连续点击/按回车",
+      "查看按钮和请求数"
+    ],
+    "expected": "等待状态明确；按 G0 防重复规则；结束可再提交",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-RESET",
+    "requirement_or_risk": "旧结果清除",
+    "module": "productservices/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "U1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "首次成功、第二次失败",
+    "steps": [
+      "成功后再次运行",
+      "等待和失败时检查页面"
+    ],
+    "expected": "不将上次结果当本次结果；错误状态可读",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-NONCONVERGE",
+    "requirement_or_risk": "不收敛",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "S1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "S1 提供可复现不收敛输入",
+    "steps": [
+      "执行不收敛",
+      "检查页面、API、历史"
+    ],
+    "expected": "显式不收敛；不能包装成功或残留旧数值",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-DOWN",
+    "requirement_or_risk": "服务不可达与内部异常",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "S1/B1/E1-c；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "专用环境不可达端点、受控内部异常",
+    "steps": [
+      "在隔离配置分别注入两种故障并请求",
+      "恢复再运行"
+    ],
+    "expected": "错误分类与 G0 一致；不泄露内部信息；恢复成功",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-TIMEOUT",
+    "requirement_or_risk": "超时",
+    "module": "productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "B1/U1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "专用环境延迟超过 G0 超时",
+    "steps": [
+      "发起一次请求并记录时长",
+      "迟到响应后查看页面历史"
+    ],
+    "expected": "超时在约定界限；迟到结果不覆盖后续请求",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-INDEPENDENCE",
+    "requirement_or_risk": "连续不同输入与并发独立性",
+    "module": "core/productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/S1/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "两个仿真工程师",
+    "input": "不同倍率与重复相同输入",
+    "steps": [
+      "交替及同时运行",
+      "按请求/用户/运行 ID 对账"
+    ],
+    "expected": "无共享网络状态污染；结果不串号；重复策略符合 G0",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-HISTORY",
+    "requirement_or_risk": "历史内容",
+    "module": "core/productservices/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "成功/失败/不收敛各一次",
+    "steps": [
+      "运行后查列表和详情，核对输入、状态、时间、结果"
+    ],
+    "expected": "记录与对应请求一致；时间格式和可见性符合合同",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-PAGING",
+    "requirement_or_risk": "分页排序",
+    "module": "core/productservices",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "Sprint2/G0/B1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "仿真工程师",
+    "input": "超过一页的记录；非法分页参数",
+    "steps": [
+      "逐页获取及翻页",
+      "比较排序边界",
+      "提交负页码/超大页大小"
+    ],
+    "expected": "无遗漏重复；稳定排序；非法分页拒绝或按已确认规则处理",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-TENANT-LIST",
+    "requirement_or_risk": "租户列表隔离",
+    "module": "core",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "B1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "租户A/B工程师",
+    "input": "两租户各自记录",
+    "steps": [
+      "分别运行并查询列表",
+      "请求中伪造 tenantId"
+    ],
+    "expected": "只见本租户允许范围；不信任请求归属",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-TENANT-DETAIL",
+    "requirement_or_risk": "租户详情 ID 隔离",
+    "module": "core",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "B1/G0；G0未确认项不得猜测路径/字段/状态码",
+    "role": "租户A/B工程师",
+    "input": "A的真实记录ID",
+    "steps": [
+      "B直接请求A详情",
+      "伪造用户/租户字段重试"
+    ],
+    "expected": "拒绝访问；不泄露输入、结果或存在性超出合同",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-USER",
+    "requirement_or_risk": "用户可见性与账号切换",
+    "module": "core/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "G0/B1/U1；G0未确认项不得猜测路径/字段/状态码",
+    "role": "同租户两工程师/两租户",
+    "input": "各自产生记录",
+    "steps": [
+      "按批准共享规则检查",
+      "A退出B登录",
+      "浏览历史与返回键"
+    ],
+    "expected": "遵守 G0 用户可见范围；不显示上个账号缓存",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  },
+  {
+    "id": "SIM-MIGRATION",
+    "requirement_or_risk": "升级及原功能回归",
+    "module": "core/webconsole",
+    "version": "4.4.2；标注Sprint2的项目从4.4.3开始；最终4.4.4",
+    "preconditions": "B1/G0/候选版本；G0未确认项不得猜测路径/字段/状态码",
+    "role": "原系统管理员/客户用户",
+    "input": "保留的原账号、设备、权限",
+    "steps": [
+      "备份专用数据库",
+      "按迁移说明升级",
+      "重跑BASE-AUTH/USERS/DEVICE及拒绝路径"
+    ],
+    "expected": "无需清库；原数据可读；既有角色权限不扩大",
+    "entry": "真实core API＋浏览器；G0确认后绑定具体请求",
+    "cleanup": "删除本轮专用测试数据；恢复本轮故障注入配置；保留脱敏证据"
+  }
+]

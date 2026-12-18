@@ -1,0 +1,12 @@
+date: 2026-12-18 Asia/Shanghai
+commit: c049f1f (upstream/main)
+
+python3 -B -m unittest discover -s app/deliverable/productservices/simulation/tests/case -v
+ImportError: No module named 'pandapower'
+Ran 1 test; FAILED (errors=1)
+exit: 1
+
+python3 -B -m unittest discover -s app/deliverable/productservices/simulation/tests/http -v
+not executed after the case suite import blocker
+
+classification: 阻塞（环境依赖缺失），不是业务失败；安装 requirements.txt 后需在新运行目录复验。

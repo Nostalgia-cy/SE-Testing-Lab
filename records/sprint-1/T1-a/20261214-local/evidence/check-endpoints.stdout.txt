@@ -1,0 +1,2 @@
+core routes: 891, console calls: 315
+every console call is served by a controller, with that method

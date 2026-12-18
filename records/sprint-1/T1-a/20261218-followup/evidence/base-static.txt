@@ -1,0 +1,23 @@
+date: 2026-12-18 Asia/Shanghai
+commit: c049f1f (upstream/main)
+
+python3 -B tests/baseline/run_offline.py --source app --output /tmp/t1a-20261218-app-2
+BASE-STATIC-API 通过
+BASE-STATIC-PARITY 通过
+BASE-STATIC-UI 通过
+exit: 0
+
+python3 -B tests/baseline/run_offline.py --source meterials/code --output /tmp/t1a-20261218-baseline-2
+BASE-STATIC-API 通过
+BASE-STATIC-PARITY 通过
+BASE-STATIC-UI 通过
+exit: 0
+
+bash app/script/test/run.sh api
+api contracts: 10 tests OK; all suites passed; exit: 0
+
+bash app/script/test/run.sh parity
+upstream parity: 7 tests OK; all suites passed; exit: 0
+
+bash app/script/test/run.sh ui
+interface contracts: 6 tests OK; browser tests skipped because @playwright/test is not installed; all suites passed; exit: 0

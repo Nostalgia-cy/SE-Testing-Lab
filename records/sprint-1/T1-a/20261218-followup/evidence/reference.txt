@@ -1,0 +1,12 @@
+date: 2026-12-18 Asia/Shanghai
+commit: c049f1f (upstream/main)
+
+python3 -B -m unittest discover -s tests/fixtures/simulation -p 'test_reference.py' -v
+Ran 3 tests ... OK
+exit: 0
+
+python3 -B tests/fixtures/simulation/check_reference.py records/sprint-1/S1-a/20261214-fixed-case/result.json
+BUS-SLACK difference: 0.0
+BUS-LOAD difference: 0.0
+LINE-1 difference: 1.9539925233402755e-12 percentage points
+exit: 0

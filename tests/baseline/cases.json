@@ -1,0 +1,471 @@
+[
+  {
+    "id": "BASE-STATIC-API",
+    "requirement_or_risk": "离线路由与方法契约",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "无服务；Python3",
+    "role": "无账号",
+    "input": "原版源码",
+    "steps": [
+      "执行 API 契约脚本"
+    ],
+    "expected": "10 项契约断言全部通过",
+    "entry": "python3 -B -m unittest discover -s script/test -p test_api_contract.py -v",
+    "cleanup": "无"
+  },
+  {
+    "id": "BASE-STATIC-PARITY",
+    "requirement_or_risk": "原版能力差异清单",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "无服务；Python3",
+    "role": "无账号",
+    "input": "提交内 parity-baseline.json",
+    "steps": [
+      "执行 parity 脚本"
+    ],
+    "expected": "7 项断言通过；已知差距仍保留",
+    "entry": "python3 -B -m unittest discover -s script/test -p test_parity.py -v",
+    "cleanup": "无"
+  },
+  {
+    "id": "BASE-STATIC-UI",
+    "requirement_or_risk": "路由、事件和翻译连线",
+    "module": "webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "无服务；Python3",
+    "role": "无账号",
+    "input": "Vue 源码",
+    "steps": [
+      "执行 UI 契约脚本"
+    ],
+    "expected": "6 项断言通过",
+    "entry": "python3 -B -m unittest discover -s script/test -p test_ui_contract.py -v",
+    "cleanup": "无"
+  },
+  {
+    "id": "BASE-AUTH",
+    "requirement_or_risk": "登录、错误密码、刷新与退出",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console 可用；专用租户",
+    "role": "租户管理员",
+    "input": "正确密码、错误密码、过期令牌",
+    "steps": [
+      "登录并查询当前用户",
+      "错误密码登录",
+      "刷新",
+      "退出后使用旧会话访问受保护页面"
+    ],
+    "expected": "身份及租户正确；错误凭据拒绝；刷新有效；退出不可继续浏览受保护内容",
+    "entry": "浏览器＋API",
+    "cleanup": "退出；撤销测试令牌"
+  },
+  {
+    "id": "BASE-USERS",
+    "requirement_or_risk": "用户及角色原流程",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "两个隔离测试租户",
+    "role": "租户管理员/客户用户",
+    "input": "唯一前缀用户、不同权限角色",
+    "steps": [
+      "新建用户并激活",
+      "登录查询本人",
+      "禁止低权限用户创建管理员",
+      "停用后重试登录"
+    ],
+    "expected": "角色与归属正确；越权拒绝；停用生效",
+    "entry": "浏览器＋API",
+    "cleanup": "删除本轮用户"
+  },
+  {
+    "id": "BASE-TENANT",
+    "requirement_or_risk": "租户、租户配置及使用限额",
+    "module": "core",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "独立测试环境；系统管理员",
+    "role": "系统管理员/租户管理员",
+    "input": "两个租户、低限额租户配置",
+    "steps": [
+      "创建并关联配置",
+      "编辑查询",
+      "达到限额后再创建对象",
+      "另一租户读对象"
+    ],
+    "expected": "CRUD 持久化；限额拒绝；租户不可互读",
+    "entry": "浏览器＋API",
+    "cleanup": "逆序删除本轮对象及租户"
+  },
+  {
+    "id": "BASE-CUSTOMER",
+    "requirement_or_risk": "客户与所有权分配",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "已有租户和设备",
+    "role": "租户管理员/客户用户",
+    "input": "本轮客户、设备",
+    "steps": [
+      "创建客户",
+      "分配设备",
+      "客户查询",
+      "取消分配后再查询"
+    ],
+    "expected": "只见获分配设备；撤回后不可访问",
+    "entry": "浏览器＋API",
+    "cleanup": "删除设备、客户"
+  },
+  {
+    "id": "BASE-DEVICE",
+    "requirement_or_risk": "设备、配置、凭据",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core；测试租户",
+    "role": "租户管理员",
+    "input": "唯一设备名、设备配置、测试凭据",
+    "steps": [
+      "创建配置和设备",
+      "改名",
+      "查询详情和凭据",
+      "删除设备后查询"
+    ],
+    "expected": "字段持久化；凭据不出现在公开列表；删除后不存在",
+    "entry": "浏览器＋API",
+    "cleanup": "删除设备及配置"
+  },
+  {
+    "id": "BASE-ASSET",
+    "requirement_or_risk": "资产、实体视图、关系、分组",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core；已备测试设备",
+    "role": "租户管理员/客户用户",
+    "input": "资产与配置、设备视图、关系、实体组",
+    "steps": [
+      "创建各对象",
+      "添加设备关系与组成员",
+      "查询视图",
+      "移除关系后复查",
+      "客户越权访问"
+    ],
+    "expected": "对象和关系一致；视图范围正确；组权限生效",
+    "entry": "浏览器＋API",
+    "cleanup": "逆序删除视图、关系、组、资产及配置"
+  },
+  {
+    "id": "BASE-TELEMETRY",
+    "requirement_or_risk": "时序、属性、删除及 TTL",
+    "module": "core/connectivity",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/HTTP transport；设备凭据",
+    "role": "租户管理员/设备",
+    "input": "temperature=42、timestamp、server/shared 属性",
+    "steps": [
+      "上报时序",
+      "查询最新与区间",
+      "修改属性并分别读取 scope",
+      "删除指定时间段",
+      "按已配置 TTL 等待再读"
+    ],
+    "expected": "值及时间正确；scope 不串；删除/TTL 按配置生效",
+    "entry": "HTTP transport＋API",
+    "cleanup": "删除本轮设备"
+  },
+  {
+    "id": "BASE-CALCULATED",
+    "requirement_or_risk": "计算字段与地理围栏",
+    "module": "core",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core 规则处理可用",
+    "role": "租户管理员",
+    "input": "数值字段、脚本、围栏内外坐标",
+    "steps": [
+      "逐项创建计算字段",
+      "发布已知输入",
+      "验证计算值及进入/离开事件"
+    ],
+    "expected": "计算和边界事件与配置相符；非法脚本给出错误",
+    "entry": "API＋页面",
+    "cleanup": "删除字段、设备"
+  },
+  {
+    "id": "BASE-ALARM",
+    "requirement_or_risk": "告警产生、确认、分配、清除与评论",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/HTTP transport",
+    "role": "租户管理员",
+    "input": "阈值30；温度31后29；评论",
+    "steps": [
+      "配置规则",
+      "上报31",
+      "确认/分配/评论",
+      "上报29并查询活动日志"
+    ],
+    "expected": "仅符合条件时告警；状态与评论持久化；恢复后清除",
+    "entry": "scenarios.py alarm＋浏览器人工补充",
+    "cleanup": "删除本轮规则、告警、设备"
+  },
+  {
+    "id": "BASE-RULE",
+    "requirement_or_risk": "规则链与脚本已知缺陷",
+    "module": "core",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/HTTP transport",
+    "role": "租户管理员",
+    "input": "SC_EXPRESSION 与 JS 等价转换链",
+    "steps": [
+      "运行 rulechain 场景",
+      "另建 JS 等价链上报相同输入",
+      "查输出及节点事件"
+    ],
+    "expected": "SC_EXPRESSION 结果正确；JS 不得丢消息；既有 JS 缺陷独立登记",
+    "entry": "scenarios.py rulechain＋API",
+    "cleanup": "删除本轮链及设备配置"
+  },
+  {
+    "id": "BASE-DASHBOARD",
+    "requirement_or_risk": "仪表盘设计、分配、实时组件",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console/HTTP transport",
+    "role": "租户管理员/客户用户",
+    "input": "表格、折线、告警组件及新时序",
+    "steps": [
+      "创建并保存布局",
+      "重新打开",
+      "分配客户",
+      "上报数据并观察 WebSocket 更新",
+      "取消分配"
+    ],
+    "expected": "布局持久化；组件更新；客户权限随分配变化",
+    "entry": "scenarios.py dashboard、alarm-push＋浏览器",
+    "cleanup": "取消分配并删除仪表盘和设备"
+  },
+  {
+    "id": "BASE-WIDGET",
+    "requirement_or_risk": "组件、别名、时间窗和 SCADA",
+    "module": "webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console；组件资料",
+    "role": "租户管理员",
+    "input": "支持/降级/未知类型、时间窗、实体别名",
+    "steps": [
+      "分别渲染组件",
+      "改变别名与时间窗",
+      "重开设计器"
+    ],
+    "expected": "已支持项正确；降级明确说明；未知类型不空白；过滤生效",
+    "entry": "浏览器；widgets.sh 仅静态辅助",
+    "cleanup": "删除测试仪表盘/组件"
+  },
+  {
+    "id": "BASE-NOTIFY",
+    "requirement_or_risk": "通知模板、目标、规则与未读",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console/Mailpit",
+    "role": "租户管理员/接收用户",
+    "input": "唯一主题、通知事件",
+    "steps": [
+      "创建模板和目标规则",
+      "触发",
+      "核对 Mailpit 与通知中心",
+      "标记已读"
+    ],
+    "expected": "目标正确；未读数递减；其他用户不可见私人通知",
+    "entry": "浏览器＋API＋Mailpit",
+    "cleanup": "删除规则目标模板及测试邮件"
+  },
+  {
+    "id": "BASE-REPORT",
+    "requirement_or_risk": "报表生成、保存与调度",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console/HTTP transport；模板",
+    "role": "租户管理员",
+    "input": "CSV 模板、周期调度",
+    "steps": [
+      "执行 report/schedule",
+      "下载对照源时序",
+      "暂停调度并观察一个周期"
+    ],
+    "expected": "CSV 内容匹配；存储可读；暂停后不再产生新报表",
+    "entry": "scenarios.py report、schedule＋浏览器",
+    "cleanup": "删除本轮调度、模板、报表、设备"
+  },
+  {
+    "id": "BASE-INTEGRATION",
+    "requirement_or_risk": "集成与转换器",
+    "module": "core",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/integration executor",
+    "role": "租户管理员",
+    "input": "HTTP webhook、上行/下行转换器",
+    "steps": [
+      "执行 integrations",
+      "检查设备时序",
+      "修改转换器后重送",
+      "记录其他26种连接器差距"
+    ],
+    "expected": "真实 webhook 入库；转换与下行正确；未连接类型不计通过",
+    "entry": "scenarios.py integrations",
+    "cleanup": "删除本轮集成及设备"
+  },
+  {
+    "id": "BASE-MQTT",
+    "requirement_or_risk": "MQTT 连接、时序、RPC、网关",
+    "module": "connectivity",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "MQTT gateway/core；MQTT 客户端",
+    "role": "设备/网关凭据",
+    "input": "正确/错误凭据、子设备上报、RPC",
+    "steps": [
+      "连接并订阅",
+      "上报读回",
+      "发起 RPC 并响应",
+      "网关代子设备上报",
+      "错误凭据重连"
+    ],
+    "expected": "鉴权拒绝错误凭据；消息归属及 RPC 对应正确",
+    "entry": "协议客户端＋API",
+    "cleanup": "断开客户端；删除测试网关和设备"
+  },
+  {
+    "id": "BASE-HTTP",
+    "requirement_or_risk": "HTTP 上报、属性和非法令牌",
+    "module": "connectivity",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "HTTP gateway/core",
+    "role": "设备凭据",
+    "input": "有效 JSON、错误 JSON、无效令牌",
+    "steps": [
+      "发送时序并读回",
+      "读取共享属性",
+      "分别提交错误 JSON 和无效令牌"
+    ],
+    "expected": "正常数据一致；错误输入和无效令牌明确拒绝",
+    "entry": "HTTP 客户端＋API",
+    "cleanup": "删除测试设备"
+  },
+  {
+    "id": "BASE-OTHER-PROTOCOL",
+    "requirement_or_risk": "CoAP、LwM2M、SNMP",
+    "module": "connectivity",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "各网关、协议客户端、设备配置",
+    "role": "各协议凭据",
+    "input": "合法消息、错误凭据/对象路径",
+    "steps": [
+      "各协议独立连接上报读回",
+      "非法输入重试",
+      "登记每一协议实际状态"
+    ],
+    "expected": "数据与对象路径对应；非法请求拒绝；不以 MQTT 代替",
+    "entry": "协议客户端＋API",
+    "cleanup": "断开并删除本轮设备"
+  },
+  {
+    "id": "BASE-EDGE",
+    "requirement_or_risk": "首次同步、上下行、离线回补",
+    "module": "edgeruntime",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "独立 edge DB/运行端及云端连接",
+    "role": "边缘专用凭据",
+    "input": "设备、属性、离线期间带序号时序",
+    "steps": [
+      "首次同步",
+      "云端修改属性",
+      "边缘上报",
+      "断开测试边缘连接后写入",
+      "恢复并对账"
+    ],
+    "expected": "上下行一致；离线数据恢复无丢失；重复行为按合同",
+    "entry": "scenarios.py edge＋边缘客户端",
+    "cleanup": "仅恢复测试连接；删除本轮边缘对象"
+  },
+  {
+    "id": "BASE-SESSION-EXTRA",
+    "requirement_or_risk": "注册、2FA、API key",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "core/console/Mailpit；对应功能已配置",
+    "role": "专用测试账号",
+    "input": "验证码、错误验证码、API key",
+    "steps": [
+      "注册并验证",
+      "启用2FA后正确/错误验证码登录",
+      "生成 API key 后访问并撤销重试"
+    ],
+    "expected": "正确认证成功；错误拒绝；撤销 key 无效",
+    "entry": "浏览器＋API",
+    "cleanup": "撤销key；关闭测试2FA；删除账号"
+  },
+  {
+    "id": "BASE-OTA",
+    "requirement_or_risk": "OTA 包及下发",
+    "module": "core",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "测试设备；已知小型固件",
+    "role": "租户管理员/设备",
+    "input": "测试包、校验和、版本",
+    "steps": [
+      "上传包关联设备",
+      "设备请求分块",
+      "拼接校验",
+      "查询更新状态"
+    ],
+    "expected": "字节及摘要一致；版本与状态正确",
+    "entry": "API＋设备客户端",
+    "cleanup": "解除关联并删除测试包和设备"
+  },
+  {
+    "id": "BASE-EXTENDED",
+    "requirement_or_risk": "队列监控、移动应用、AI、Agent、导入导出及外部服务",
+    "module": "core/webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "依 app/doc/parity.md 为各域准备依赖；需逐项确认范围",
+    "role": "专用管理员",
+    "input": "每域最小合法配置与非法配置",
+    "steps": [
+      "逐域执行创建、查询、修改、删除及越权验证",
+      "登记秘密/密钥轮换、白标、IoT Hub、Git版本控制、Trendz 的服务依赖和缺口"
+    ],
+    "expected": "逐域结果单列；缺失 UI 或外部服务不得视为已通过；范围待组长确认",
+    "entry": "API＋浏览器；详细范围见 scope.md",
+    "cleanup": "逆序删除本轮对象；撤销测试外部凭据"
+  },
+  {
+    "id": "BASE-JAVA",
+    "requirement_or_risk": "上游模块单元测试",
+    "module": "core/connectivity",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "JDK25/Maven3.9及已安装 reactor 依赖",
+    "role": "无账号",
+    "input": "run.sh 注册的模块测试",
+    "steps": [
+      "运行 java 套件",
+      "保存每模块 surefire 报告"
+    ],
+    "expected": "各注册测试真实执行；缺依赖记阻塞",
+    "entry": "bash script/test/run.sh java",
+    "cleanup": "无"
+  },
+  {
+    "id": "BASE-UI-BROWSER",
+    "requirement_or_risk": "报表页面模拟浏览器测试",
+    "module": "webconsole",
+    "version": "SConnect 4.4.1；源码锚点 6571b22df72030b6defaa6fe4d2ed2ed72510346/meterials/code",
+    "preconditions": "Node22/pnpm；Playwright；console :3001",
+    "role": "模拟账号",
+    "input": "上游 reports.spec.mjs",
+    "steps": [
+      "运行 UI 浏览器套件",
+      "检查实际执行数量与 skip"
+    ],
+    "expected": "所有浏览器断言通过；模拟 API 单独标识",
+    "entry": "bash script/test/run.sh ui",
+    "cleanup": "停止本轮开发服务器"
+  }
+]

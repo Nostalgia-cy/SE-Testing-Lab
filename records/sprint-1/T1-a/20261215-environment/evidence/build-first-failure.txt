@@ -1,0 +1,745 @@
+ Container deploy-builder-run-d9dae91a4a4c Creating 
+ Container deploy-builder-run-d9dae91a4a4c Created 
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: linux
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 7.0
+[INFO] os.detected.version.major: 7
+[INFO] os.detected.version.minor: 0
+[INFO] os.detected.release: ubuntu
+[INFO] os.detected.release.version: 24.04
+[INFO] os.detected.release.like.ubuntu: true
+[INFO] os.detected.release.like.debian: true
+[INFO] os.detected.classifier: linux-aarch_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] SConnect                                                           [pom]
+[INFO] SConnect Server Commons                                            [pom]
+[INFO] SConnect Server Common Data                                        [jar]
+[INFO] SConnect Server Common Utils                                       [jar]
+[INFO] 
+[INFO] -----------------------< com.sconnect:sconnect >------------------------
+[INFO] Building SConnect 4.4.1-SNAPSHOT                                   [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ sconnect ---
+[INFO] Installing /buildroot/deliverable/core/src/pom.xml to /root/.m2/repository/com/sconnect/sconnect/4.4.1-SNAPSHOT/sconnect-4.4.1-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------------< com.sconnect:common >-------------------------
+[INFO] Building SConnect Server Commons 4.4.1-SNAPSHOT                    [2/4]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ common ---
+[INFO] Installing /buildroot/deliverable/core/src/common/pom.xml to /root/.m2/repository/com/sconnect/common/4.4.1-SNAPSHOT/common-4.4.1-SNAPSHOT.pom
+[INFO] 
+[INFO] ----------------------< com.sconnect.common:data >----------------------
+[INFO] Building SConnect Server Common Data 4.4.1-SNAPSHOT                [3/4]
+[INFO]   from common/data/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:1.12:add-source (add-source) @ data ---
+[INFO] Source directory: /buildroot/deliverable/core/src/common/data/target/generated-sources/java added.
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ data ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/data/src/main/templates
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ data ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1327 source files with javac [debug release 25] to target/classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/tenant/profile/DefaultTenantProfileConfiguration.java:[198,17] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/tenant/profile/DefaultTenantProfileConfiguration.java:[218,18] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/tenant/profile/DefaultTenantProfileConfiguration.java:[220,18] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/HeadingComponent.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/ErrorComponent.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/WeekSunSatInterval.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/ReportDoughnutChartSettings.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/event/DebugConverterEventFilter.java:[8,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/QuarterInterval.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/WeekInterval.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/style/TextAlignment.java:[12,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/scheduler/YearlyRepeat.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/DashboardComponent.java:[16,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/ReportPieChartSettings.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/TimeSeriesChartXAxisSettings.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/ReportFields.java:[12,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/blob/BlobEntityWithCustomerInfo.java:[9,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/style/FontStyle.java:[13,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/TimeseriesChartComponent.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AbstractImageComponent.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/TimeseriesTableComponent.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/ReportBarChartSettings.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/scheduler/DailyRepeat.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/ImageComponent.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/image/ImageWidthType.java:[15,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/LatestChartComponent.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/RichTextComponent.java:[12,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AbstractDataReportComponent.java:[16,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/SchedulerEventFields.java:[17,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/style/BorderType.java:[13,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/MonthInterval.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/DayInterval.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AbstractLayoutReportComponent.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/TimeSeriesChartThreshold.java:[11,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/image/ImageSourceType.java:[14,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AlarmTableComponent.java:[17,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AbstractChartComponent.java:[12,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/configuration/aggregation/single/interval/YearInterval.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/SplitViewComponent.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/DividerComponent.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/SubReportComponent.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/RoleFields.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/ReportInfo.java:[9,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/BarWithLabelsSeriesSettings.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/scheduler/MonthlyRepeat.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/CsvReportTemplateConfig.java:[10,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/TimeSeriesChartYAxisSettings.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/image/ImageAlignment.java:[15,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/permission/GroupPermissionInfo.java:[12,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/style/VerticalAlignment.java:[13,5] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/EntityTableComponent.java:[12,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/AbstractDataWithLayoutReportComponent.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/ReportRangeChartSettings.java:[11,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/scheduler/ScheduledReportInfo.java:[9,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/BlobEntityFields.java:[14,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/permission/QueryContext.java:[42,28] Not generating setter for this field: Setters cannot be generated for final fields.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/permission/QueryContext.java:[46,30] Not generating setter for this field: Setters cannot be generated for final fields.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/PdfReportTemplateConfig.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/ReportTemplateFields.java:[13,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/IntegrationFields.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/style/FontWeight.java:[15,6] Not generating getValue(): A method with that name already exists
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/components/PageBreakComponent.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/event/DebugIntegrationEventFilter.java:[8,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/edgequery/fields/ConverterFields.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/report/configuration/chart/ReportBarChartWithLabelsSettings.java:[11,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/notification/template/TemplatableValue.java:[31,27] containsAny(java.lang.CharSequence,java.lang.CharSequence...) in org.apache.commons.lang3.StringUtils has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/rule/RuleNode.java:[114,17] setDebugMode(boolean) in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/rule/RuleNode.java:[108,20] isDebugMode() in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/converter/Converter.java:[133,20] isDebugMode() in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/integration/AbstractIntegration.java:[110,20] isDebugMode() in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,18] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,18] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,18] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,18] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,18] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,38] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,38] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,38] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,38] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[27,38] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[13,1] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[13,1] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[13,1] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[13,1] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/device/profile/DeviceProfileData.java:[13,1] com.sconnect.server.common.data.device.profile.DeviceProfileAlarm in com.sconnect.server.common.data.device.profile has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/CalculatedField.java:[122,17] setDebugMode(boolean) in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/CalculatedField.java:[116,20] isDebugMode() in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/AlarmRuleDefinition.java:[99,17] setDebugMode(boolean) in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/cf/AlarmRuleDefinition.java:[93,20] isDebugMode() in com.sconnect.server.common.data.HasDebugSettings has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/DockerComposeUtils.java:[36,60] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/DockerComposeUtils.java:[131,60] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/DockerComposeUtils.java:[306,60] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/DockerComposeUtils.java:[330,63] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/DockerComposeUtils.java:[348,59] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/EntityFieldsData.java:[33,15] disable(com.fasterxml.jackson.databind.MapperFeature...) in com.fasterxml.jackson.databind.ObjectMapper has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/sync/versioncontrol/VcUtils.java:[15,28] containsAny(java.lang.CharSequence,java.lang.CharSequence...) in org.apache.commons.lang3.StringUtils has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/sync/versioncontrol/VcUtils.java:[16,28] endsWithAny(java.lang.CharSequence,java.lang.CharSequence...) in org.apache.commons.lang3.StringUtils has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/notification/targets/slack/SlackConversation.java:[49,39] contains(java.lang.CharSequence,java.lang.CharSequence) in org.apache.commons.lang3.StringUtils has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/notification/targets/slack/SlackConversation.java:[59,27] contains(java.lang.CharSequence,java.lang.CharSequence) in org.apache.commons.lang3.StringUtils has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/data/src/main/java/com/sconnect/server/common/data/agent/config/AgentComposeRefUtils.java:[83,60] fields() in com.fasterxml.jackson.databind.JsonNode has been deprecated
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ data ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ data ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ data ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ data ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/data/target/data-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> source:3.2.1:jar (attach-sources) > generate-sources @ data >>>
+[INFO] 
+[INFO] --- build-helper:1.12:add-source (add-source) @ data ---
+[INFO] Source directory: /buildroot/deliverable/core/src/common/data/target/generated-sources/java added.
+[INFO] 
+[INFO] <<< source:3.2.1:jar (attach-sources) < generate-sources @ data <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.2.1:jar (attach-sources) @ data ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ data ---
+[INFO] Installing /buildroot/deliverable/core/src/common/data/pom.xml to /root/.m2/repository/com/sconnect/common/data/4.4.1-SNAPSHOT/data-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/data/target/data-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/data/4.4.1-SNAPSHOT/data-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< com.sconnect.common:util >----------------------
+[INFO] Building SConnect Server Common Utils 4.4.1-SNAPSHOT               [4/4]
+[INFO]   from common/util/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/util/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ util ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 45 source files with javac [debug release 25] to target/classes
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/SconnectScheduledThreadPoolExecutor.java:[14,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/SslUtil.java:[36,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/JacksonUtil.java:[57,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/SystemUtil.java:[19,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/SsrfProtectionValidator.java:[20,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/AzureIotHubUtil.java:[21,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/ExceptionUtil.java:[16,1] Field 'log' already exists.
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/JacksonUtil.java:[89,13] serializationInclusion(com.fasterxml.jackson.annotation.JsonInclude.Include) in com.fasterxml.jackson.databind.cfg.MapperBuilder has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/JacksonUtil.java:[92,13] serializationInclusion(com.fasterxml.jackson.annotation.JsonInclude.Include) in com.fasterxml.jackson.databind.cfg.MapperBuilder has been deprecated
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/JacksonUtil.java:[464,70] unchecked method invocation: method constructCollectionType in class com.fasterxml.jackson.databind.type.TypeFactory is applied to given types
+  required: java.lang.Class<? extends java.util.Collection>,java.lang.Class<?>
+  found:    java.lang.Class,java.lang.Class<capture#1 of ?>
+[WARNING] /buildroot/deliverable/core/src/common/util/src/main/java/com/sconnect/common/util/JacksonUtil.java:[464,71] unchecked conversion
+  required: java.lang.Class<? extends java.util.Collection>
+  found:    java.lang.Class
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ util ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ util ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ util ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ util ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/util/target/util-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ util ---
+[INFO] Installing /buildroot/deliverable/core/src/common/util/pom.xml to /root/.m2/repository/com/sconnect/common/util/4.4.1-SNAPSHOT/util-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/util/target/util-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/util/4.4.1-SNAPSHOT/util-4.4.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for SConnect 4.4.1-SNAPSHOT:
+[INFO] 
+[INFO] SConnect ........................................... SUCCESS [ 19.299 s]
+[INFO] SConnect Server Commons ............................ SUCCESS [  0.002 s]
+[INFO] SConnect Server Common Data ........................ SUCCESS [06:53 min]
+[INFO] SConnect Server Common Utils ....................... SUCCESS [ 11.349 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  08:47 min
+[INFO] Finished at: 2026-12-14T11:57:36Z
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.sconnect:netty-mqtt:jar:4.4.1-SNAPSHOT
+[WARNING] 'parent.relativePath' of POM com.sconnect:netty-mqtt:4.4.1-SNAPSHOT (/buildroot/deliverable/connectivity/src/netty-mqtt/pom.xml) points at com.sconnect.connectivity:connectivity instead of com.sconnect:sconnect, please verify your project structure @ line 10, column 13
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: linux
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 7.0
+[INFO] os.detected.version.major: 7
+[INFO] os.detected.version.minor: 0
+[INFO] os.detected.release: ubuntu
+[INFO] os.detected.release.version: 24.04
+[INFO] os.detected.release.like.ubuntu: true
+[INFO] os.detected.release.like.debian: true
+[INFO] os.detected.classifier: linux-aarch_64
+[INFO] 
+[INFO] ----------------------< com.sconnect:netty-mqtt >-----------------------
+[INFO] Building Netty MQTT Client 4.4.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ netty-mqtt ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/connectivity/src/netty-mqtt/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ netty-mqtt ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 21 source files with javac [debug release 25] to target/classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ netty-mqtt ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ netty-mqtt ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ netty-mqtt ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ netty-mqtt ---
+[INFO] Building jar: /buildroot/deliverable/connectivity/src/netty-mqtt/target/netty-mqtt-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ netty-mqtt ---
+[INFO] Installing /buildroot/deliverable/connectivity/src/netty-mqtt/pom.xml to /root/.m2/repository/com/sconnect/netty-mqtt/4.4.1-SNAPSHOT/netty-mqtt-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/connectivity/src/netty-mqtt/target/netty-mqtt-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/netty-mqtt/4.4.1-SNAPSHOT/netty-mqtt-4.4.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  48.056 s
+[INFO] Finished at: 2026-12-14T11:58:24Z
+[INFO] ------------------------------------------------------------------------
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Detecting the operating system and CPU architecture
+[INFO] ------------------------------------------------------------------------
+[INFO] os.detected.name: linux
+[INFO] os.detected.arch: aarch_64
+[INFO] os.detected.bitness: 64
+[INFO] os.detected.version: 7.0
+[INFO] os.detected.version.major: 7
+[INFO] os.detected.version.minor: 0
+[INFO] os.detected.release: ubuntu
+[INFO] os.detected.release.version: 24.04
+[INFO] os.detected.release.like.ubuntu: true
+[INFO] os.detected.release.like.debian: true
+[INFO] os.detected.classifier: linux-aarch_64
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] SConnect                                                           [pom]
+[INFO] SConnect Server Commons                                            [pom]
+[INFO] SConnect Server Common Data                                        [jar]
+[INFO] SConnect Server Common Messages                                    [jar]
+[INFO] SConnect Server Common Utils                                       [jar]
+[INFO] SConnect Server Common Protobuf and gRPC structures                [jar]
+[INFO] SConnect Server Stats                                              [jar]
+[INFO] SConnect Server Common Cluster API                                 [jar]
+[INFO] SConnect Server Service Info Provider API                          [jar]
+[INFO] SConnect Server Queue components                                   [jar]
+[INFO] SConnect Server Common Cache                                       [jar]
+[INFO] SConnect Script Invoke Commons                                     [pom]
+[INFO] SConnect Server Script invoke API                                  [jar]
+[INFO] SConnect Server Common DAO API                                     [jar]
+[INFO] SConnect Rest Client                                               [jar]
+[INFO] SConnect Report Common                                             [jar]
+[INFO] SConnect Extensions                                                [pom]
+[INFO] SConnect Rule Engine API                                           [jar]
+[INFO] SConnect Server DAO Layer                                          [jar]
+[INFO] 
+[INFO] -----------------------< com.sconnect:sconnect >------------------------
+[INFO] Building SConnect 4.4.1-SNAPSHOT                                  [1/19]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ sconnect ---
+[INFO] Installing /buildroot/deliverable/core/src/pom.xml to /root/.m2/repository/com/sconnect/sconnect/4.4.1-SNAPSHOT/sconnect-4.4.1-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------------< com.sconnect:common >-------------------------
+[INFO] Building SConnect Server Commons 4.4.1-SNAPSHOT                   [2/19]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ common ---
+[INFO] Installing /buildroot/deliverable/core/src/common/pom.xml to /root/.m2/repository/com/sconnect/common/4.4.1-SNAPSHOT/common-4.4.1-SNAPSHOT.pom
+[INFO] 
+[INFO] ----------------------< com.sconnect.common:data >----------------------
+[INFO] Building SConnect Server Common Data 4.4.1-SNAPSHOT               [3/19]
+[INFO]   from common/data/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:1.12:add-source (add-source) @ data ---
+[INFO] Source directory: /buildroot/deliverable/core/src/common/data/target/generated-sources/java added.
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ data ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/data/src/main/templates
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ data ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ data ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ data ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ data ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ data ---
+[INFO] 
+[INFO] >>> source:3.2.1:jar (attach-sources) > generate-sources @ data >>>
+[INFO] 
+[INFO] --- build-helper:1.12:add-source (add-source) @ data ---
+[INFO] Source directory: /buildroot/deliverable/core/src/common/data/target/generated-sources/java added.
+[INFO] 
+[INFO] <<< source:3.2.1:jar (attach-sources) < generate-sources @ data <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.2.1:jar (attach-sources) @ data ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ data ---
+[INFO] Installing /buildroot/deliverable/core/src/common/data/pom.xml to /root/.m2/repository/com/sconnect/common/data/4.4.1-SNAPSHOT/data-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/data/target/data-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/data/4.4.1-SNAPSHOT/data-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------------< com.sconnect.common:message >---------------------
+[INFO] Building SConnect Server Common Messages 4.4.1-SNAPSHOT           [4/19]
+[INFO]   from common/message/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ message ---
+[INFO] Compiling 1 proto file(s) to /buildroot/deliverable/core/src/common/message/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile-custom (default) @ message ---
+[INFO] Compiling 1 proto file(s) to /buildroot/deliverable/core/src/common/message/target/generated-sources/protobuf/grpc-java
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ message ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/message/src/main/resources
+[INFO] Copying 1 resource
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ message ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 72 source files with javac [debug release 25] to target/classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- protobuf:0.6.1:test-compile (default) @ message ---
+[INFO] /buildroot/deliverable/core/src/common/message/src/test/proto does not exist. Review the configuration or consider disabling the plugin.
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ message ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ message ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ message ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ message ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/message/target/message-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> source:3.2.1:jar (attach-sources) > generate-sources @ message >>>
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ message ---
+[INFO] Compiling 1 proto file(s) to /buildroot/deliverable/core/src/common/message/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile-custom (default) @ message ---
+[INFO] Compiling 1 proto file(s) to /buildroot/deliverable/core/src/common/message/target/generated-sources/protobuf/grpc-java
+[INFO] 
+[INFO] <<< source:3.2.1:jar (attach-sources) < generate-sources @ message <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.2.1:jar (attach-sources) @ message ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ message ---
+[INFO] Installing /buildroot/deliverable/core/src/common/message/pom.xml to /root/.m2/repository/com/sconnect/common/message/4.4.1-SNAPSHOT/message-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/message/target/message-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/message/4.4.1-SNAPSHOT/message-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< com.sconnect.common:util >----------------------
+[INFO] Building SConnect Server Common Utils 4.4.1-SNAPSHOT              [5/19]
+[INFO]   from common/util/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/util/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ util ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ util ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ util ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ util ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ util ---
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ util ---
+[INFO] Installing /buildroot/deliverable/core/src/common/util/pom.xml to /root/.m2/repository/com/sconnect/common/util/4.4.1-SNAPSHOT/util-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/util/target/util-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/util/4.4.1-SNAPSHOT/util-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.sconnect.common:proto >----------------------
+[INFO] Building SConnect Server Common Protobuf and gRPC structures 4.4.1-SNAPSHOT [6/19]
+[INFO]   from common/proto/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile (default) @ proto ---
+[INFO] Compiling 4 proto file(s) to /buildroot/deliverable/core/src/common/proto/target/generated-sources/protobuf/java
+[INFO] 
+[INFO] --- protobuf:0.6.1:compile-custom (default) @ proto ---
+[INFO] Compiling 4 proto file(s) to /buildroot/deliverable/core/src/common/proto/target/generated-sources/protobuf/grpc-java
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ proto ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/proto/src/main/resources
+[INFO] Copying 4 resources
+[INFO] Copying 4 resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ proto ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 94 source files with javac [debug release 25] to target/classes
+[WARNING] /buildroot/deliverable/core/src/common/proto/src/main/java/com/sconnect/server/common/util/ProtoUtils.java:[1872,66] getEntityType() in com.sconnect.server.gen.transport.TransportProtos.EntityIdProto has been deprecated
+[INFO] 
+[INFO] --- protobuf:0.6.1:test-compile (default) @ proto ---
+[INFO] /buildroot/deliverable/core/src/common/proto/src/test/proto does not exist. Review the configuration or consider disabling the plugin.
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ proto ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ proto ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ proto ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ proto ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/proto/target/proto-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ proto ---
+[INFO] Installing /buildroot/deliverable/core/src/common/proto/pom.xml to /root/.m2/repository/com/sconnect/common/proto/4.4.1-SNAPSHOT/proto-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/proto/target/proto-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/proto/4.4.1-SNAPSHOT/proto-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.sconnect.common:stats >----------------------
+[INFO] Building SConnect Server Stats 4.4.1-SNAPSHOT                     [7/19]
+[INFO]   from common/stats/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ stats ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/stats/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ stats ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 15 source files with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ stats ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ stats ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ stats ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ stats ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/stats/target/stats-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ stats ---
+[INFO] Installing /buildroot/deliverable/core/src/common/stats/pom.xml to /root/.m2/repository/com/sconnect/common/stats/4.4.1-SNAPSHOT/stats-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/stats/target/stats-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/stats/4.4.1-SNAPSHOT/stats-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< com.sconnect.common:cluster-api >-------------------
+[INFO] Building SConnect Server Common Cluster API 4.4.1-SNAPSHOT        [8/19]
+[INFO]   from common/cluster-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ cluster-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/cluster-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ cluster-api ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 14 source files with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ cluster-api ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ cluster-api ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ cluster-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ cluster-api ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/cluster-api/target/cluster-api-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> source:3.2.1:jar (attach-sources) > generate-sources @ cluster-api >>>
+[INFO] 
+[INFO] <<< source:3.2.1:jar (attach-sources) < generate-sources @ cluster-api <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.2.1:jar (attach-sources) @ cluster-api ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ cluster-api ---
+[INFO] Installing /buildroot/deliverable/core/src/common/cluster-api/pom.xml to /root/.m2/repository/com/sconnect/common/cluster-api/4.4.1-SNAPSHOT/cluster-api-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/cluster-api/target/cluster-api-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/cluster-api/4.4.1-SNAPSHOT/cluster-api-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< com.sconnect.common:discovery-api >------------------
+[INFO] Building SConnect Server Service Info Provider API 4.4.1-SNAPSHOT [9/19]
+[INFO]   from common/discovery-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ discovery-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/discovery-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ discovery-api ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ discovery-api ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ discovery-api ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ discovery-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ discovery-api ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/discovery-api/target/discovery-api-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> source:3.2.1:jar (attach-sources) > generate-sources @ discovery-api >>>
+[INFO] 
+[INFO] <<< source:3.2.1:jar (attach-sources) < generate-sources @ discovery-api <<<
+[INFO] 
+[INFO] 
+[INFO] --- source:3.2.1:jar (attach-sources) @ discovery-api ---
+[INFO] Skipping source per configuration.
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ discovery-api ---
+[INFO] Installing /buildroot/deliverable/core/src/common/discovery-api/pom.xml to /root/.m2/repository/com/sconnect/common/discovery-api/4.4.1-SNAPSHOT/discovery-api-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/discovery-api/target/discovery-api-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/discovery-api/4.4.1-SNAPSHOT/discovery-api-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.sconnect.common:queue >----------------------
+[INFO] Building SConnect Server Queue components 4.4.1-SNAPSHOT         [10/19]
+[INFO]   from common/queue/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ queue ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /buildroot/deliverable/core/src/common/queue/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ queue ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 149 source files with javac [debug release 25] to target/classes
+[WARNING] /buildroot/deliverable/core/src/common/queue/src/main/java/com/sconnect/server/queue/common/consumer/MainQueueConsumerManager.java:[129,68] unchecked cast
+  required: C
+  found:    com.sconnect.server.common.data.queue.QueueConfig
+[WARNING] /buildroot/deliverable/core/src/common/queue/src/main/java/com/sconnect/server/queue/common/consumer/PartitionedQueueConsumerManager.java:[39,67] unchecked cast
+  required: com.sconnect.server.queue.common.consumer.MainQueueConsumerManager<M,com.sconnect.server.common.data.queue.QueueConfig>.ConsumerPerPartitionWrapper
+  found:    com.sconnect.server.queue.common.consumer.MainQueueConsumerManager.ConsumerWrapper<M>
+[WARNING] /buildroot/deliverable/core/src/common/queue/src/main/java/com/sconnect/server/queue/discovery/HashPartitionService.java:[811,41] murmur3_32() in com.google.common.hash.Hashing has been deprecated
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ queue ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ queue ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ queue ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ queue ---
+[INFO] Building jar: /buildroot/deliverable/core/src/common/queue/target/queue-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ queue ---
+[INFO] Installing /buildroot/deliverable/core/src/common/queue/pom.xml to /root/.m2/repository/com/sconnect/common/queue/4.4.1-SNAPSHOT/queue-4.4.1-SNAPSHOT.pom
+[INFO] Installing /buildroot/deliverable/core/src/common/queue/target/queue-4.4.1-SNAPSHOT.jar to /root/.m2/repository/com/sconnect/common/queue/4.4.1-SNAPSHOT/queue-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.sconnect.common:cache >----------------------
+[INFO] Building SConnect Server Common Cache 4.4.1-SNAPSHOT             [11/19]
+[INFO]   from common/cache/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for SConnect 4.4.1-SNAPSHOT:
+[INFO] 
+[INFO] SConnect ........................................... SUCCESS [  0.047 s]
+[INFO] SConnect Server Commons ............................ SUCCESS [  0.002 s]
+[INFO] SConnect Server Common Data ........................ SUCCESS [  0.448 s]
+[INFO] SConnect Server Common Messages .................... SUCCESS [ 22.405 s]
+[INFO] SConnect Server Common Utils ....................... SUCCESS [  0.017 s]
+[INFO] SConnect Server Common Protobuf and gRPC structures  SUCCESS [ 20.144 s]
+[INFO] SConnect Server Stats .............................. SUCCESS [  7.135 s]
+[INFO] SConnect Server Common Cluster API ................. SUCCESS [  1.511 s]
+[INFO] SConnect Server Service Info Provider API .......... SUCCESS [  0.113 s]
+[INFO] SConnect Server Queue components ................... SUCCESS [ 45.605 s]
+[INFO] SConnect Server Common Cache ....................... FAILURE [  5.966 s]
+[INFO] SConnect Script Invoke Commons ..................... SKIPPED
+[INFO] SConnect Server Script invoke API .................. SKIPPED
+[INFO] SConnect Server Common DAO API ..................... SKIPPED
+[INFO] SConnect Rest Client ............................... SKIPPED
+[INFO] SConnect Report Common ............................. SKIPPED
+[INFO] SConnect Extensions ................................ SKIPPED
+[INFO] SConnect Rule Engine API ........................... SKIPPED
+[INFO] SConnect Server DAO Layer .......................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:43 min
+[INFO] Finished at: 2026-12-14T12:00:08Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal on project cache: Could not resolve dependencies for project com.sconnect.common:cache:jar:4.4.1-SNAPSHOT
+[ERROR] dependency: org.springframework.data:spring-data-redis:jar:3.5.12 (compile)
+[ERROR] 	Could not transfer artifact org.springframework.data:spring-data-redis:jar:3.5.12 from/to central (https://repo1.maven.org/maven2/): Premature end of Content-Length delimited message body (expected: 2,271,705; received: 1,376,256)
+[ERROR] 	Could not transfer artifact org.springframework.data:spring-data-redis:jar:3.5.12 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: org.springframework.data:spring-data-keyvalue:jar:3.5.12 (compile)
+[ERROR] 	Could not transfer artifact org.springframework.data:spring-data-keyvalue:jar:3.5.12 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact org.springframework.data:spring-data-keyvalue:jar:3.5.12 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: org.springframework:spring-tx:jar:6.2.19 (compile)
+[ERROR] 	Could not transfer artifact org.springframework:spring-tx:jar:6.2.19 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact org.springframework:spring-tx:jar:6.2.19 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: org.springframework:spring-oxm:jar:6.2.19 (compile)
+[ERROR] 	Could not transfer artifact org.springframework:spring-oxm:jar:6.2.19 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact org.springframework:spring-oxm:jar:6.2.19 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: redis.clients:jedis:jar:6.0.0 (compile)
+[ERROR] 	Could not transfer artifact redis.clients:jedis:jar:6.0.0 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact redis.clients:jedis:jar:6.0.0 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: org.apache.commons:commons-pool2:jar:2.12.1 (compile)
+[ERROR] 	Could not transfer artifact org.apache.commons:commons-pool2:jar:2.12.1 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact org.apache.commons:commons-pool2:jar:2.12.1 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: org.json:json:jar:20250517 (compile)
+[ERROR] 	Could not transfer artifact org.json:json:jar:20250517 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact org.json:json:jar:20250517 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] dependency: redis.clients.authentication:redis-authx-core:jar:0.1.1-beta2 (compile)
+[ERROR] 	Could not transfer artifact redis.clients.authentication:redis-authx-core:jar:0.1.1-beta2 from/to central (https://repo1.maven.org/maven2/): Remote host terminated the handshake
+[ERROR] 	Could not transfer artifact redis.clients.authentication:redis-authx-core:jar:0.1.1-beta2 from/to sconnect-public-repo (https://repo.thingsboard.io/artifactory/libs-release-public): Remote host terminated the handshake
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :cache
+

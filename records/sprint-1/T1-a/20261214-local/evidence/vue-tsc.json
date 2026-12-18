@@ -1,0 +1,20 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "deploy/compose.build.yml",
+    "run",
+    "--rm",
+    "-e",
+    "NODE_OPTIONS=--max-old-space-size=4096",
+    "builder",
+    "bash",
+    "-lc",
+    "cd deliverable/webconsole/src/apps/console && pnpm exec vue-tsc --noEmit"
+  ],
+  "exit_code": 0,
+  "commit": "6571b22df72030b6defaa6fe4d2ed2ed72510346",
+  "scope": "Vue type checking, not browser execution",
+  "recorded_at": "2026-12-14T19:52:32.949564+08:00"
+}

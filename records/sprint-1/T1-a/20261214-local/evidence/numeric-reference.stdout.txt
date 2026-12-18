@@ -1,0 +1,14 @@
+{
+  "reference": {
+    "voltagePu": 0.9991989968543008,
+    "loadingPercent": 30.162729307766934,
+    "angleDegrees": -0.048740459721549646
+  },
+  "absoluteDifferences": {
+    "BUS-SLACK": 0.0,
+    "BUS-LOAD": 0.0,
+    "LINE-1": 1.9539925233402755e-12
+  },
+  "scope": "exported-result verification; not live integration",
+  "tolerances": "candidate from PR #11; leader approval pending"
+}

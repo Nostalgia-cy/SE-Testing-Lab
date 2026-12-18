@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/fixtures/simulation",
+    "-p",
+    "test_reference.py",
+    "-v"
+  ],
+  "cwd": ".",
+  "started_at": "2026-12-14T19:49:30.053776+08:00",
+  "exit_code": 0,
+  "python": "3.14.6",
+  "implementation": "tests/fixtures/simulation at uncommitted working tree; hashes in SHA256SUMS.txt",
+  "scope": "exported result and checker tests, not live service"
+}

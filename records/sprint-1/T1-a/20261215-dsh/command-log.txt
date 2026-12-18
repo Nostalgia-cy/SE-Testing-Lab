@@ -1,0 +1,15 @@
+== workdir: /Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab
+== DSH_SESSION_ID: 1478b494-5f09-4fe2-81bc-1f2378cc6aa7
+== date: 2026-12-15 15:48:09 +0800
+== $ git rev-parse HEAD
+error: missing config key GIT_CONFIG_KEY_0
+fatal: unable to parse command-line config
+EXIT=128
+
+== 诊断：宿主注入了 GIT_CONFIG_COUNT/GIT_CONFIG_KEY_0/GIT_CONFIG_VALUE_0，导致 git 无法解析命令行配置（exit 128）。按任务指示用 env -u 清除这三个变量后再运行 run_offline.py。
+== $ env -u GIT_CONFIG_COUNT -u GIT_CONFIG_KEY_0 -u GIT_CONFIG_VALUE_0 python3 -B tests/baseline/run_offline.py --source meterials/code --output records/sprint-1/T1-a/20261215-dsh/baseline
+BASELINE_EXIT=0 (stdout/stderr: baseline-run.log)
+BASE-STATIC-API 通过
+BASE-STATIC-PARITY 通过
+BASE-STATIC-UI 通过
+== baseline 目录首次由 run_offline.py 创建（运行前目标目录为空），results.json 已生成。

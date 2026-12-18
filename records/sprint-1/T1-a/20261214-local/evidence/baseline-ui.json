@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "script/test",
+    "-p",
+    "test_ui_contract.py",
+    "-v"
+  ],
+  "cwd": "meterials/code",
+  "commit": "6571b22df72030b6defaa6fe4d2ed2ed72510346",
+  "start": "2026-12-14T19:44:00.590382+08:00",
+  "end": "2026-12-14T19:44:00.766802+08:00",
+  "exit_code": 0,
+  "python": "3.14.6",
+  "system": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "kind": "static-source-contract",
+  "stdout": "baseline-ui.stdout.txt",
+  "stderr": "baseline-ui.stderr.txt"
+}

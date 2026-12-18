@@ -1,0 +1,1 @@
+service types: 11 configured values, all referenced through ScServiceTypes

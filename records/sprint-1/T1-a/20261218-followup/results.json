@@ -1,0 +1,11 @@
+[
+  {"id":"BASE-STATIC-API","commit":"c049f1f","source":"meterials/code","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"BASE-STATIC-PARITY","commit":"c049f1f","source":"meterials/code","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"BASE-STATIC-UI","commit":"c049f1f","source":"meterials/code","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"APP-STATIC-API","commit":"c049f1f","source":"app","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"APP-STATIC-PARITY","commit":"c049f1f","source":"app","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"APP-STATIC-UI","commit":"c049f1f","source":"app","actual":"静态断言全部通过","status":"通过","evidence":["evidence/base-static.txt"],"defect_id":null},
+  {"id":"SIM-REFERENCE","commit":"c049f1f","source":"records/sprint-1/S1-a/20261214-fixed-case/result.json","actual":"独立参考检查与3项测试通过","status":"通过","evidence":["evidence/reference.txt"],"defect_id":null},
+  {"id":"SIM-SERVICE-LOCAL","commit":"c049f1f","source":"app/deliverable/productservices/simulation","actual":"未执行：本机 Python 环境缺少 pandapower，导入测试模块即阻塞","status":"阻塞","evidence":["evidence/simulation-unit.txt"],"defect_id":"ENV-02"},
+  {"id":"SIM-CORE-INTEGRATION","commit":"c049f1f","source":"core/webconsole/deployment","actual":"本成员未执行；依赖材料另行归档","status":"未执行","evidence":[],"defect_id":null}
+]
