@@ -1,0 +1,11 @@
+任务ID：T1-a-review-9
+工作区：当前SE-Testing-Lab仓库根
+目标：用真实四角色复核同学4的BASE/SIM/FINAL及首次静态证据，发现遗漏，不宣称完整回归通过。
+允许修改：records/sprint-1/T1-a/新的运行目录；其他文件只读。
+验收：核对51个ID与FINAL引用、五模块覆盖缺口、静态与运行区别、PR11导出数值参考来源，保留真实命令及四角色可见导出。
+
+请项目经理创建requirements/agent_preset=requirements-analyst、developer/agent_preset=developer、tester/agent_preset=test-engineer三个子Agent。先读agent-team/evidence_runner.py。基线复核不适用功能红灯，不能为了通过runner制造红灯；记录此限制。
+requirements检查任务书与用例缺口；developer只读检查执行入口及数值参考，不改冻结测试；tester运行python3 -B tests/baseline/run_offline.py --source meterials/code --output records/sprint-1/T1-a/20261215-dsh-review/baseline，并运行数值检查器。
+每个角色给出简短结论与证据路径，项目经理核对后收尾。不要提交推送Git，不读密钥、不修改meterials、不将模拟或静态当真实集成。不导出隐藏推理。保存实际主子会话ID、可见交接、工具结果和最终结论；缺少任何一项就如实标明。
+
+本次记录目录固定为records/sprint-1/T1-a/20261215-dsh-review。三个角色分别将简短结论写入requirements.md、developer.md、tester.md，项目经理写review.md。若发现缺陷只登记，不修改已有测试。测试命令用python3。不要打开.runtime、.env或凭据。不调用Git提交，不启动Docker；仅处理本任务。主子agent身份及会话ID要明确记录。使用已选模型，不切换模型。不要保存或导出隐藏思考。

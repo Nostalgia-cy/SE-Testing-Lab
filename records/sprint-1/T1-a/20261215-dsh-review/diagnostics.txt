@@ -1,0 +1,7 @@
+dsh: warning: 4 entries did not activate
+preset-project-manager (@deepseek-ai/dsh-agent-preset): pending (waiting for service: agentPresets)
+preset-requirements-analyst (@deepseek-ai/dsh-agent-preset): pending (waiting for service: agentPresets)
+preset-developer (@deepseek-ai/dsh-agent-preset): pending (waiting for service: agentPresets)
+preset-test-engineer (@deepseek-ai/dsh-agent-preset): pending (waiting for service: agentPresets)
+[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)
+dsh: session "session-47fd5c2e-b1f9-4aac-9f87-30eca7fbd501": flush on a closed handle

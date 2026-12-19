@@ -1,0 +1,6 @@
+command: GIT_CONFIG_COUNT=0 mvn -o -B -ntp -nsu -f app/deliverable/core/src/application/pom.xml -Dtest=UnreadableRequestBodyHandlerTest,BaseControllerExceptionMappingTest,SimulationClientTest,SimulationControllerTest,UserRoleAssignmentTest,SimulationEngineerValidatorTest -Dsurefire.failIfNoSpecifiedTests=false test
+cwd: /Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab
+start: 2026-12-18T10:12:59+0800
+end: 2026-12-18T10:13:24+0800
+exit_code: 0
+elapsed_seconds: 24.47

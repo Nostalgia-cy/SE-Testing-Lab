@@ -1,0 +1,2 @@
+PASS real DB write failure returned safe HTTP 500 GENERAL with fixed message; no constraint/driver detail leaked
+PASS failed history write rolled back: A1 count remains 8 and no computed success was returned or stored

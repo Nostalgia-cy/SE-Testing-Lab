@@ -1,0 +1,57 @@
+{
+  "taskId": "B2-DSH-20261217",
+  "sessions": [
+    {
+      "role": "tester",
+      "agentPreset": "test-engineer",
+      "sessionId": "3ddac4b5-98e1-4c83-a857-82cccd6df7db",
+      "parentSession": "session-d620847b-c228-4e79-94de-50b06c85125a",
+      "label": "Tester module tests and evidence check",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "tester.md",
+      "sourceSha256": "fca1c058b9aec48b938e964e74ac187c09421849c97446d12c1408ee3511dcc8",
+      "visibleEventCount": 101
+    },
+    {
+      "role": "developer",
+      "agentPreset": "developer",
+      "sessionId": "5330e43c-fdfa-4158-a227-5b44f2ba7eab",
+      "parentSession": "session-d620847b-c228-4e79-94de-50b06c85125a",
+      "label": "Developer audit five high-risk points",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "developer.md",
+      "sourceSha256": "6916b56f02195c532db415e7d6e4abdeb68fea481a60767811898645bce68db1",
+      "visibleEventCount": 121
+    },
+    {
+      "role": "requirements",
+      "agentPreset": "requirements-analyst",
+      "sessionId": "fb0821b3-713f-45c2-87cf-8f94acf1e414",
+      "parentSession": "session-d620847b-c228-4e79-94de-50b06c85125a",
+      "label": "Requirements mapping B2 audit",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "requirements.md",
+      "sourceSha256": "718c1a5cf12b02f8c97d8eb72dec2ca92e543a569fe4e8c280fababa92a98eeb",
+      "visibleEventCount": 109
+    },
+    {
+      "role": "project-manager",
+      "agentPreset": "project-manager",
+      "sessionId": "session-d620847b-c228-4e79-94de-50b06c85125a",
+      "parentSession": null,
+      "label": null,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": null,
+      "export": "project-manager.md",
+      "sourceSha256": "dc53003133e8c17e02c046587d6065407dda43a37e676c3de41ad68ad08b0299",
+      "visibleEventCount": 83
+    }
+  ]
+}

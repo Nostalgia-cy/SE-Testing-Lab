@@ -1,0 +1,12 @@
+{
+  "command": [
+    "bash",
+    "script/check/widgets.sh",
+    "--check"
+  ],
+  "cwd": "app",
+  "commit": "6571b22df72030b6defaa6fe4d2ed2ed72510346",
+  "started_at": "2026-12-14T11:51:41.396816+00:00",
+  "exit_code": 0,
+  "layer": "static-quality-check"
+}

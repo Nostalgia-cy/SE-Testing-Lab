@@ -1,0 +1,13 @@
+health=healthy
+exit=0
+null 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.9991989968543008}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":30.16272930776498}]}
+0.5 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.999599749450909}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":15.075318335627411}]}
+1.5 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.9987977407815526}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":45.26227028175638}]}
+1.0 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.9991989968543008}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":30.16272930776498}]}
+0.75 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.9993994359976238}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":22.617509912305017}]}
+1.25 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.9989984318420349}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":37.7109812013639}]}
+0.5 200 {"buses":[{"id":"BUS-SLACK","voltagePu":1.0},{"id":"BUS-LOAD","voltagePu":0.999599749450909}],"caseId":"two-bus-20kv-v1","converged":true,"lines":[{"id":"LINE-1","loadingPercent":15.075318335627411}]}
+0.49 400 {"error":{"code":"INVALID_INPUT","message":"loadFactor must be a number from 0.5 to 1.5."}}
+1.51 400 {"error":{"code":"INVALID_INPUT","message":"loadFactor must be a number from 0.5 to 1.5."}}
+true 400 {"error":{"code":"INVALID_INPUT","message":"loadFactor must be a number from 0.5 to 1.5."}}
+"1" 400 {"error":{"code":"INVALID_INPUT","message":"loadFactor must be a number from 0.5 to 1.5."}}

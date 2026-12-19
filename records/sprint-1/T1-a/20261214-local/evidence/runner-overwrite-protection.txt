@@ -1,0 +1,14 @@
+Command: python3 -B tests/baseline/run_offline.py --source meterials/code --output records/sprint-1/T1-a/20261214-runner-check
+Exit: 1
+Expected rejection: existing evidence directory; original evidence retained.
+Traceback (most recent call last):
+  File "/Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab/tests/baseline/run_offline.py", line 48, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab/tests/baseline/run_offline.py", line 19, in main
+    args.output.mkdir(parents=True, exist_ok=False)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'records/sprint-1/T1-a/20261214-runner-check'

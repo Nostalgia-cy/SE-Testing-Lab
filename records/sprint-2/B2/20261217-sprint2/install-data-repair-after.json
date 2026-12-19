@@ -1,0 +1,7 @@
+{
+  "scope": "build-staging-only",
+  "file": "system/widget_types/dashboards.json",
+  "originalSha256": "da4a1f8fca313a354c0d11d79d89c3afc1d22255c487b416ca4cc6cf9bbb65fb",
+  "repairedSha256": "898ba4e08c0690cdf745d904d0a82afa6d67ede665877cf2860614adaa5c4470",
+  "sourceUnchanged": true
+}

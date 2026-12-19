@@ -2,15 +2,92 @@
  [Parameter(Mandatory=$true)][ValidateSet('preflight','prepare','image','dependencies','sync','build','infra','initialize','up','check','stop')][string]$Action,
  [string]$ProxyUrl = '',
  [ValidatePattern('^[a-z][a-z0-9_]{0,62}$')][string]$Database = 'sconnect',
- [string]$PythonExecutable = ''
+ [string]$PythonExecutable = '',
+ [ValidateRange(1,900)][int]$ReadyTimeoutSec = 300
 )
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 $build=Join-Path $PSScriptRoot 'compose.build.yml'
 $core=Join-Path $PSScriptRoot 'compose.core.yml'
+$consoleCompose = @('-f', $core)
+if ($env:SC_CONSOLE_VOLUME) {
+ $consoleCompose += @('-f', (Join-Path $PSScriptRoot 'compose.snapshot.yml'))
+}
 function Invoke-Docker {
  & docker @args
  if ($LASTEXITCODE -ne 0) { throw "Docker command failed ($LASTEXITCODE). Stop and inspect output." }
+}
+# Do not follow redirects to the SPA. Only the setup API can signal readiness.
+function Wait-SetupEndpoint {
+ param([string]$Service, [int]$Port, [string]$Expected)
+ $uri = "http://127.0.0.1:$Port/api/noauth/setup/state"
+ $handler = [System.Net.Http.HttpClientHandler]::new()
+ $handler.UseProxy = $false
+ $handler.AllowAutoRedirect = $false
+ $client = [System.Net.Http.HttpClient]::new($handler)
+ $client.Timeout = [TimeSpan]::FromSeconds(6)
+ $deadline = [System.Threading.CancellationTokenSource]::new($ReadyTimeoutSec * 1000)
+ $clock = [Diagnostics.Stopwatch]::StartNew()
+ $attempt = 0
+ $warm = $Service -eq 'console' -and $Action -eq 'up'
+ $stable = 0
+ $reason = 'no response'
+ try {
+  while (!$deadline.IsCancellationRequested) {
+   $attempt++
+   $reply = $null
+   $matched = $false
+   try {
+    if ($warm -and !$stable) {
+     # Trigger Vite module transformation before counting successful proxy probes.
+     $entry = $client.GetAsync("http://127.0.0.1:$Port/src/main.ts", $deadline.Token).GetAwaiter().GetResult()
+     try {
+      if ([int]$entry.StatusCode -ne 200 -or $entry.Content.Headers.ContentType.MediaType -notin @('text/javascript','application/javascript')) {
+       throw [System.IO.InvalidDataException]::new('console entry unavailable')
+      }
+     } finally { $entry.Dispose() }
+    }
+    $reply = $client.GetAsync($uri, $deadline.Token).GetAwaiter().GetResult()
+    if ([int]$reply.StatusCode -ne 200) {
+     $reason = "HTTP $([int]$reply.StatusCode)"
+    } elseif ($reply.Content.Headers.ContentType.MediaType -ne 'application/json') {
+     $reason = 'unexpected Content-Type'
+    } else {
+     $reason = 'invalid JSON or setup state'
+     $body = $reply.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+     $data = ConvertFrom-Json -InputObject $body -NoEnumerate -ErrorAction Stop
+     if ($data -is [pscustomobject] -and $data.PSObject.Properties.Name -ccontains 'status' -and
+         $data.status -is [string] -and $data.status -cin @('READY','ACCOUNT_REQUIRED')) {
+      if (!$Expected -or $Expected -ceq $data.status) {
+       $matched = $true
+       $stable++
+       if (!$warm -or $stable -ge 3) {
+        Write-Host "$Service => $($data.status) (attempt=$attempt elapsed_ms=$($clock.ElapsedMilliseconds))"
+        return $data.status
+       }
+       $reason = "stability check $stable/3"
+      } else { $reason = 'setup state differs from core' }
+     }
+    }
+   } catch [System.OperationCanceledException] {
+    $reason = 'request timeout'
+   } catch [System.Net.Http.HttpRequestException] {
+    $reason = 'connection failed'
+   } catch {
+    # Error text may include response data. Only log the exception type.
+    $reason = $_.Exception.GetType().Name
+   } finally {
+    if ($reply) { $reply.Dispose() }
+   }
+   if (!$matched) { $stable = 0 }
+   Write-Host "$Service pending (attempt=$attempt elapsed_ms=$($clock.ElapsedMilliseconds) reason=$reason)"
+   if ($deadline.Token.WaitHandle.WaitOne($(if ($matched) { 3000 } else { 1000 }))) { break }
+  }
+  throw "$Service readiness timeout after ${ReadyTimeoutSec}s ($reason). Check service logs. Do not reinitialize."
+ } finally {
+  $deadline.Dispose()
+  $client.Dispose()
+ }
 }
 function Invoke-ProjectPython {
  if ($PythonExecutable) {
@@ -84,14 +161,15 @@ try {
    if ([int]$count.Trim() -gt 0) { throw 'Database is not empty. Initialization refused; do not reset it automatically.' }
    Invoke-Docker compose -f $core --profile setup run --rm installer
   }
-  up { Invoke-Docker compose -f $core up -d core console }
-  check {
-   Invoke-Docker compose -f $core ps
-   foreach ($port in @(28280,28100)) {
-    $uri="http://127.0.0.1:$port/api/noauth/setup/state"
-    $response=Invoke-RestMethod -Uri $uri -TimeoutSec 20 -NoProxy
-    Write-Host "$uri => $($response.status)"
+  { $_ -in @('up','check') } {
+   if ($Action -eq 'up') {
+    Invoke-Docker compose -f $core up -d core
+   } else {
+    Invoke-Docker compose -f $core ps
    }
+   $state = Wait-SetupEndpoint -Service core -Port 28280
+   if ($Action -eq 'up') { Invoke-Docker compose @consoleCompose up -d --no-deps console }
+   $null = Wait-SetupEndpoint -Service console -Port 28100 -Expected $state
   }
   stop { Invoke-Docker compose -f $core stop core console }
  }

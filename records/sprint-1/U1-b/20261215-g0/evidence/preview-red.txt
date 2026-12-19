@@ -1,0 +1,95 @@
+> sconnect-sprint1-preview@1.0.0 verify
+> node stage.mjs && vue-tsc --noEmit -p tsconfig.json && vite build && playwright test
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 3758 modules transformed.
+rendering chunks...
+computing gzip size...
+.preview-work/dist/tests/simulation-preview.html             0.69 kB │ gzip:   0.43 kB
+.preview-work/dist/assets/simulation-preview-D5o6bg1K.css    0.13 kB │ gzip:   0.11 kB
+.preview-work/dist/assets/simulation-preview-DBhFd3P_.js   917.44 kB │ gzip: 269.69 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 370ms
+[WebServer] (node:30781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:30808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 .preview-work/tests/simulation.spec.mjs:9:1 › runs the fixed case and prevents repeat submissions while pending (6.2s)
+(node:30818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 .preview-work/tests/simulation.spec.mjs:39:1 › clears previous results as soon as another calculation starts (5.2s)
+(node:30828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 .preview-work/tests/simulation.spec.mjs:63:3 › reports forbidden without showing result tables (943ms)
+  ✓  4 .preview-work/tests/simulation.spec.mjs:63:3 › reports timeout without showing result tables (954ms)
+  ✓  5 .preview-work/tests/simulation.spec.mjs:63:3 › reports nonconverged without showing result tables (956ms)
+  ✓  6 .preview-work/tests/simulation.spec.mjs:74:1 › supports keyboard operation and keeps both tables in a narrow viewport (922ms)
+
+
+  1) .preview-work/tests/simulation.spec.mjs:9:1 › runs the fixed case and prevents repeat submissions while pending
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('cell', { name: '1.021000', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('cell', { name: '1.021000', exact: true }) with timeout 5000ms
+      - waiting for getByRole('cell', { name: '1.021000', exact: true })
+
+
+      29 |   await expect(
+      30 |     page.getByRole('cell', { name: '1.021000', exact: true }),
+    > 31 |   ).toBeVisible();
+         |     ^
+      32 |   await expect(
+      33 |     page.getByRole('cell', { name: '42.6000', exact: true }),
+      34 |   ).toBeVisible();
+        at [U1-a 基线]/records/sprint-1/U1-a/preview/.preview-work/tests/simulation.spec.mjs:31:5
+
+    Error Context: test-results/simulation-runs-the-fixed--79b5b-t-submissions-while-pending/error-context.md
+
+  2) .preview-work/tests/simulation.spec.mjs:39:1 › clears previous results as soon as another calculation starts
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('cell', { name: '1.021000', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('cell', { name: '1.021000', exact: true }) with timeout 5000ms
+      - waiting for getByRole('cell', { name: '1.021000', exact: true })
+
+
+      45 |   await expect(
+      46 |     page.getByRole('cell', { name: '1.021000', exact: true }),
+    > 47 |   ).toBeVisible();
+         |     ^
+      48 |
+      49 |   await run.click();
+      50 |
+        at [U1-a 基线]/records/sprint-1/U1-a/preview/.preview-work/tests/simulation.spec.mjs:47:5
+
+    Error Context: test-results/simulation-clears-previous-1f658--another-calculation-starts/error-context.md
+
+  2 failed
+    .preview-work/tests/simulation.spec.mjs:9:1 › runs the fixed case and prevents repeat submissions while pending
+    .preview-work/tests/simulation.spec.mjs:39:1 › clears previous results as soon as another calculation starts
+  4 passed (16.5s)
+
+Exit code: 1

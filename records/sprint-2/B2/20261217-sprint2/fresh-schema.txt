@@ -1,0 +1,17 @@
+schema_version=4004002000
+table_count=1
+run_id|uuid|nullable=NO
+tenant_id|uuid|nullable=NO
+user_id|uuid|nullable=NO
+case_id|character varying|nullable=NO
+load_factor|double precision|nullable=NO
+created_at|bigint|nullable=NO
+status|character varying|nullable=NO
+result_json|character varying|nullable=YES
+error_code|character varying|nullable=YES
+CREATE INDEX idx_simulation_history_owner_page ON public.simulation_history USING btree (tenant_id, user_id, created_at DESC, run_id DESC)
+CREATE INDEX idx_simulation_history_owner_run ON public.simulation_history USING btree (tenant_id, user_id, run_id)
+CREATE UNIQUE INDEX simulation_history_pkey ON public.simulation_history USING btree (run_id)
+simulation_history_load_factor_check|CHECK (((load_factor >= (0.5)::double precision) AND (load_factor <= (1.5)::double precision)))
+simulation_history_outcome_check|CHECK (((((status)::text = 'SUCCESS'::text) AND (result_json IS NOT NULL) AND (octet_length((result_json)::text) <= 8192) AND (error_code IS NULL)) OR (((status)::text = ANY ((ARRAY['INVALID_INPUT'::character varying, 'UNKNOWN_CASE'::character varying, 'PAYLOAD_TOO_LARGE'::character varying, 'UNSUPPORTED_MEDIA_TYPE'::character varying, 'NOT_CONVERGED'::character varying, 'SIMULATION_BAD_RESPONSE'::character varying, 'SIMULATION_UNAVAILABLE'::character varying, 'SIMULATION_TIMEOUT'::character varying])::text[])) AND (result_json IS NULL) AND ((error_code)::text = (status)::text))))
+simulation_history_pkey|PRIMARY KEY (run_id)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 (course fixed-case simulation)
+
+- Added the simulation engineer's fixed-case console page using the authenticated
+  core API, with a run identifier, formatted voltage and line loading, and
+  explicit handling of rejected and unsuccessful runs.
+
 ## 2026-12-13 (course Docker deployment)
 
 - Bound published infrastructure ports to loopback when using the course

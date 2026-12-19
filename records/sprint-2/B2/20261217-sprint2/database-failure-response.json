@@ -1,0 +1,9 @@
+{
+  "httpStatus": 500,
+  "body": {
+    "status": 500,
+    "message": "Simulation history storage failed",
+    "errorCode": 2,
+    "timestamp": 1797495892609
+  }
+}

@@ -1,0 +1,8 @@
+test_rejects_missing_duplicate_and_nonconverged_results (test_reference.ReferenceCheckTests.test_rejects_missing_duplicate_and_nonconverged_results) ... ok
+test_rejects_unit_scaling_nonfinite_boolean_and_out_of_tolerance (test_reference.ReferenceCheckTests.test_rejects_unit_scaling_nonfinite_boolean_and_out_of_tolerance) ... ok
+test_voltage_and_current_match_published_analytic_reference (test_reference.ReferenceCheckTests.test_voltage_and_current_match_published_analytic_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

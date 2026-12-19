@@ -1,0 +1,12 @@
+test_every_upstream_entity_type_exists (test_parity.EntityTypeParityTest) ... ok
+test_the_console_entity_enum_follows_the_core (test_parity.EntityTypeParityTest) ... ok
+test_every_upstream_resource_exists (test_parity.PermissionResourceParityTest) ... ok
+test_every_upstream_route_is_served_or_a_recorded_gap (test_parity.RouteParityTest) ... ok
+test_gaps_carry_a_reason (test_parity.RouteParityTest) ... ok
+test_no_recorded_gap_has_been_closed_silently (test_parity.RouteParityTest) ... ok
+test_the_baseline_describes_the_tracked_release (test_parity.RouteParityTest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.349s
+
+OK
