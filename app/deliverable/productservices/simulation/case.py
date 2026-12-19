@@ -1,4 +1,4 @@
-"""Fixed-topology two-bus AC power flow."""
+"""Fixed-topology radial AC power flow."""
 
 import json
 import math
@@ -6,6 +6,7 @@ import math
 import pandapower as pp
 from pandapower.auxiliary import LoadflowNotConverged
 
+THREE_ID = "three-bus-20kv-v1"
 CASE_ID = "two-bus-20kv-v1"
 
 
@@ -36,13 +37,51 @@ def finite_value(value):
 def solve_case(load_factor=1.0):
     if type(load_factor) not in (int, float) or not 0.5 <= load_factor <= 1.5:
         raise InvalidLoadFactor
-    net = build_network(load_factor)
+    return solve_network(build_network(load_factor))
+
+
+class InvalidLoads(ValueError):
+    """Invalid pair of independently specified constant-power loads."""
+
+
+def solve_three(loads):
+    if not isinstance(loads, list) or len(loads) != 2:
+        raise InvalidLoads
+    powers = {}
+    for item in loads:
+        if not isinstance(item, dict) or item.keys() != {"busId", "pMw", "qMvar"}:
+            raise InvalidLoads
+        name, p, q = item["busId"], item["pMw"], item["qMvar"]
+        if name not in ("BUS-A", "BUS-B") or name in powers:
+            raise InvalidLoads
+        if (type(p) not in (int, float) or not 0 <= p <= 2 or
+                type(q) not in (int, float) or not 0 <= q <= .6):
+            raise InvalidLoads
+        powers[name] = p, q
+
+    net = pp.create_empty_network(name=THREE_ID, f_hz=50, sn_mva=1)
+    previous = pp.create_bus(net, vn_kv=20, name="BUS-SLACK")
+    pp.create_ext_grid(net, previous, vm_pu=1., va_degree=0)
+    for index, name in enumerate(("BUS-A", "BUS-B"), 1):
+        bus = pp.create_bus(net, vn_kv=20, name=name)
+        pp.create_line_from_parameters(
+            net, previous, bus, name=f"LINE-{index}", length_km=1,
+            r_ohm_per_km=.2, x_ohm_per_km=.4, c_nf_per_km=0,
+            g_us_per_km=0, max_i_ka=.1,
+        )
+        p, q = powers[name]
+        pp.create_load(net, bus, p_mw=p, q_mvar=q)
+        previous = bus
+    return solve_network(net)
+
+
+def solve_network(net):
     pp.runpp(net, algorithm="nr", init="flat", tolerance_mva=1e-10, numba=False)
     if not net.converged:
         raise LoadflowNotConverged("Fixed case did not converge")
 
     return {
-        "caseId": CASE_ID,
+        "caseId": net.name,
         "converged": True,
         "buses": [
             {"id": name, "voltagePu": finite_value(net.res_bus.at[index, "vm_pu"])}

@@ -1,0 +1,12 @@
+3.13.2 python -B -m unittest discover -s app/deliverable/productservices/simulation/tests/three -v
+test_duplicate_keys_and_tail (test_three.ThreeTests.test_duplicate_keys_and_tail) ... ok
+test_invalid (test_three.ThreeTests.test_invalid) ... ok
+test_sweep (test_three.ThreeTests.test_sweep) ... ok
+test_tail_off_matches_original (test_three.ThreeTests.test_tail_off_matches_original) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.736s
+
+OK
+
+exit=0
