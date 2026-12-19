@@ -1,0 +1,6 @@
+2026-12-18T10:32:05.553Z  INFO 1 --- [.0-28280-exec-9] c.s.s.controller.SimulationController    : Simulation run accepted: runId=bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5
+2026-12-18T10:32:10.593Z  WARN 1 --- [.0-28280-exec-9] c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5, failureType=REQUEST_TIMEOUT, elapsedMs=5039
+2026-12-18T10:32:10.598Z  INFO 1 --- [.0-28280-exec-9] c.s.s.controller.SimulationController    : Simulation run completed: runId=bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5, status=504, code=SIMULATION_TIMEOUT
+2026-12-18T10:32:11.244Z  INFO 1 --- [.0-28280-exec-3] c.s.s.controller.SimulationController    : Simulation run accepted: runId=11393e43-d196-41f4-863e-2e7030525673
+2026-12-18T10:32:11.309Z  INFO 1 --- [.0-28280-exec-3] c.s.s.controller.SimulationController    : Simulation run completed: runId=11393e43-d196-41f4-863e-2e7030525673, status=200, code=OK
+Solver state after recovery: running, healthy

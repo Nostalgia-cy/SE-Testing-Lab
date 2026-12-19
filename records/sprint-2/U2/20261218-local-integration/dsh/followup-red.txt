@@ -1,0 +1,256 @@
+TAP version 13
+# (node:20640) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20640) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: sends the requested multiplier without rounding and validates the echoed value
+ok 1 - sends the requested multiplier without rounding and validates the echoed value
+  ---
+  duration_ms: 6.471917
+  type: 'test'
+  ...
+# Subtest: rejects out-of-range and nonnumeric multipliers before contacting core
+ok 2 - rejects out-of-range and nonnumeric multipliers before contacting core
+  ---
+  duration_ms: 0.215791
+  type: 'test'
+  ...
+# Subtest: posts the fixed case through the authenticated core client
+ok 3 - posts the fixed case through the authenticated core client
+  ---
+  duration_ms: 0.173292
+  type: 'test'
+  ...
+# Subtest: requires the default multiplier when core echoes an omitted input
+not ok 4 - requires the default multiplier when core echoes an omitted input
+  ---
+  duration_ms: 1.089959
+  type: 'test'
+  location: 'app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   buses: [
+    +     {
+    +       id: 'BUS-LOAD',
+    +       voltagePu: 0.9991989968543008
+    +     },
+    +     {
+    +       id: 'BUS-SLACK',
+    +       voltagePu: 1
+    +     }
+    +   ],
+    +   caseId: 'two-bus-20kv-v1',
+    +   converged: true,
+    +   lines: [
+    +     {
+    +       id: 'LINE-1',
+    +       loadingPercent: 30.16272930776498
+    +     }
+    +   ],
+    +   loadFactor: 1.25,
+    +   runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+    -   error: 'failed'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    error: 'failed'
+  actual:
+    runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+    caseId: 'two-bus-20kv-v1'
+    converged: true
+    buses:
+      0:
+        id: 'BUS-LOAD'
+        voltagePu: 0.9991989968543008
+      1:
+        id: 'BUS-SLACK'
+        voltagePu: 1
+    lines:
+      0:
+        id: 'LINE-1'
+        loadingPercent: 30.16272930776498
+    loadFactor: 1.25
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:97:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects invalid success bodies without displaying a partial result
+ok 5 - rejects invalid success bodies without displaying a partial result
+  ---
+  duration_ms: 0.572041
+  type: 'test'
+  ...
+# Subtest: maps each core rejection to a page status without returning response text
+ok 6 - maps each core rejection to a page status without returning response text
+  ---
+  duration_ms: 0.366458
+  type: 'test'
+  ...
+# Subtest: enforces the page deadline even when the shared client is waiting
+ok 7 - enforces the page deadline even when the shared client is waiting
+  ---
+  duration_ms: 1.849083
+  type: 'test'
+  ...
+# Subtest: cancels a pending transport when its page is disposed
+ok 8 - cancels a pending transport when its page is disposed
+  ---
+  duration_ms: 0.191334
+  type: 'test'
+  ...
+# Subtest: uses server paging and sends the caller signal with both history reads
+ok 9 - uses server paging and sends the caller signal with both history reads
+  ---
+  duration_ms: 0.323625
+  type: 'test'
+  ...
+# Subtest: rejects inconsistent pagination and accepts a valid empty page past the end
+not ok 10 - rejects inconsistent pagination and accepts a valid empty page past the end
+  ---
+  duration_ms: 0.592583
+  type: 'test'
+  location: 'app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   data: [
+    +     {
+    +       caseId: 'two-bus-20kv-v1',
+    +       createdAt: '2026-12-18T08:00:00.123Z',
+    +       loadFactor: 1,
+    +       runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6',
+    +       status: 'SUCCESS'
+    +     }
+    +   ],
+    +   hasNext: true,
+    +   totalElements: 1,
+    +   totalPages: 1
+    -   error: 'failed'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    error: 'failed'
+  actual:
+    data:
+      0:
+        runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+        caseId: 'two-bus-20kv-v1'
+        loadFactor: 1
+        createdAt: '2026-12-18T08:00:00.123Z'
+        status: 'SUCCESS'
+    hasNext: true
+    totalElements: 1
+    totalPages: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:224:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: compares requested and returned history UUIDs without regard to casing
+not ok 11 - compares requested and returned history UUIDs without regard to casing
+  ---
+  duration_ms: 0.565416
+  type: 'test'
+  location: 'app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:228:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   error: 'failed'
+    -   caseId: 'two-bus-20kv-v1',
+    -   createdAt: '2026-12-18T08:00:00.123Z',
+    -   loadFactor: 1,
+    -   result: {
+    -     buses: [
+    -       {
+    -         id: 'BUS-LOAD',
+    -         voltagePu: 0.9991989968543008
+    -       },
+    -       {
+    -         id: 'BUS-SLACK',
+    -         voltagePu: 1
+    -       }
+    -     ],
+    -     caseId: 'two-bus-20kv-v1',
+    -     converged: true,
+    -     lines: [
+    -       {
+    -         id: 'LINE-1',
+    -         loadingPercent: 30.16272930776498
+    -       }
+    -     ],
+    -     loadFactor: 1,
+    -     runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+    -   },
+    -   runId: '875273AE-D5C2-45B2-8D09-A69FAB2749C6',
+    -   status: 'SUCCESS'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    runId: '875273AE-D5C2-45B2-8D09-A69FAB2749C6'
+    caseId: 'two-bus-20kv-v1'
+    loadFactor: 1
+    createdAt: '2026-12-18T08:00:00.123Z'
+    status: 'SUCCESS'
+    result:
+      runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+      caseId: 'two-bus-20kv-v1'
+      converged: true
+      buses:
+        0:
+          id: 'BUS-LOAD'
+          voltagePu: 0.9991989968543008
+        1:
+          id: 'BUS-SLACK'
+          voltagePu: 1
+      lines:
+        0:
+          id: 'LINE-1'
+          loadingPercent: 30.16272930776498
+      loadFactor: 1
+  actual:
+    error: 'failed'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:233:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: keeps failure details free of results and rejects mismatched success records
+ok 12 - keeps failure details free of results and rejects mismatched success records
+  ---
+  duration_ms: 0.163417
+  type: 'test'
+  ...
+# Subtest: maps authentication and detail visibility errors without exposing server messages
+ok 13 - maps authentication and detail visibility errors without exposing server messages
+  ---
+  duration_ms: 0.20425
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 10
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 148.85125

@@ -26,10 +26,17 @@
 
       import FixedCase from '../src/views/console/simulation/fixed-case.vue';
 
-      const outcome = new URLSearchParams(location.search).get('outcome');
+      const params = new URLSearchParams(location.search);
+      const outcome = params.get('outcome');
+      const enableMultiplier = params.has('multiplier');
+      const referenceSamples = new Map([
+        [0.5, [0.9995997494508316, 15.075318337797864]],
+        [1, [0.9991989968543008, 30.16272930776694]],
+        [1.5, [0.9987977407815526, 45.262270281756926]],
+      ]);
       let runs = 0;
 
-      async function runCase() {
+      async function runCase(_signal, loadFactor) {
         runs += 1;
         await new Promise((resolve) => setTimeout(resolve, 600));
 
@@ -38,6 +45,16 @@
         }
         if (outcome === 'retry' && runs > 1) {
           throw new Error('Simulated service failure');
+        }
+        if (enableMultiplier) {
+          const [voltagePu, loadingPercent] = referenceSamples.get(loadFactor);
+          return {
+            buses: [{ id: 'BUS-LOAD', voltagePu }, { id: 'BUS-SLACK', voltagePu: 1 }],
+            converged: true,
+            lines: [{ id: 'LINE-1', loadingPercent }],
+            loadFactor,
+            runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6',
+          };
         }
         return {
           buses: [{ id: '节点 1', voltagePu: 1.021 }],
@@ -51,7 +68,7 @@
         render: () => [
           h('h1', '电网仿真'),
           h('p', '页面预览 · 模拟数据'),
-          h(FixedCase, { caseName: '固定小型电网（示例）', runCase }),
+          h(FixedCase, { caseName: '固定小型电网（示例）', enableMultiplier, runCase }),
         ],
       }).mount('#app');
     </script>

@@ -1,0 +1,5 @@
+$ vue-tsc --noEmit --skipLibCheck
+Killed
+/workspace/deliverable/webconsole/src/apps/console:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] webconsole@4.4.0 typecheck: `vue-tsc --noEmit --skipLibCheck`
+Exit status 137

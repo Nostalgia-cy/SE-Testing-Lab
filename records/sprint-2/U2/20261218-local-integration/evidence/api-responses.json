@@ -1,0 +1,551 @@
+{
+  "successes": [
+    {
+      "supplied": null,
+      "run": {
+        "runId": "c5fe31c8-dd81-40aa-acd3-ed7261ce5c6b",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.0,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1.0
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.9991989968543008
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 30.16272930776498
+          }
+        ]
+      },
+      "detail": {
+        "runId": "c5fe31c8-dd81-40aa-acd3-ed7261ce5c6b",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.0,
+        "createdAt": "2026-12-18T06:54:29.021Z",
+        "status": "SUCCESS",
+        "result": {
+          "runId": "c5fe31c8-dd81-40aa-acd3-ed7261ce5c6b",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.0,
+          "converged": true,
+          "buses": [
+            {
+              "id": "BUS-SLACK",
+              "voltagePu": 1.0
+            },
+            {
+              "id": "BUS-LOAD",
+              "voltagePu": 0.9991989968543008
+            }
+          ],
+          "lines": [
+            {
+              "id": "LINE-1",
+              "loadingPercent": 30.16272930776498
+            }
+          ]
+        }
+      }
+    },
+    {
+      "supplied": 1.0,
+      "run": {
+        "runId": "4e178851-766e-4d9a-b7ac-dd49a8ce65a1",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.0,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1.0
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.9991989968543008
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 30.16272930776498
+          }
+        ]
+      },
+      "detail": {
+        "runId": "4e178851-766e-4d9a-b7ac-dd49a8ce65a1",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.0,
+        "createdAt": "2026-12-18T06:54:29.541Z",
+        "status": "SUCCESS",
+        "result": {
+          "runId": "4e178851-766e-4d9a-b7ac-dd49a8ce65a1",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.0,
+          "converged": true,
+          "buses": [
+            {
+              "id": "BUS-SLACK",
+              "voltagePu": 1.0
+            },
+            {
+              "id": "BUS-LOAD",
+              "voltagePu": 0.9991989968543008
+            }
+          ],
+          "lines": [
+            {
+              "id": "LINE-1",
+              "loadingPercent": 30.16272930776498
+            }
+          ]
+        }
+      }
+    },
+    {
+      "supplied": 0.5,
+      "run": {
+        "runId": "bdf00f94-a66d-4974-8fe9-fd7157399b56",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 0.5,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1.0
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.999599749450909
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 15.075318335628982
+          }
+        ]
+      },
+      "detail": {
+        "runId": "bdf00f94-a66d-4974-8fe9-fd7157399b56",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 0.5,
+        "createdAt": "2026-12-18T06:54:29.649Z",
+        "status": "SUCCESS",
+        "result": {
+          "runId": "bdf00f94-a66d-4974-8fe9-fd7157399b56",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 0.5,
+          "converged": true,
+          "buses": [
+            {
+              "id": "BUS-SLACK",
+              "voltagePu": 1.0
+            },
+            {
+              "id": "BUS-LOAD",
+              "voltagePu": 0.999599749450909
+            }
+          ],
+          "lines": [
+            {
+              "id": "LINE-1",
+              "loadingPercent": 15.075318335628982
+            }
+          ]
+        }
+      }
+    },
+    {
+      "supplied": 1.25,
+      "run": {
+        "runId": "67fb4311-c949-4f3d-b635-3a6d9be83c73",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.25,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1.0
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.9989984318420349
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 37.71098120136547
+          }
+        ]
+      },
+      "detail": {
+        "runId": "67fb4311-c949-4f3d-b635-3a6d9be83c73",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.25,
+        "createdAt": "2026-12-18T06:54:29.796Z",
+        "status": "SUCCESS",
+        "result": {
+          "runId": "67fb4311-c949-4f3d-b635-3a6d9be83c73",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "converged": true,
+          "buses": [
+            {
+              "id": "BUS-SLACK",
+              "voltagePu": 1.0
+            },
+            {
+              "id": "BUS-LOAD",
+              "voltagePu": 0.9989984318420349
+            }
+          ],
+          "lines": [
+            {
+              "id": "LINE-1",
+              "loadingPercent": 37.71098120136547
+            }
+          ]
+        }
+      }
+    },
+    {
+      "supplied": 1.5,
+      "run": {
+        "runId": "15c3400c-45f0-43bb-a250-6ea42f1a5e66",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1.0
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.9987977407815526
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 45.26227028175638
+          }
+        ]
+      },
+      "detail": {
+        "runId": "15c3400c-45f0-43bb-a250-6ea42f1a5e66",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5,
+        "createdAt": "2026-12-18T06:54:29.878Z",
+        "status": "SUCCESS",
+        "result": {
+          "runId": "15c3400c-45f0-43bb-a250-6ea42f1a5e66",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.5,
+          "converged": true,
+          "buses": [
+            {
+              "id": "BUS-SLACK",
+              "voltagePu": 1.0
+            },
+            {
+              "id": "BUS-LOAD",
+              "voltagePu": 0.9987977407815526
+            }
+          ],
+          "lines": [
+            {
+              "id": "LINE-1",
+              "loadingPercent": 45.26227028175638
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "value": 0.4999,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "输入参数错误"
+        }
+      }
+    },
+    {
+      "value": 1.5001,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "输入参数错误"
+        }
+      }
+    },
+    {
+      "value": null,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "输入参数错误"
+        }
+      }
+    },
+    {
+      "value": false,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "输入参数错误"
+        }
+      }
+    },
+    {
+      "value": "1.0",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "输入参数错误"
+        }
+      }
+    }
+  ],
+  "realOutage": null,
+  "hidden": {
+    "same_tenant": {
+      "http": 404,
+      "body": {
+        "error": {
+          "code": "HISTORY_NOT_FOUND",
+          "message": "历史记录不存在"
+        }
+      }
+    },
+    "other_tenant": {
+      "http": 404,
+      "body": {
+        "error": {
+          "code": "HISTORY_NOT_FOUND",
+          "message": "历史记录不存在"
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "data": [
+        {
+          "runId": "9857e9da-2389-48b2-8014-d551ba93487c",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:31.309Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "30afa840-83c6-46e2-841e-50d72b5f1e85",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:31.246Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "c5adb6ba-caf4-405e-8b6d-1cdfb778e9ce",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:31.186Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "f76a71fe-4cd5-4188-bf43-6cdfaedd22cd",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:31.123Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "95d9ef9d-2d4b-466b-b49b-56ab0f44ff55",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:31.061Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "7befb940-6620-470c-9571-e2353f3161e8",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.999Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "502f83c7-3be3-43a9-91be-d0877e1ee300",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.924Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "fbb9852a-e947-4b9f-92d0-cdd5d790d2c1",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.826Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "ef97ee46-e10e-4126-8265-57d3a4ba1c5e",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.764Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "db8c5052-9829-403b-877b-8996afef0ed1",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.704Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "630484e0-5487-4e14-98ce-a68e0039f8e0",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.644Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "7abce0ee-5d7f-417f-8c6a-781de9a1c83b",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.582Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "ba59efdc-2923-447d-bf7d-da5ec1587056",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.516Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "ea36d268-14b4-4f40-9e2f-a35dbc69923b",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.450Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "51809890-d61e-47b7-98da-1320f2c28ded",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.387Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "ae4863aa-70d2-4dce-b229-7d91fa7a30a9",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.328Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "c783d087-e729-42b4-9996-9600700a734c",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.267Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "6cf447ac-d23d-44b3-9336-eaf618b274fd",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.205Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "95363398-4980-4d0a-a600-8bd3e25d7ba0",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.144Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "842a09a2-c028-45ae-9fd7-a8f0f5ef94cf",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.083Z",
+          "status": "SUCCESS"
+        }
+      ],
+      "totalElements": 26,
+      "totalPages": 2,
+      "hasNext": true
+    },
+    {
+      "data": [
+        {
+          "runId": "d8d98e5a-f038-446d-b964-5d3d660f3f86",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:30.012Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "15c3400c-45f0-43bb-a250-6ea42f1a5e66",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.5,
+          "createdAt": "2026-12-18T06:54:29.878Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "67fb4311-c949-4f3d-b635-3a6d9be83c73",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.25,
+          "createdAt": "2026-12-18T06:54:29.796Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "bdf00f94-a66d-4974-8fe9-fd7157399b56",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 0.5,
+          "createdAt": "2026-12-18T06:54:29.649Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "4e178851-766e-4d9a-b7ac-dd49a8ce65a1",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.0,
+          "createdAt": "2026-12-18T06:54:29.541Z",
+          "status": "SUCCESS"
+        },
+        {
+          "runId": "c5fe31c8-dd81-40aa-acd3-ed7261ce5c6b",
+          "caseId": "two-bus-20kv-v1",
+          "loadFactor": 1.0,
+          "createdAt": "2026-12-18T06:54:29.021Z",
+          "status": "SUCCESS"
+        }
+      ],
+      "totalElements": 26,
+      "totalPages": 2,
+      "hasNext": false
+    }
+  ],
+  "pastEnd": {
+    "data": [],
+    "totalElements": 26,
+    "totalPages": 2,
+    "hasNext": false
+  }
+}

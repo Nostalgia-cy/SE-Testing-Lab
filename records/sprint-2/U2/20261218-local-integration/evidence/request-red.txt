@@ -1,0 +1,77 @@
+✖ sends the requested multiplier without rounding and validates the echoed value (3.150666ms)
+✖ rejects out-of-range and nonnumeric multipliers before contacting core (0.675375ms)
+✔ posts the fixed case through the authenticated core client (0.148375ms)
+✔ rejects invalid success bodies without displaying a partial result (0.452541ms)
+✔ maps each core rejection to a page status without returning response text (0.443083ms)
+✔ enforces the page deadline even when the shared client is waiting (0.408708ms)
+✔ cancels a pending transport when its page is disposed (0.140208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.32525
+
+✖ failing tests:
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:36:1
+✖ sends the requested multiplier without rounding and validates the echoed value (3.150666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      caseId: 'two-bus-20kv-v1',
+  -   loadFactor: 0.50001
+    }
+
+      at TestContext.<anonymous> (app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:45:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { caseId: 'two-bus-20kv-v1' },
+    expected: { caseId: 'two-bus-20kv-v1', loadFactor: 0.50001 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:53:1
+✖ rejects out-of-range and nonnumeric multipliers before contacting core (0.675375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   buses: [
+  +     {
+  +       id: 'BUS-LOAD',
+  +       voltagePu: 0.9991989968543008
+  +     },
+  +     {
+  +       id: 'BUS-SLACK',
+  +       voltagePu: 1
+  +     }
+  +   ],
+  +   caseId: 'two-bus-20kv-v1',
+  +   converged: true,
+  +   lines: [
+  +     {
+  +       id: 'LINE-1',
+  +       loadingPercent: 30.16272930776498
+  +     }
+  +   ],
+  +   runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6'
+  -   error: 'invalidInput'
+    }
+
+      at TestContext.<anonymous> (app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6', caseId: 'two-bus-20kv-v1', converged: true, buses: [ [Object], [Object] ], lines: [ [Object] ] },
+    expected: { error: 'invalidInput' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

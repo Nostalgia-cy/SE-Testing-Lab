@@ -1,0 +1,11 @@
+Core 8f13a3b00702da3e3259c0fd108c942911d6f0f6
+S1 2ead691e0a9e18a2c215d24e988705a7a79230af
+G0 b7d327a5e92367fea3bc26cc3f285df9238d2c7a
+c049f1fa7b187125f7f9f1f9151f46c0272ac376
+["se-testing-lab/builder:jdk25-node22"] sha256:b245be00b8058dc214a737572e117efe28f84b98bfcbe364fd3adc2672978571
+["se-testing-lab/simulation:sprint1"] sha256:cc2062f552ac557514e57e6f64e89a7a1c5021aa26433e5c7e7edf7d1fcab1bc
+["postgres:16-alpine"] sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+3.13.2 pandapower 3.5.6 waitress 3.0.2
+PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+7e710b2301f9747534c522da9684e1b0e150aa9ac14299f2c1150ac47c8e1bc1  app/deliverable/core/src/application/target/sconnect-4.4.2-SNAPSHOT-boot.jar
+b604614f3297dd7d6651784fb9fcd12d430d350a6a2be5fe17e7bcd0792e0516  deploy/.local/u2-20261218/integration/openapi.json

@@ -1,0 +1,17 @@
+PASS U2-01 real initial factor and input style { width: '100px', border: 'rgb(0, 192, 127)' }
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.isDisabled: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '末页', exact: true })[22m
+
+    at deploy/.local/u2-20261218/integration/verify-browser.mjs:104:35 {
+  log: [
+    "  - waiting for getByRole('button', { name: '末页', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.16.0

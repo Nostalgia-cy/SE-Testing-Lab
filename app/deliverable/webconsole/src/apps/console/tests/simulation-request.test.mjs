@@ -15,7 +15,8 @@ const hooks = registerHooks({
     return nextResolve(modules.get(specifier) ?? specifier, context);
   },
 });
-const { runFixedCase } = await import('../src/api/console/simulation.ts');
+const { getSimulationHistoryDetail, listSimulationHistory, runFixedCase } =
+  await import('../src/api/console/simulation.ts');
 hooks.deregister();
 
 const validResult = {
@@ -32,6 +33,35 @@ const validResult = {
 function coreError(status, data) {
   return { response: { status, data } };
 }
+
+test('sends the requested multiplier without rounding and validates the echoed value', async (t) => {
+  let responseMultiplier = 0.50001;
+  const request = t.mock.method(requestClient, 'request', async () => ({
+    data: { ...validResult, loadFactor: responseMultiplier },
+    status: 200,
+  }));
+  const signal = new AbortController().signal;
+  const result = await runFixedCase(signal, 0.50001);
+  assert.equal(result.loadFactor, 0.50001);
+  assert.deepEqual(JSON.parse(request.mock.calls[0].arguments[1].data), {
+    caseId: 'two-bus-20kv-v1',
+    loadFactor: 0.50001,
+  });
+  responseMultiplier = 1;
+  assert.deepEqual(await runFixedCase(signal, 1.5), { error: 'failed' });
+});
+
+test('rejects out-of-range and nonnumeric multipliers before contacting core', async (t) => {
+  const request = t.mock.method(requestClient, 'request', async () => ({
+    data: validResult,
+    status: 200,
+  }));
+  const signal = new AbortController().signal;
+  for (const value of [0.49999, 1.50001, null, false, '1', Infinity, NaN]) {
+    assert.deepEqual(await runFixedCase(signal, value), { error: 'invalidInput' });
+  }
+  assert.equal(request.mock.callCount(), 0);
+});
 
 test('posts the fixed case through the authenticated core client', async (t) => {
   const request = t.mock.method(requestClient, 'request', async () => ({
@@ -52,6 +82,20 @@ test('posts the fixed case through the authenticated core client', async (t) => 
   assert.equal(config.skipErrorHandler, true);
   assert.equal(config.timeout, 10_000);
   assert.ok(config.signal instanceof AbortSignal);
+});
+
+test('requires the default multiplier when core echoes an omitted input', async (t) => {
+  let loadFactor = 1;
+  t.mock.method(requestClient, 'request', async () => ({
+    data: { ...validResult, loadFactor },
+    status: 200,
+  }));
+  const signal = new AbortController().signal;
+
+  assert.equal((await runFixedCase(signal)).loadFactor, 1);
+  for (loadFactor of [1.25, 1.51, '1', null]) {
+    assert.deepEqual(await runFixedCase(signal), { error: 'failed' });
+  }
 });
 
 test('rejects invalid success bodies without displaying a partial result', async (t) => {
@@ -133,4 +177,91 @@ test('cancels a pending transport when its page is disposed', async (t) => {
 
   await run;
   assert.equal(transportSignal.aborted, true);
+});
+
+const historyItem = {
+  runId: validResult.runId,
+  caseId: validResult.caseId,
+  loadFactor: 1,
+  createdAt: '2026-12-18T08:00:00.123Z',
+  status: 'SUCCESS',
+};
+
+test('uses server paging and sends the caller signal with both history reads', async (t) => {
+  const page = { data: [historyItem], hasNext: false, totalElements: 21, totalPages: 2 };
+  const detail = { ...historyItem, result: { ...validResult, loadFactor: 1 } };
+  const signal = new AbortController().signal;
+  const request = t.mock.method(requestClient, 'request', async (url) => ({
+    data: url.endsWith('/history') ? page : detail,
+    status: 200,
+  }));
+
+  assert.deepEqual(await listSimulationHistory(1, 20, signal), page);
+  assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, signal), detail);
+  const [list, single] = request.mock.calls.map(({ arguments: args }) => args);
+  assert.equal(list[0], '/simulation/history');
+  assert.deepEqual(list[1].params, { page: 1, pageSize: 20 });
+  assert.equal(single[0], `/simulation/history/${historyItem.runId}`);
+  for (const config of [list[1], single[1]]) {
+    assert.equal(config.method, 'GET');
+    assert.equal(config.signal, signal);
+    assert.equal(config.skipErrorHandler, true);
+  }
+});
+
+test('rejects inconsistent pagination and accepts a valid empty page past the end', async (t) => {
+  let data = { data: [], hasNext: false, totalElements: 1, totalPages: 1 };
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  const signal = new AbortController().signal;
+  assert.deepEqual(await listSimulationHistory(1, 1, signal), data);
+
+  for (const badPage of [
+    { data: [historyItem], hasNext: true, totalElements: 1, totalPages: 1 },
+    { data: [historyItem], hasNext: true, totalElements: 1, totalPages: 2 },
+    { data: [historyItem, historyItem], hasNext: true, totalElements: 2, totalPages: 2 },
+  ]) {
+    data = badPage;
+    assert.deepEqual(await listSimulationHistory(0, 1, signal), { error: 'failed' });
+  }
+});
+
+test('compares requested and returned history UUIDs without regard to casing', async (t) => {
+  const runId = historyItem.runId.toUpperCase();
+  const detail = { ...historyItem, runId, result: { ...validResult, loadFactor: 1 } };
+  t.mock.method(requestClient, 'request', async () => ({ data: detail, status: 200 }));
+
+  assert.deepEqual(
+    await getSimulationHistoryDetail(runId, new AbortController().signal),
+    detail,
+  );
+});
+
+test('keeps failure details free of results and rejects mismatched success records', async (t) => {
+  const failure = { ...historyItem, status: 'NOT_CONVERGED', errorCode: 'NOT_CONVERGED' };
+  let data = failure;
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  const signal = new AbortController().signal;
+  assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, signal), failure);
+
+  for (const detail of [
+    { ...failure, result: validResult },
+    { ...failure, errorCode: 'diagnostic detail' },
+    { ...historyItem, result: { ...validResult, loadFactor: 1.5 } },
+    { ...historyItem, result: { ...validResult, runId: '37e29265-b32d-4039-9004-a95953190398', loadFactor: 1 } },
+  ]) {
+    data = detail;
+    assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, signal), { error: 'failed' });
+  }
+});
+
+test('maps authentication and detail visibility errors without exposing server messages', async (t) => {
+  let status;
+  t.mock.method(requestClient, 'request', async () => {
+    throw coreError(status, { error: { code: 'internal', message: 'diagnostic detail' } });
+  });
+  const signal = new AbortController().signal;
+  for (const [http, error] of [[401, 'loginRequired'], [403, 'forbidden'], [404, 'notFound'], [500, 'failed']]) {
+    status = http;
+    assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, signal), { error });
+  }
 });

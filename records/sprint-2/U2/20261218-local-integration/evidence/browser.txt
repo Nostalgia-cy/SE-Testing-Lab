@@ -1,0 +1,8 @@
+PASS U2-01 real initial factor and input style { width: '100px', border: 'rgb(16, 86, 198)' }
+PASS U2-07/U2-09 browser loading, injected list failure, real retry and pagination
+PASS U2-02/U2-03/U2-04/U2-05 real UI run, validation, duplicate click, comparison ef33adff-d18d-487a-893a-570af33e2f43 635a3964-1668-4d7a-b40e-f6f56d81c31d
+PASS U2-08 browser success detail
+PASS U2-08 controlled failed summary and detail, without a result
+PASS U2-06 browser injected timeout, cleared result, real recovery 98bdfadd-5734-422f-99f2-c843f5f36c00
+PASS U2-07/U2-12 same-browser account switch while a real history response is delayed
+PASS Sprint 1 regression, tenant admin cannot enter simulation

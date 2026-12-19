@@ -1,0 +1,34 @@
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 3759 modules transformed.
+rendering chunks...
+computing gzip size...
+.preview-work/dist/tests/simulation-preview.html             0.69 kB │ gzip:   0.43 kB
+.preview-work/dist/assets/simulation-preview-Boj28H4_.css    0.42 kB │ gzip:   0.26 kB
+.preview-work/dist/assets/simulation-preview-DpJAo5CB.js   922.46 kB │ gzip: 271.63 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 471ms
+[WebServer] (node:47662) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:47680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:47711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 .preview-work/tests/simulation.spec.mjs:9:1 › shows the default multiplier and compares both allowed endpoints with the reference (2.2s)
+  ✓  2 .preview-work/tests/simulation.spec.mjs:27:1 › keeps empty or out-of-range input out of the calculation (1.0s)
+  ✓  3 .preview-work/tests/simulation.spec.mjs:44:1 › runs the fixed case and prevents repeat submissions while pending (966ms)
+  ✓  4 .preview-work/tests/simulation.spec.mjs:74:1 › clears previous results as soon as another calculation starts (2.0s)
+  ✓  5 .preview-work/tests/simulation.spec.mjs:98:3 › reports forbidden without showing result tables (957ms)
+  ✓  6 .preview-work/tests/simulation.spec.mjs:98:3 › reports timeout without showing result tables (955ms)
+  ✓  7 .preview-work/tests/simulation.spec.mjs:98:3 › reports nonconverged without showing result tables (937ms)
+  ✓  8 .preview-work/tests/simulation.spec.mjs:109:1 › supports keyboard operation and keeps both tables in a narrow viewport (916ms)
+
+  8 passed (11.4s)

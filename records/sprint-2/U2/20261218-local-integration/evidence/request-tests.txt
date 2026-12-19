@@ -1,0 +1,73 @@
+TAP version 13
+# (node:64092) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64092) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: sends the requested multiplier without rounding and validates the echoed value
+ok 1 - sends the requested multiplier without rounding and validates the echoed value
+  ---
+  duration_ms: 1.707458
+  type: 'test'
+  ...
+# Subtest: rejects out-of-range and nonnumeric multipliers before contacting core
+ok 2 - rejects out-of-range and nonnumeric multipliers before contacting core
+  ---
+  duration_ms: 3.106292
+  type: 'test'
+  ...
+# Subtest: posts the fixed case through the authenticated core client
+ok 3 - posts the fixed case through the authenticated core client
+  ---
+  duration_ms: 0.492292
+  type: 'test'
+  ...
+# Subtest: rejects invalid success bodies without displaying a partial result
+ok 4 - rejects invalid success bodies without displaying a partial result
+  ---
+  duration_ms: 0.704667
+  type: 'test'
+  ...
+# Subtest: maps each core rejection to a page status without returning response text
+ok 5 - maps each core rejection to a page status without returning response text
+  ---
+  duration_ms: 0.4285
+  type: 'test'
+  ...
+# Subtest: enforces the page deadline even when the shared client is waiting
+ok 6 - enforces the page deadline even when the shared client is waiting
+  ---
+  duration_ms: 1.084875
+  type: 'test'
+  ...
+# Subtest: cancels a pending transport when its page is disposed
+ok 7 - cancels a pending transport when its page is disposed
+  ---
+  duration_ms: 0.62175
+  type: 'test'
+  ...
+# Subtest: uses server paging and sends the caller signal with both history reads
+ok 8 - uses server paging and sends the caller signal with both history reads
+  ---
+  duration_ms: 0.559916
+  type: 'test'
+  ...
+# Subtest: keeps failure details free of results and rejects mismatched success records
+ok 9 - keeps failure details free of results and rejects mismatched success records
+  ---
+  duration_ms: 0.307458
+  type: 'test'
+  ...
+# Subtest: maps authentication and detail visibility errors without exposing server messages
+ok 10 - maps authentication and detail visibility errors without exposing server messages
+  ---
+  duration_ms: 0.400541
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138.02925

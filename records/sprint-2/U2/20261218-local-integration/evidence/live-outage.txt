@@ -1,0 +1,3 @@
+PASS U2-06 history remained readable during solver pause, POST returned 504 SIMULATION_TIMEOUT 5097ms
+PASS U2-08 failed summary and detail persisted the safe code and no result bd30ec2c-5798-4ee6-b7a3-42fbbe9d5be5
+PASS U2-06/U2-10 recovered the same factor, stored SUCCESS, and retained the failure 11393e43-d196-41f4-863e-2e7030525673
