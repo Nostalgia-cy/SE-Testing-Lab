@@ -79,7 +79,8 @@ class SimulationClientTest {
         }
         var unreachable = new SimulationClient(URI.create("http://127.0.0.1:" + closedPort + "/simulate"),
                 Duration.ofMillis(500), Duration.ofSeconds(1));
-        assertThrows(SimulationClient.UnavailableException.class, () -> unreachable.run("{}"));
+        var unavailable = assertThrows(SimulationClient.UnavailableException.class, () -> unreachable.run("{}"));
+        assertInstanceOf(java.net.ConnectException.class, unavailable.getCause());
     }
 
     @Test

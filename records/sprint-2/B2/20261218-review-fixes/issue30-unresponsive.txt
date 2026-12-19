@@ -1,0 +1,4 @@
+request 1: HTTP 504, elapsed_ms=5509.7, body={"error":{"code":"SIMULATION_TIMEOUT","message":"请求超时"}}
+PASS unresponsive network endpoint request 1: overall timeout maps to G0 504 SIMULATION_TIMEOUT
+request 2: HTTP 504, elapsed_ms=5013.6, body={"error":{"code":"SIMULATION_TIMEOUT","message":"请求超时"}}
+PASS unresponsive network endpoint request 2: overall timeout maps to G0 504 SIMULATION_TIMEOUT

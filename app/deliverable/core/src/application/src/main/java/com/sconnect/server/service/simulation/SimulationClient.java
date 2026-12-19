@@ -21,6 +21,10 @@ public final class SimulationClient {
         public UnavailableException() {
             super("Simulation service unavailable");
         }
+
+        public UnavailableException(Throwable cause) {
+            super("Simulation service unavailable", cause);
+        }
     }
 
     private final HttpClient client;
@@ -55,7 +59,7 @@ public final class SimulationClient {
             if (e.getCause() instanceof HttpTimeoutException timeout) {
                 throw timeout;
             }
-            throw new UnavailableException();
+            throw new UnavailableException(e.getCause() != null ? e.getCause() : e);
         }
         return new Response(response.statusCode(), response.body());
     }

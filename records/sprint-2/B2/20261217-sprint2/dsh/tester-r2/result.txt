@@ -1,0 +1,11 @@
+cwd: /Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab
+exit_code: 0
+elapsed_seconds: 20.72
+tests_run: 23
+failures: 0
+errors: 0
+skipped: 0
+test_classes: SimulationControllerTest(12), SimulationHistoryControllerTest(4), SimulationHistoryServiceTest(5), SimulationHistorySchemaTest(2)
+scope_note: this command selects 4 classes (23 tests); parent 32 tests = 8 classes (additional 9 tests in SimulationClientTest/SimulationJwtTest/UserRoleAssignmentTest/SimulationEngineerValidatorTest not run here)
+maven_total_time_s: 19.721
+stderr: 328 bytes (JDK sun.misc.Unsafe deprecation warnings only)

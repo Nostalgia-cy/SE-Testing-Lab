@@ -1,0 +1,5 @@
+PASS before stop: HTTP 200 converged=True elapsed_ms=609.59 runId=3a1803f7-97d1-49be-93b0-e36f914a0fd9
+PASS loopback stopped service request 1: HTTP 503 SIMULATION_UNAVAILABLE elapsed_ms=12.63
+PASS loopback stopped service request 2: HTTP 503 SIMULATION_UNAVAILABLE elapsed_ms=6.53
+PASS recovered service retry: HTTP 200 converged=True elapsed_ms=67.31 runId=c6643e78-8df6-48b4-bd88-4941604125cb
+SUMMARY loopback closed port refuses immediately -> G0 503 SIMULATION_UNAVAILABLE, two attempts, then recovery succeeds

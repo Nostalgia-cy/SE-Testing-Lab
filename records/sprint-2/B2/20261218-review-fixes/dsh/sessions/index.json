@@ -1,0 +1,57 @@
+{
+  "taskId": "B2-DSH-20261218-FEEDBACK",
+  "sessions": [
+    {
+      "role": "tester",
+      "agentPreset": "test-engineer",
+      "sessionId": "6d805bb0-4f00-4b15-8661-77bcf2d3cdd1",
+      "parentSession": "session-0225647e-d43d-4285-9d09-24f1551360ab",
+      "label": "独立复跑六类模块测试",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "tester.md",
+      "sourceSha256": "58a8d0e04c974b3b48146b935305c6044d2bfdfa30777790b28e9b8dcc0efbbb",
+      "visibleEventCount": 34
+    },
+    {
+      "role": "requirements",
+      "agentPreset": "requirements-analyst",
+      "sessionId": "81ce36ea-fa10-46ef-b216-2d5d08a31baa",
+      "parentSession": "session-0225647e-d43d-4285-9d09-24f1551360ab",
+      "label": "核对 Issue #31/#30 验收",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "requirements.md",
+      "sourceSha256": "13a7fc3fd9f2c92d310ee2d064d2c41a39f5c2f37f3be9116859b1a71ca13520",
+      "visibleEventCount": 54
+    },
+    {
+      "role": "developer",
+      "agentPreset": "developer",
+      "sessionId": "bacde00d-2664-4f1e-b8a8-232a01d4e662",
+      "parentSession": "session-0225647e-d43d-4285-9d09-24f1551360ab",
+      "label": "只读审查错误映射与脱敏",
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "export": "developer.md",
+      "sourceSha256": "7a529444d0058f68887fa1eb88f0654a106d482b70f35ee170661dfa047341f9",
+      "visibleEventCount": 66
+    },
+    {
+      "role": "project-manager",
+      "agentPreset": "project-manager",
+      "sessionId": "session-0225647e-d43d-4285-9d09-24f1551360ab",
+      "parentSession": null,
+      "label": null,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": null,
+      "export": "project-manager.md",
+      "sourceSha256": "0eff366e5dcf18a9989d55ed5c2020ca5a9337475ca572d0b5ae8b5ee8a52a25",
+      "visibleEventCount": 93
+    }
+  ]
+}

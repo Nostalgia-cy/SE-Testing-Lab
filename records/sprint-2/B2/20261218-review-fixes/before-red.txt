@@ -1,0 +1,12 @@
+PASS sys_admin login
+PASS customer_a login
+PASS tenant_admin_a login
+PASS tenant_admin_b login
+BASELINE database user count=7
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-2/B2/20261218-review-fixes/verify_issue31.py", line 103, in <module>
+    assert_safe_400(f"{role}: {label}", http("POST", "/api/user?sendActivationMail=false", raw=raw, token=tokens[role]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-2/B2/20261218-review-fixes/verify_issue31.py", line 73, in assert_safe_400
+    raise AssertionError(f"{label}: expected safe HTTP 400, received status={status}, body={raw}")
+AssertionError: customer_a: tenantId UUID string: expected safe HTTP 400, received status=500, body={"status":500,"message":"JSON parse error: class com.fasterxml.jackson.databind.node.TextNode cannot be cast to class com.fasterxml.jackson.databind.node.ObjectNode (com.fasterxml.jackson.databind.node.TextNode and com.fasterxml.jackson.databind.node.ObjectNode are in unnamed module of loader org.springframework.boot.loader.launch.LaunchedClassLoader @1fb3ebeb)","errorCode":2,"timestamp":1797559308980}

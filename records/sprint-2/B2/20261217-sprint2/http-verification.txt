@@ -1,0 +1,318 @@
+PASS sys_admin real password login
+PASS sys_admin authenticated profile
+PASS sys_admin token authority
+PASS tenant_admin_a real password login
+PASS tenant_admin_a authenticated profile
+PASS tenant_admin_a token authority
+PASS tenant_admin_b real password login
+PASS tenant_admin_b authenticated profile
+PASS tenant_admin_b token authority
+PASS customer_a real password login
+PASS customer_a authenticated profile
+PASS customer_a token authority
+PASS engineer_a1 real password login
+PASS engineer_a1 authenticated profile
+PASS engineer_a1 token authority
+PASS engineer_a2 real password login
+PASS engineer_a2 authenticated profile
+PASS engineer_a2 token authority
+PASS engineer_b1 real password login
+PASS engineer_b1 authenticated profile
+PASS engineer_b1 token authority
+PASS engineer wrong password rejected HTTP status
+PASS anonymous run rejected HTTP status
+PASS anonymous history rejected HTTP status
+PASS invalid token run rejected HTTP status
+PASS invalid token history rejected HTTP status
+PASS tampered token run rejected HTTP status
+PASS tampered token history rejected HTTP status
+PASS sys_admin run denied HTTP status
+PASS sys_admin list denied HTTP status
+PASS sys_admin detail denied HTTP status
+PASS tenant_admin_a run denied HTTP status
+PASS tenant_admin_a list denied HTTP status
+PASS tenant_admin_a detail denied HTTP status
+PASS tenant_admin_b run denied HTTP status
+PASS tenant_admin_b list denied HTTP status
+PASS tenant_admin_b detail denied HTTP status
+PASS customer_a run denied HTTP status
+PASS customer_a list denied HTTP status
+PASS customer_a detail denied HTTP status
+PASS engineer cannot assign engineer role
+PASS fresh engineer history list
+PASS fresh history shape
+PASS fresh history empty
+PASS below lower bound HTTP status
+PASS below lower bound error code
+PASS below lower bound safe message
+PASS above upper bound HTTP status
+PASS above upper bound error code
+PASS above upper bound safe message
+PASS boolean factor HTTP status
+PASS boolean factor error code
+PASS boolean factor safe message
+PASS string factor HTTP status
+PASS string factor error code
+PASS string factor safe message
+PASS null factor HTTP status
+PASS null factor error code
+PASS null factor safe message
+PASS array factor HTTP status
+PASS array factor error code
+PASS array factor safe message
+PASS object factor HTTP status
+PASS object factor error code
+PASS object factor safe message
+PASS forged tenantId HTTP status
+PASS forged tenantId error code
+PASS forged tenantId safe message
+PASS forged userId HTTP status
+PASS forged userId error code
+PASS forged userId safe message
+PASS forged runId HTTP status
+PASS forged runId error code
+PASS forged runId safe message
+PASS forged endpoint HTTP status
+PASS forged endpoint error code
+PASS forged endpoint safe message
+PASS missing case HTTP status
+PASS missing case error code
+PASS missing case safe message
+PASS blank case HTTP status
+PASS blank case error code
+PASS blank case safe message
+PASS unknown case rejected before history HTTP status
+PASS unknown case rejected before history error code
+PASS unknown case rejected before history safe message
+PASS empty body HTTP status
+PASS empty body error code
+PASS empty body safe message
+PASS malformed JSON HTTP status
+PASS malformed JSON error code
+PASS malformed JSON safe message
+PASS duplicate loadFactor HTTP status
+PASS duplicate loadFactor error code
+PASS duplicate loadFactor safe message
+PASS NaN literal HTTP status
+PASS NaN literal error code
+PASS NaN literal safe message
+PASS overflow literal HTTP status
+PASS overflow literal error code
+PASS overflow literal safe message
+PASS trailing JSON HTTP status
+PASS trailing JSON error code
+PASS trailing JSON safe message
+PASS non-JSON media type HTTP status
+PASS non-JSON media type error code
+PASS non-JSON media type safe message
+PASS oversize request rejected HTTP status
+PASS oversize request rejected error code
+PASS oversize request rejected safe message
+PASS all rejected requests leave history empty
+PASS engineer A1 default HTTP 200
+PASS engineer A1 default public fields
+PASS engineer A1 default case
+PASS engineer A1 default converged
+PASS engineer A1 default effective factor
+PASS engineer A1 default canonical UUID
+PASS engineer A1 default bus IDs
+PASS engineer A1 default line IDs
+PASS engineer A1 default independent analytic reference: factor=1.0, BUS-LOAD=0.999198996854 pu (delta 0), LINE-1=30.162729308% (delta 1.95e-12)
+PASS engineer A1 lower bound HTTP 200
+PASS engineer A1 lower bound public fields
+PASS engineer A1 lower bound case
+PASS engineer A1 lower bound converged
+PASS engineer A1 lower bound effective factor
+PASS engineer A1 lower bound canonical UUID
+PASS engineer A1 lower bound bus IDs
+PASS engineer A1 lower bound line IDs
+PASS engineer A1 lower bound independent analytic reference: factor=0.5, BUS-LOAD=0.999599749451 pu (delta 7.73e-14), LINE-1=15.075318336% (delta 2.17e-09)
+PASS engineer A1 intermediate HTTP 200
+PASS engineer A1 intermediate public fields
+PASS engineer A1 intermediate case
+PASS engineer A1 intermediate converged
+PASS engineer A1 intermediate effective factor
+PASS engineer A1 intermediate canonical UUID
+PASS engineer A1 intermediate bus IDs
+PASS engineer A1 intermediate line IDs
+PASS engineer A1 intermediate independent analytic reference: factor=0.75, BUS-LOAD=0.999399435998 pu (delta 1.11e-16), LINE-1=22.617509912% (delta 5.97e-13)
+PASS engineer A1 explicit integer HTTP 200
+PASS engineer A1 explicit integer public fields
+PASS engineer A1 explicit integer case
+PASS engineer A1 explicit integer converged
+PASS engineer A1 explicit integer effective factor
+PASS engineer A1 explicit integer canonical UUID
+PASS engineer A1 explicit integer bus IDs
+PASS engineer A1 explicit integer line IDs
+PASS engineer A1 explicit integer independent analytic reference: factor=1.0, BUS-LOAD=0.999198996854 pu (delta 0), LINE-1=30.162729308% (delta 1.95e-12)
+PASS engineer A1 intermediate high HTTP 200
+PASS engineer A1 intermediate high public fields
+PASS engineer A1 intermediate high case
+PASS engineer A1 intermediate high converged
+PASS engineer A1 intermediate high effective factor
+PASS engineer A1 intermediate high canonical UUID
+PASS engineer A1 intermediate high bus IDs
+PASS engineer A1 intermediate high line IDs
+PASS engineer A1 intermediate high independent analytic reference: factor=1.25, BUS-LOAD=0.998998431842 pu (delta 2.22e-16), LINE-1=37.710981201% (delta 2.9e-12)
+PASS engineer A1 upper bound HTTP 200
+PASS engineer A1 upper bound public fields
+PASS engineer A1 upper bound case
+PASS engineer A1 upper bound converged
+PASS engineer A1 upper bound effective factor
+PASS engineer A1 upper bound canonical UUID
+PASS engineer A1 upper bound bus IDs
+PASS engineer A1 upper bound line IDs
+PASS engineer A1 upper bound independent analytic reference: factor=1.5, BUS-LOAD=0.998797740782 pu (delta 0), LINE-1=45.262270282% (delta 5.33e-13)
+PASS real pandapower voltage decreases and line loading increases across 0.5..1.5
+PASS engineer B1 real run
+PASS engineer B1 public fields
+PASS engineer B1 case
+PASS engineer B1 converged
+PASS engineer B1 effective factor
+PASS engineer B1 canonical UUID
+PASS engineer B1 bus IDs
+PASS engineer B1 line IDs
+PASS engineer B1 independent analytic reference: factor=0.8, BUS-LOAD=0.999359358230 pu (delta 0), LINE-1=24.126311416% (delta 1.03e-13)
+PASS same-tenant engineer A2 cannot see A1 history
+PASS tenant B engineer sees exactly own run
+PASS tenant A engineer A1 sees only own accepted runs
+PASS tenant A list excludes tenant B
+PASS forged owner query params ignored
+PASS forged query cannot add B history
+PASS engineer_a2 cannot read A1 detail HTTP status
+PASS engineer_a2 cannot read A1 detail error code
+PASS engineer_a2 cannot read A1 detail safe message
+PASS engineer_b1 cannot read A1 detail HTTP status
+PASS engineer_b1 cannot read A1 detail error code
+PASS engineer_b1 cannot read A1 detail safe message
+PASS owner nonexistent detail HTTP status
+PASS owner nonexistent detail error code
+PASS owner nonexistent detail safe message
+PASS invisible and nonexistent detail bodies indistinguishable
+PASS tenant A cannot read B detail HTTP status
+PASS tenant A cannot read B detail error code
+PASS tenant A cannot read B detail safe message
+PASS invalid history id HTTP status
+PASS invalid history id error code
+PASS invalid history id safe message
+PASS owner detail a6b2974c-e1d9-446b-bc26-9f8cf75d0c06
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS owner detail 50051c63-3546-41f3-a2b3-aad0b3b782bd
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS owner detail f435f71e-869a-4d3b-9ef5-1a62c4b24507
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS owner detail 6faef1f4-9261-437a-bb8e-dc035b574cb4
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS owner detail d6000428-9e14-4817-9ff4-877359fcb4c2
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS owner detail ad8fb1d2-d0d0-43bb-9abd-cac7d61fd7ca
+PASS success detail has stored result and no error
+PASS detail run maps to request
+PASS detail factor matches input
+PASS detail result exactly equals run response
+PASS stored input, UTC time, status and result correspond to each real run
+PASS default page=0 pageSize=20
+PASS list items omit result
+PASS pagination size=1 page=0 status
+PASS pagination size=1 page=0 totals
+PASS pagination size=1 page=0 hasNext
+PASS pagination size=1 page=1 status
+PASS pagination size=1 page=1 totals
+PASS pagination size=1 page=1 hasNext
+PASS pagination size=1 page=2 status
+PASS pagination size=1 page=2 totals
+PASS pagination size=1 page=2 hasNext
+PASS pagination size=1 page=3 status
+PASS pagination size=1 page=3 totals
+PASS pagination size=1 page=3 hasNext
+PASS pagination size=1 page=4 status
+PASS pagination size=1 page=4 totals
+PASS pagination size=1 page=4 hasNext
+PASS pagination size=1 page=5 status
+PASS pagination size=1 page=5 totals
+PASS pagination size=1 page=5 hasNext
+PASS pagination size=1 page=6 status
+PASS pagination size=1 page=6 totals
+PASS pagination size=1 page=6 hasNext
+PASS pagination size=1 beyond last is empty
+PASS pagination size=1 stable full order
+PASS pagination size=2 page=0 status
+PASS pagination size=2 page=0 totals
+PASS pagination size=2 page=0 hasNext
+PASS pagination size=2 page=1 status
+PASS pagination size=2 page=1 totals
+PASS pagination size=2 page=1 hasNext
+PASS pagination size=2 page=2 status
+PASS pagination size=2 page=2 totals
+PASS pagination size=2 page=2 hasNext
+PASS pagination size=2 page=3 status
+PASS pagination size=2 page=3 totals
+PASS pagination size=2 page=3 hasNext
+PASS pagination size=2 beyond last is empty
+PASS pagination size=2 stable full order
+PASS pagination size=3 page=0 status
+PASS pagination size=3 page=0 totals
+PASS pagination size=3 page=0 hasNext
+PASS pagination size=3 page=1 status
+PASS pagination size=3 page=1 totals
+PASS pagination size=3 page=1 hasNext
+PASS pagination size=3 page=2 status
+PASS pagination size=3 page=2 totals
+PASS pagination size=3 page=2 hasNext
+PASS pagination size=3 beyond last is empty
+PASS pagination size=3 stable full order
+PASS pagination size=100 page=0 status
+PASS pagination size=100 page=0 totals
+PASS pagination size=100 page=0 hasNext
+PASS pagination size=100 page=1 status
+PASS pagination size=100 page=1 totals
+PASS pagination size=100 page=1 hasNext
+PASS pagination size=100 beyond last is empty
+PASS pagination size=100 stable full order
+PASS invalid pagination page=-1 pageSize=20 HTTP status
+PASS invalid pagination page=-1 pageSize=20 error code
+PASS invalid pagination page=-1 pageSize=20 safe message
+PASS invalid pagination page=0 pageSize=0 HTTP status
+PASS invalid pagination page=0 pageSize=0 error code
+PASS invalid pagination page=0 pageSize=0 safe message
+PASS invalid pagination page=0 pageSize=101 HTTP status
+PASS invalid pagination page=0 pageSize=101 error code
+PASS invalid pagination page=0 pageSize=101 safe message
+PASS invalid pagination page=-1 pageSize=101 HTTP status
+PASS invalid pagination page=-1 pageSize=101 error code
+PASS invalid pagination page=-1 pageSize=101 safe message
+PASS real S1 outage maps safely HTTP status
+PASS real S1 outage maps safely error code
+PASS real S1 outage maps safely safe message
+PASS real S1 restored and next run succeeds
+PASS engineer A1 recovery public fields
+PASS engineer A1 recovery case
+PASS engineer A1 recovery converged
+PASS engineer A1 recovery effective factor
+PASS engineer A1 recovery canonical UUID
+PASS engineer A1 recovery bus IDs
+PASS engineer A1 recovery line IDs
+PASS engineer A1 recovery independent analytic reference: factor=1.1, BUS-LOAD=0.999118785964 pu (delta 0), LINE-1=33.181665903% (delta 4.83e-13)
+PASS failure and recovery both stored
+PASS one failed history item
+PASS failed item code and factor
+PASS failed detail HTTP 200
+PASS failed detail has safe summary and no fake result
+PASS failed detail state
+PASS failure has no result
+PASS real HTTP verification completed: 317 checks; evidence SHA-256 8f1993b894b2476b2c43506c5471fa3019564d02dad187a5704e4f03f655f3a6

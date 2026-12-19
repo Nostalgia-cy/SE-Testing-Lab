@@ -1,0 +1,2 @@
+cwd: /Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab
+command: GIT_CONFIG_COUNT=0 mvn -o -B -ntp -nsu -f app/deliverable/core/src/application/pom.xml -Dtest=SimulationControllerTest,SimulationHistoryControllerTest,SimulationHistoryServiceTest -Dsurefire.failIfNoSpecifiedTests=false test

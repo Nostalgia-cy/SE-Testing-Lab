@@ -1,0 +1,10 @@
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=3a1803f7-97d1-49be-93b0-e36f914a0fd9
+c.s.s.controller.SimulationController    : Simulation run completed: runId=3a1803f7-97d1-49be-93b0-e36f914a0fd9, status=200, code=OK
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=891eca3e-f5fd-43ef-b384-67939eb4cb36
+c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=891eca3e-f5fd-43ef-b384-67939eb4cb36, failureType=CONNECTION_REFUSED, elapsedMs=1
+c.s.s.controller.SimulationController    : Simulation run completed: runId=891eca3e-f5fd-43ef-b384-67939eb4cb36, status=503, code=SIMULATION_UNAVAILABLE
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=d26d7682-3da4-4117-b415-f7904c5ad2f8
+c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=d26d7682-3da4-4117-b415-f7904c5ad2f8, failureType=CONNECTION_REFUSED, elapsedMs=0
+c.s.s.controller.SimulationController    : Simulation run completed: runId=d26d7682-3da4-4117-b415-f7904c5ad2f8, status=503, code=SIMULATION_UNAVAILABLE
+c.s.s.controller.SimulationController    : Simulation run accepted: runId=c6643e78-8df6-48b4-bd88-4941604125cb
+c.s.s.controller.SimulationController    : Simulation run completed: runId=c6643e78-8df6-48b4-bd88-4941604125cb, status=200, code=OK

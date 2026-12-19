@@ -1,0 +1,11 @@
+cwd: /Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab
+exit_code: 0
+elapsed_seconds: 20.52
+tests_run: 20
+failures: 0
+errors: 0
+skipped: 0
+test_classes: SimulationControllerTest(12), SimulationHistoryControllerTest(4), SimulationHistoryServiceTest(4)
+maven_total_time_s: 19.401
+surefire_reports: app/deliverable/core/src/application/target/surefire-reports/TEST-com.sconnect.server.controller.SimulationControllerTest.xml, TEST-com.sconnect.server.controller.SimulationHistoryControllerTest.xml, TEST-com.sconnect.server.service.simulation.SimulationHistoryServiceTest.xml
+stderr: 328 bytes (JDK sun.misc.Unsafe deprecation warnings only)

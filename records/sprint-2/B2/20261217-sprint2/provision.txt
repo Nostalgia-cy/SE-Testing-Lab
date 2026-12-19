@@ -1,0 +1,8 @@
+PASS provision and login sys_admin as SYS_ADMIN
+PASS provision and login tenant-admin-a as TENANT_ADMIN
+PASS provision and login tenant-admin-b as TENANT_ADMIN
+PASS provision and login customer-a as CUSTOMER_USER
+PASS provision and login engineer-a1 as SIMULATION_ENGINEER
+PASS provision and login engineer-a2 as SIMULATION_ENGINEER
+PASS provision and login engineer-b1 as SIMULATION_ENGINEER
+PASS isolated two-tenant account fixture saved without printing credentials
