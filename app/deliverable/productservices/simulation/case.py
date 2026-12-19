@@ -1,4 +1,4 @@
-"""Sprint 1 fixed two-bus AC power flow."""
+"""Fixed-topology two-bus AC power flow."""
 
 import json
 import math
@@ -9,7 +9,11 @@ from pandapower.auxiliary import LoadflowNotConverged
 CASE_ID = "two-bus-20kv-v1"
 
 
-def build_network():
+class InvalidLoadFactor(ValueError):
+    """The requested multiplier is outside the supported domain."""
+
+
+def build_network(load_factor=1.0):
     net = pp.create_empty_network(name=CASE_ID, f_hz=50, sn_mva=1)
     slack = pp.create_bus(net, vn_kv=20, name="BUS-SLACK")
     load = pp.create_bus(net, vn_kv=20, name="BUS-LOAD")
@@ -18,7 +22,7 @@ def build_network():
         net, slack, load, name="LINE-1", length_km=1, r_ohm_per_km=0.2,
         x_ohm_per_km=0.4, c_nf_per_km=0, g_us_per_km=0, max_i_ka=0.1,
     )
-    pp.create_load(net, load, p_mw=1.0, q_mvar=0.3)
+    pp.create_load(net, load, p_mw=1.0, q_mvar=0.3, scaling=load_factor)
     return net
 
 
@@ -29,8 +33,10 @@ def finite_value(value):
     return result
 
 
-def solve_case():
-    net = build_network()
+def solve_case(load_factor=1.0):
+    if type(load_factor) not in (int, float) or not 0.5 <= load_factor <= 1.5:
+        raise InvalidLoadFactor
+    net = build_network(load_factor)
     pp.runpp(net, algorithm="nr", init="flat", tolerance_mva=1e-10, numba=False)
     if not net.converged:
         raise LoadflowNotConverged("Fixed case did not converge")

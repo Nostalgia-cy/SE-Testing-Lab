@@ -1,10 +1,10 @@
-"""Private HTTP adapter for the Sprint 1 fixed case."""
+"""Private HTTP adapter for the two-bus case."""
 
 from flask import Flask, request
 from pandapower.auxiliary import LoadflowNotConverged
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge
 
-from .case import CASE_ID, solve_case
+from .case import CASE_ID, InvalidLoadFactor, solve_case
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 4096
@@ -30,16 +30,18 @@ def simulate():
     except RequestEntityTooLarge:
         return error("PAYLOAD_TOO_LARGE", "The JSON body exceeds 4096 bytes.", 413)
 
-    if not isinstance(payload, dict) or payload.keys() != {"caseId"}:
-        return error("INVALID_INPUT", "The request must contain only caseId.", 400)
-    case_id = payload["caseId"]
+    if not isinstance(payload, dict) or payload.keys() - {"caseId", "loadFactor"}:
+        return error("INVALID_INPUT", "The request accepts caseId and optional loadFactor.", 400)
+    case_id = payload.get("caseId")
     if not isinstance(case_id, str) or not case_id.strip():
         return error("INVALID_INPUT", "caseId must be a non-empty string.", 400)
     if case_id != CASE_ID:
         return error("UNKNOWN_CASE", "The requested case is unknown.", 404)
 
     try:
-        return solve_case()
+        return solve_case(payload.get("loadFactor", 1.0))
+    except InvalidLoadFactor:
+        return error("INVALID_INPUT", "loadFactor must be a number from 0.5 to 1.5.", 400)
     except LoadflowNotConverged:
         return error("NOT_CONVERGED", "The power-flow calculation did not converge.", 422)
     except Exception:

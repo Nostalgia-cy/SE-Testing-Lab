@@ -8,7 +8,7 @@ VOLTAGE_TOLERANCE_PU = 1e-8
 LOADING_TOLERANCE_PP = 1e-5
 
 
-def reference_values():
+def reference_values(load_factor=1.0):
     # Express the circuit on the documented 20 kV / 1 MVA base.
     with localcontext() as context:
         context.prec = 40
@@ -17,8 +17,9 @@ def reference_values():
         impedance_base_ohm = voltage_base_kv**2 / apparent_power_base_mva
         r = Decimal("0.2") / impedance_base_ohm
         x = Decimal("0.4") / impedance_base_ohm
-        p = Decimal("1") / apparent_power_base_mva
-        q = Decimal("0.3") / apparent_power_base_mva
+        factor = Decimal(str(load_factor))
+        p = factor * Decimal("1") / apparent_power_base_mva
+        q = factor * Decimal("0.3") / apparent_power_base_mva
         sending_voltage_pu = Decimal("1")
 
         # Solve the voltage-squared quadratic and take its high-voltage root.
