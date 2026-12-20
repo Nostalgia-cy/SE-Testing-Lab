@@ -255,7 +255,7 @@ const historyItem = {
   status: 'SUCCESS',
 };
 
-test('uses server paging and sends the caller signal with both history reads', async (t) => {
+test('uses server paging and abortable requests for both history reads', async (t) => {
   const page = { data: [historyItem], hasNext: false, totalElements: 21, totalPages: 2 };
   const detail = { ...historyItem, result: { ...validResult, loadFactor: 1 } };
   const signal = new AbortController().signal;
@@ -272,9 +272,58 @@ test('uses server paging and sends the caller signal with both history reads', a
   assert.equal(single[0], `/simulation/history/${historyItem.runId}`);
   for (const config of [list[1], single[1]]) {
     assert.equal(config.method, 'GET');
-    assert.equal(config.signal, signal);
+    assert.ok(config.signal instanceof AbortSignal);
     assert.equal(config.skipErrorHandler, true);
   }
+});
+
+test('applies the page deadline to history list and detail while the shared client waits', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const transportSignals = [];
+  t.mock.method(requestClient, 'request', (_url, config) => {
+    transportSignals.push(config.signal);
+    return new Promise(() => {});
+  });
+  const signal = new AbortController().signal;
+  const requests = Promise.all([
+    listSimulationHistory(0, 20, signal),
+    getSimulationHistoryDetail(historyItem.runId, signal),
+  ]);
+
+  t.mock.timers.tick(10_000);
+  const nextTurn = new Promise((resolve) => setImmediate(() => resolve('still waiting')));
+  assert.deepEqual(await Promise.race([requests, nextTurn]), [
+    { error: 'timeout' },
+    { error: 'timeout' },
+  ]);
+  assert.equal(transportSignals.length, 2);
+  assert.ok(transportSignals.every((transport) => transport.aborted));
+  assert.equal(signal.aborted, false);
+});
+
+test('cancels both history reads on disposal even if the transport does not settle', async (t) => {
+  const page = new AbortController();
+  const transportSignals = [];
+  const request = t.mock.method(requestClient, 'request', (_url, config) => {
+    transportSignals.push(config.signal);
+    return new Promise(() => {});
+  });
+  const requests = Promise.all([
+    listSimulationHistory(0, 20, page.signal),
+    getSimulationHistoryDetail(historyItem.runId, page.signal),
+  ]);
+  page.abort();
+
+  const nextTurn = new Promise((resolve) => setImmediate(() => resolve('still waiting')));
+  assert.deepEqual(await Promise.race([requests, nextTurn]), [
+    { error: 'failed' },
+    { error: 'failed' },
+  ]);
+  assert.equal(transportSignals.length, 2);
+  assert.ok(transportSignals.every((transport) => transport.aborted));
+  assert.deepEqual(await listSimulationHistory(0, 20, page.signal), { error: 'failed' });
+  assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, page.signal), { error: 'failed' });
+  assert.equal(request.mock.callCount(), 2);
 });
 
 test('rejects inconsistent pagination and accepts a valid empty page past the end', async (t) => {
@@ -282,6 +331,8 @@ test('rejects inconsistent pagination and accepts a valid empty page past the en
   t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
   const signal = new AbortController().signal;
   assert.deepEqual(await listSimulationHistory(1, 1, signal), data);
+  data = { data: [], hasNext: false, totalElements: 0, totalPages: 0 };
+  assert.deepEqual(await listSimulationHistory(0, 1, signal), data);
 
   for (const badPage of [
     { data: [historyItem], hasNext: true, totalElements: 1, totalPages: 1 },
@@ -291,6 +342,23 @@ test('rejects inconsistent pagination and accepts a valid empty page past the en
     data = badPage;
     assert.deepEqual(await listSimulationHistory(0, 1, signal), { error: 'failed' });
   }
+});
+
+test('rejects an empty page that the server says contains history', async (t) => {
+  const data = { data: [], hasNext: false, totalElements: 1, totalPages: 1 };
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  assert.deepEqual(await listSimulationHistory(0, 20, new AbortController().signal), { error: 'failed' });
+});
+
+test('rejects duplicate history run IDs even when their UUID casing differs', async (t) => {
+  const data = {
+    data: [historyItem, { ...historyItem, runId: historyItem.runId.toUpperCase() }],
+    hasNext: false,
+    totalElements: 2,
+    totalPages: 1,
+  };
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  assert.deepEqual(await listSimulationHistory(0, 20, new AbortController().signal), { error: 'failed' });
 });
 
 test('compares requested and returned history UUIDs without regard to casing', async (t) => {

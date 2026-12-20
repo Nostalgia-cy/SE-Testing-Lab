@@ -24,6 +24,7 @@ import {
 } from '#/types/simulation';
 
 const requestTimeout = 10_000;
+const pageDeadline = Symbol('simulation page deadline');
 const runIdPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 const errorByStatus: Partial<Record<number, SimulationRunError>> = {
   400: 'invalidInput',
@@ -144,6 +145,8 @@ function isHistoryPage(
     Array.isArray(value.data) &&
     value.data.length <= pageSize &&
     value.data.every((item) => isHistoryItem(item) && !('result' in item)) &&
+    new Set(value.data.map((item) => item.runId.toLowerCase())).size ===
+      value.data.length &&
     typeof value.hasNext === 'boolean' &&
     typeof value.totalElements === 'number' &&
     Number.isSafeInteger(value.totalElements) &&
@@ -152,7 +155,7 @@ function isHistoryPage(
     Number.isSafeInteger(value.totalPages) &&
     value.totalPages === Math.ceil(value.totalElements / pageSize) &&
     value.hasNext === (page + 1 < value.totalPages) &&
-    (value.data.length === 0 || page < value.totalPages)
+    (value.data.length > 0) === (page < value.totalPages)
   );
 }
 
@@ -185,12 +188,50 @@ const historyErrorByStatus: Partial<Record<number, SimulationHistoryError>> = {
   504: 'timeout',
 };
 
+async function withSimulationDeadline<T>(
+  signal: AbortSignal,
+  request: (transportSignal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  if (signal.aborted) throw signal.reason;
+
+  const controller = new AbortController();
+  const cancel = () => controller.abort(signal.reason);
+  const aborted = new Promise<never>((_, reject) => {
+    controller.signal.addEventListener(
+      'abort',
+      () => reject(controller.signal.reason),
+      { once: true },
+    );
+  });
+  signal.addEventListener('abort', cancel, { once: true });
+  // The page deadline also covers time spent refreshing an expired token.
+  const timer = setTimeout(() => controller.abort(pageDeadline), requestTimeout);
+
+  try {
+    return await Promise.race([request(controller.signal), aborted]);
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
+  }
+}
+
+function isTimeout(error: unknown) {
+  return (
+    error === pageDeadline ||
+    (isRecord(error) && (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT'))
+  );
+}
+
 async function readHistory<T>(
-  request: Promise<{ data: unknown; status: number }>,
+  signal: AbortSignal,
+  request: (transportSignal: AbortSignal) => Promise<{
+    data: unknown;
+    status: number;
+  }>,
   isExpected: (data: unknown) => data is T,
 ): Promise<SimulationHistoryResponse<T>> {
   try {
-    const { data, status } = await request;
+    const { data, status } = await withSimulationDeadline(signal, request);
     if (status === 200 && isExpected(data)) return data;
     return { error: 'failed' };
   } catch (error: unknown) {
@@ -199,10 +240,7 @@ async function readHistory<T>(
     if (typeof status === 'number') {
       return { error: historyErrorByStatus[status] ?? 'failed' };
     }
-    const timedOut =
-      isRecord(error) &&
-      (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT');
-    return { error: timedOut ? 'timeout' : 'failed' };
+    return { error: isTimeout(error) ? 'timeout' : 'failed' };
   }
 }
 
@@ -212,12 +250,18 @@ export function listSimulationHistory(
   signal: AbortSignal,
 ): Promise<SimulationHistoryResponse<SimulationHistoryPage>> {
   return readHistory(
-    apiCall(
-      'get',
-      '/api/simulation/history',
-      { query: { page, pageSize }, signal, skipErrorHandler: true },
-      { responseReturn: 'raw', timeout: requestTimeout },
-    ),
+    signal,
+    (transportSignal) =>
+      apiCall(
+        'get',
+        '/api/simulation/history',
+        {
+          query: { page, pageSize },
+          signal: transportSignal,
+          skipErrorHandler: true,
+        },
+        { responseReturn: 'raw', timeout: requestTimeout },
+      ),
     (data): data is SimulationHistoryPage => isHistoryPage(data, page, pageSize),
   );
 }
@@ -227,12 +271,14 @@ export function getSimulationHistoryDetail(
   signal: AbortSignal,
 ): Promise<SimulationHistoryResponse<SimulationHistoryDetail>> {
   return readHistory(
-    apiCall(
-      'get',
-      '/api/simulation/history/{runId}',
-      { params: { runId }, signal, skipErrorHandler: true },
-      { responseReturn: 'raw', timeout: requestTimeout },
-    ),
+    signal,
+    (transportSignal) =>
+      apiCall(
+        'get',
+        '/api/simulation/history/{runId}',
+        { params: { runId }, signal: transportSignal, skipErrorHandler: true },
+        { responseReturn: 'raw', timeout: requestTimeout },
+      ),
     (data): data is SimulationHistoryDetail =>
       isHistoryDetail(data) && data.runId.toLowerCase() === runId.toLowerCase(),
   );
@@ -277,36 +323,22 @@ async function submitSimulation(
     | { caseId: typeof THREE_BUS_CASE_ID; loads: SimulationLoad[] },
   parse: (data: unknown) => ConvergedSimulationResult | undefined,
 ): Promise<SimulationRun> {
-  if (signal.aborted) return { error: 'failed' };
-  const controller = new AbortController();
-  const cancel = () => controller.abort();
-  signal.addEventListener('abort', cancel, { once: true });
-
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  // The page deadline also covers time spent refreshing an expired token.
-  const deadline = new Promise<SimulationRun>((resolve) => {
-    timer = setTimeout(() => {
-      resolve({ error: 'timeout' });
-      controller.abort();
-    }, requestTimeout);
-  });
-
   try {
-    const response = apiCall(
-      'post',
-      '/api/simulation/run',
-      {
-        body: JSON.stringify(payload),
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        skipErrorHandler: true,
-      },
-      { responseReturn: 'raw', timeout: requestTimeout },
-    ).then(({ data, status }): SimulationRun => {
-      const result = status === 200 ? parse(data) : undefined;
-      return result ?? { error: 'failed' };
-    });
-    return await Promise.race([response, deadline]);
+    const { data, status } = await withSimulationDeadline(signal, (transportSignal) =>
+      apiCall(
+        'post',
+        '/api/simulation/run',
+        {
+          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'application/json' },
+          signal: transportSignal,
+          skipErrorHandler: true,
+        },
+        { responseReturn: 'raw', timeout: requestTimeout },
+      ),
+    );
+    const result = status === 200 ? parse(data) : undefined;
+    return result ?? { error: 'failed' };
   } catch (error: unknown) {
     const response = isRecord(error) ? error.response : undefined;
     const status = isRecord(response) ? response.status : undefined;
@@ -323,12 +355,6 @@ async function submitSimulation(
     if (typeof status === 'number') {
       return { error: errorByStatus[status] ?? 'failed' };
     }
-    const timedOut =
-      isRecord(error) &&
-      (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT');
-    return { error: timedOut ? 'timeout' : 'failed' };
-  } finally {
-    clearTimeout(timer);
-    signal.removeEventListener('abort', cancel);
+    return { error: isTimeout(error) ? 'timeout' : 'failed' };
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20 (course multicase simulation)
+
+- Added three-bus P/Q inputs, a labeled topology, and restoration of saved
+  inputs and results from personal history.
+- History lists and details show a retry prompt after the page deadline.
+  The console rejects contradictory empty pages and duplicate run IDs.
+
 ## 2026-12-18 (course simulation comparison and history)
 
 - Added the load factor and a comparison against the fixed-case reference.

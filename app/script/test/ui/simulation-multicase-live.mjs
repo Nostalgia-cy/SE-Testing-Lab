@@ -76,6 +76,28 @@ function measurement(result, type, id, field) {
   return result[type].find((item) => item.id === id)[field];
 }
 
+async function holdCoreResponse(pattern) {
+  let receive;
+  let release;
+  let finish;
+  const captured = new Promise((resolve) => { receive = resolve; });
+  const gate = new Promise((resolve) => { release = resolve; });
+  const done = new Promise((resolve) => { finish = resolve; });
+  await page.route(pattern, async (route) => {
+    try {
+      const response = await route.fetch();
+      receive(response.status());
+      await gate;
+      await route.fulfill({ response });
+    } catch {
+      receive(undefined);
+    } finally {
+      finish();
+    }
+  }, { times: 1 });
+  return { captured, release, done };
+}
+
 try {
   await login(accounts.engineer_a1);
   assert.equal(await factor.inputValue(), '1.0');
@@ -97,6 +119,11 @@ try {
   ]);
   console.log('PASS real Core dual-bus regression, three-bus default and topology mapping');
 
+  await input('BUS-B', 'q').fill('0.5');
+  const onlyQ = await solve('bOnlyReactivePower', loads(1, 0.3, 1, 0.5));
+  assert.ok(measurement(onlyQ, 'buses', 'BUS-B', 'voltagePu') <
+    measurement(initial, 'buses', 'BUS-B', 'voltagePu'));
+  await input('BUS-B', 'q').fill('0.3');
   await input('BUS-B', 'p').fill('1.5');
   const changedP = await solve('bActivePower', loads(1, 0.3, 1.5, 0.3));
   for (const id of ['LINE-1', 'LINE-2']) {
@@ -147,6 +174,35 @@ try {
   assert.equal(await factor.inputValue(), '1.5');
   console.log('PASS real mixed history, reload and restore both models without resubmitting');
 
+  const historyWait = await holdCoreResponse('**/api/simulation/history?*');
+  await action('刷新历史').click();
+  try {
+    assert.equal(await historyWait.captured, 200);
+    await page.getByText('历史查询超时，请重试。', { exact: true }).waitFor();
+  } finally {
+    historyWait.release();
+  }
+  await historyWait.done;
+  await action('重试列表').click();
+  await detailButton(changedQ.runId).waitFor();
+
+  const detailPattern = '**/api/simulation/history/' + changedQ.runId;
+  const detailWait = await holdCoreResponse(detailPattern);
+  await detailButton(changedQ.runId).click();
+  try {
+    assert.equal(await detailWait.captured, 200);
+    await detail.getByText('历史查询超时，请重试。', { exact: true }).waitFor();
+  } catch (error) {
+    console.error('History detail state:', await detail.innerText({ timeout: 1000 }).catch(() => 'closed'));
+    throw error;
+  } finally {
+    detailWait.release();
+  }
+  await detailWait.done;
+  await action('重试详情').click();
+  await detail.getByRole('region', { name: '三节点拓扑' }).waitFor();
+  console.log('PASS controlled browser history list and detail timeout, real Core retry succeeds');
+
   await model.selectOption(three);
   await page.route('**/api/simulation/run', (route) => route.fulfill({
     status: 504, json: { error: { code: 'SIMULATION_TIMEOUT' } },
@@ -156,40 +212,32 @@ try {
   await solve('recoveredAfterControlledTimeout', loads(1, 0.3, 1, 0.3));
   console.log('PASS controlled browser timeout, real request succeeds on retry');
 
-  let intercepted;
-  let release;
-  let finished;
-  let receivedStatus;
-  const captured = new Promise((resolve) => { intercepted = resolve; });
-  const hold = new Promise((resolve) => { release = resolve; });
-  const done = new Promise((resolve) => { finished = resolve; });
-  await page.route('**/api/simulation/run', async (route) => {
-    try {
-      const response = await route.fetch();
-      receivedStatus = response.status();
-      intercepted();
-      await hold;
-      await route.fulfill({ response });
-    } catch {
-      // The switched form cancels the request.
-    } finally {
-      intercepted();
-      finished();
-    }
-  }, { times: 1 });
+  const runWait = await holdCoreResponse('**/api/simulation/run');
   await run.click();
-  await captured;
-  await model.selectOption(fixed);
-  release();
-  await done;
-  assert.equal(receivedStatus, 200);
+  try {
+    assert.equal(await runWait.captured, 200);
+    await model.selectOption(fixed);
+  } finally {
+    runWait.release();
+  }
+  await runWait.done;
   assert.equal(await page.getByRole('region', { name: '三节点拓扑' }).first().count(), 0);
-  await logout();
-  await login(accounts.engineer_a2);
-  await page.getByText('暂无仿真历史。').waitFor();
+
+  const accountWait = await holdCoreResponse(detailPattern);
+  await detailButton(changedQ.runId).click();
+  try {
+    assert.equal(await accountWait.captured, 200);
+    await logout();
+    await login(accounts.engineer_a2);
+    await page.getByText('暂无仿真历史。').waitFor();
+  } finally {
+    accountWait.release();
+  }
+  await accountWait.done;
   assert.equal(await model.inputValue(), fixed);
+  assert.equal(await detail.count(), 0);
   assert.equal(await detailButton(changedQ.runId).count(), 0);
-  console.log('PASS model switch while a real response is delayed and same-browser account switch');
+  console.log('PASS model and account switches while real Core responses are delayed');
 
   await writeFile(join(evidenceDir, 'browser-responses.json'), JSON.stringify(actual, null, 2));
 } finally {
