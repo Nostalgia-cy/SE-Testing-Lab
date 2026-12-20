@@ -1,0 +1,22 @@
+{
+  "stage": "initialized",
+  "workspace": "/Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab",
+  "tests": "records/sprint-2/T2/dsh/X-20261220/tests",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "records/sprint-2/T2/dsh/X-20261220/tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "timeout": 180,
+  "retries": 0,
+  "runs": 0,
+  "evidence": "/Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab/records/sprint-2/T2/dsh/X-20261220",
+  "deliveries": {}
+}

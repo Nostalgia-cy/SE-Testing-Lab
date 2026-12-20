@@ -1,29 +1,13 @@
 # T2 实际执行记录 · 2026-12-20
 
-## 环境
+本文件仅保留本次补交可核验的范围。完整浏览器记录见 `browser-20261220.md`。
 
-- 候选工作区 HEAD：`2099565a3f18cc5d8e5299613806f035777b0a62`
-- Core：`http://127.0.0.1:28280`，`GET /actuator/health` 返回 `{"status":"UP"}`
-- 仿真服务：`se-testing-lab/simulation:sprint1`，容器健康
-- 账号：三个临时 `SIMULATION_ENGINEER` 账号 A/B/C；密码和 Token 未写入本记录
+## 真实执行
 
-## 命令
+- B 账号在浏览器完成倍率 `1.0`、`0.5`、`1.5` 三次运行，均生成独立 runId。
+- B 账号打开 `1.5` 历史详情并核对结果。
+- B 账号在 UI 输入 `1.51` 被前端拒绝，未见新增历史。
 
-```sh
-SIM_CORE_URL=http://127.0.0.1:28280 \\
-SIM_ENGINEER_TOKEN="$TOKEN_A" \\
-SIM_ENGINEER_TOKEN_B="$TOKEN_B" \\
-SIM_ENGINEER_TOKEN_C="$TOKEN_C" \\
-python3 -B tests/e2e/verify_t2_contract.py
-```
+## 未执行
 
-## 结果
-
-```text
-T2 independent contract checks
-visibility checks: same-tenant and cross-tenant passed
-run/factor/input/history checks: passed
-exit code: 0
-```
-
-测试过程使用临时环境变量传递 Token，执行结束后未保存 Token、密码或完整响应。
+当前 shell 没有可安全使用的工程师 Token，因此本次没有执行 `tests/e2e/verify_t2_contract.py` 的三账号 API 套件；不能据此宣称 API 8/8、隔离、分页、并发或失败恢复通过。A 账号尝试运行时会话过期，C 账号观察时历史为空，这两项也不构成正向通过证据。
