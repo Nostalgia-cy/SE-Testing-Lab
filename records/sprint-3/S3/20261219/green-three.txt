@@ -1,0 +1,10 @@
+3.13.2 python -B -m unittest discover -s app/deliverable/productservices/simulation/tests/three -v
+test_invalid (test_three.ThreeTests.test_invalid) ... ok
+test_sweep (test_three.ThreeTests.test_sweep) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.115s
+
+OK
+
+exit=0
