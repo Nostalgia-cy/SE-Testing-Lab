@@ -1,0 +1,31 @@
+base 2e1db8db4bae8c87e8a92ba9dd0df87151ba8055
+#49 86a22fc8cf148939741ec5d331f4d6cca9bdda4e paths 15
+#44 581b1a58a51936abee35792ac52a1eefe2e021ac paths 158
+#50 362b80a9835d71e9758d5149b92464ae2bf6ab04 paths 22
+#48 eac6e32d859e363e1e6454f92803c5fb8663499b paths 5
+distinct paths 200
+b7f1553ed84d0af7e05057f06b02e9d5f732689e63ee524cfb9201d929cdec68 app/deliverable/productservices/simulation/Dockerfile
+c921c532e232d6a9805de03023528c4bc51659515c66b1d31cc90b90271c46fb app/deliverable/productservices/simulation/requirements.txt
+ce4680062f00eb20378996e0db5d69e069c038372305e68b506647b299137a18 app/deliverable/productservices/simulation/case.py
+d364b2de0a2f15d5d948997834e28de72b42a389ce9c673a0f3c9763b6aba4fb app/deliverable/productservices/simulation/service.py
+726f3da89e4b1ff435936f03c387f8a60c71d90257ecc68e690b6cb08120e832 app/deliverable/core/src/application/src/main/data/upgrade/lts/4.4.3.0/schema_update.sql
+8b4cf2bcef216cfec90b9e2ce3a300292b3104f6714e16f7c337414abd44d7e5 app/deliverable/core/src/dao/src/main/resources/sql/schema-entities.sql
+bf4c9214dedded3f5db51a566589c7a9f45266db53ff14205c89a5afaa6c192c deploy/compose.core.yml
+2125cefdec89d9a9f6299fb2010b2579a8e487f8a7fbfb8614838117d3b03774 deploy/compose.simulation.yml
+eefe0e014a9d2c4e45372f9e052bbab2ae87dc4c37f44d33b3b3f632afdd406c deploy/compose.snapshot.yml
+6a3b7480be82485f3c04a6fe328d1f178c5d397a708fc845c664011125474c7b deploy/Dockerfile.build
+compose ['console', 'core', 'installer', 'simulation'] se-testing-lab/builder:jdk25-node22 se-testing-lab/simulation:e3-362b80a9835d ports 28280/28100 loopback
+external sconnect_net deploy_backend-source
+configuration preflight PASS; checking archive bytes separately
+different evidence/security.json git_sha256 4db1e86da141091c2c9493d64188849e9c35575402e0b3dfda89c1da887ce147 matches_after_CRLF True
+different evidence/performance.json git_sha256 24e31d5183b07eb30ca3adbe6a6a6041c20f75c1d50892cec7b7b85162525c74 matches_after_CRLF True
+different evidence/resilience.json git_sha256 8636c385e09379ab4043df92815b6ce3bfbda5e38b2871bfa1ea1e4100826708 matches_after_CRLF True
+records/sprint-2/E2/20261219-nonfunctional/ matched 1 missing [] changed ['evidence/security.json', 'evidence/performance.json', 'evidence/resilience.json']
+records/sprint-3/B3/20261220-official-s1/ matched 16 missing [] changed []
+official-s1-source vs #50 matched 5 missing [] changed []
+different dc6967fd-d440-4ceb-ad99-003fbbb589df.md git_sha256 b18536cfb0da4234bb23db12512d72ad04a543d8ebf5c8f809be41cf5a95141c matches_after_CRLF False
+different session-157204c1-38bb-4223-bb3a-1b3bec0d58f8.md git_sha256 f0970480295bb8448dcd1f5143c04ed42a14fd2c404aaf0c7d8a37cca342edb9 matches_after_CRLF False
+records/sprint-3/S3/20261219/sessions/ matched 2 missing [] changed ['dc6967fd-d440-4ceb-ad99-003fbbb589df.md', 'session-157204c1-38bb-4223-bb3a-1b3bec0d58f8.md']
+earlier B3 archive (tracked separately)
+records/sprint-3/B3/20261219-sprint3/ matched 43 missing ['__pycache__/reference_service.cpython-313.pyc', '__pycache__/reference_service.cpython-315.pyc', '__pycache__/verify_sprint3.cpython-315.pyc'] changed []
+archive check INCOMPLETE
