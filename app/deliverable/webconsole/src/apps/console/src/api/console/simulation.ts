@@ -5,8 +5,10 @@ import type {
   SimulationHistoryItem,
   SimulationHistoryPage,
   SimulationHistoryResponse,
+  SimulationLoad,
   SimulationRun,
   SimulationRunError,
+  ThreeBusSimulationResult,
 } from '#/types/simulation';
 
 import { apiCall } from '#/api/generated/client';
@@ -14,7 +16,11 @@ import {
   DEFAULT_LOAD_FACTOR,
   FIXED_CASE_ID,
   isValidLoadFactor,
+  LOAD_BUS_IDS,
   SIMULATION_HISTORY_FAILURES,
+  THREE_BUS_CASE_ID,
+  THREE_BUS_LINE_IDS,
+  THREE_BUS_NODE_IDS,
 } from '#/types/simulation';
 
 const requestTimeout = 10_000;
@@ -66,13 +72,58 @@ function isFixedCaseResult(value: unknown): value is ConvergedSimulationResult {
   );
 }
 
+function isLoadSnapshot(value: unknown): value is SimulationLoad[] {
+  return (
+    Array.isArray(value) &&
+    value.length === 2 &&
+    LOAD_BUS_IDS.every((id) =>
+      value.some(
+        (load) =>
+          isRecord(load) &&
+          Object.keys(load).length === 3 &&
+          load.busId === id &&
+          typeof load.pMw === 'number' &&
+          load.pMw >= 0 &&
+          load.pMw <= 2 &&
+          typeof load.qMvar === 'number' &&
+          load.qMvar >= 0 &&
+          load.qMvar <= 0.6,
+      ),
+    )
+  );
+}
+
+function isThreeBusResult(
+  value: unknown,
+  expectedLoads: readonly SimulationLoad[],
+): value is ThreeBusSimulationResult {
+  if (!isRecord(value)) return false;
+  const loads = value.loads;
+  return (
+    value.caseId === THREE_BUS_CASE_ID &&
+    value.converged === true &&
+    typeof value.runId === 'string' &&
+    runIdPattern.test(value.runId) &&
+    !('loadFactor' in value) &&
+    isLoadSnapshot(loads) &&
+    expectedLoads.every(({ busId, pMw, qMvar }) =>
+      loads.some((row) => row.busId === busId && row.pMw === pMw && row.qMvar === qMvar),
+    ) &&
+    hasExpectedRows(value.buses, THREE_BUS_NODE_IDS, 'voltagePu') &&
+    hasExpectedRows(value.lines, THREE_BUS_LINE_IDS, 'loadingPercent')
+  );
+}
+
 function isHistoryItem(value: unknown): value is SimulationHistoryItem {
   return (
     isRecord(value) &&
     typeof value.runId === 'string' &&
     runIdPattern.test(value.runId) &&
-    value.caseId === FIXED_CASE_ID &&
-    isValidLoadFactor(value.loadFactor) &&
+    (value.caseId === FIXED_CASE_ID
+      ? !('loads' in value) && isValidLoadFactor(value.loadFactor)
+      : value.caseId === THREE_BUS_CASE_ID &&
+        !('loadFactor' in value) &&
+        isLoadSnapshot(value.loads)) &&
     typeof value.createdAt === 'string' &&
     value.createdAt.endsWith('Z') &&
     Number.isFinite(Date.parse(value.createdAt)) &&
@@ -108,11 +159,22 @@ function isHistoryPage(
 function isHistoryDetail(value: unknown): value is SimulationHistoryDetail {
   const result = isRecord(value) ? value.result : undefined;
   if (!isHistoryItem(value)) return false;
-  return value.status === 'SUCCESS'
-    ? isFixedCaseResult(result) &&
-        result.runId.toLowerCase() === value.runId.toLowerCase() &&
-        result.loadFactor === value.loadFactor
-    : result === undefined;
+  if (value.status !== 'SUCCESS') return result === undefined;
+  if (
+    !isRecord(result) ||
+    typeof result.runId !== 'string' ||
+    result.runId.toLowerCase() !== value.runId.toLowerCase()
+  ) {
+    return false;
+  }
+  if (value.caseId === FIXED_CASE_ID) {
+    return (
+      isFixedCaseResult(result) &&
+      !('loads' in result) &&
+      result.loadFactor === value.loadFactor
+    );
+  }
+  return isThreeBusResult(result, value.loads);
 }
 
 const historyErrorByStatus: Partial<Record<number, SimulationHistoryError>> = {
@@ -176,18 +238,48 @@ export function getSimulationHistoryDetail(
   );
 }
 
-export async function runFixedCase(
+export function runFixedCase(
   signal: AbortSignal,
   loadFactor?: number,
 ): Promise<SimulationRun> {
+  if (loadFactor !== undefined && !isValidLoadFactor(loadFactor)) {
+    return Promise.resolve({ error: 'invalidInput' });
+  }
+  const expectedLoadFactor = loadFactor ?? DEFAULT_LOAD_FACTOR;
+  return submitSimulation(signal, { caseId: FIXED_CASE_ID, loadFactor }, (data) =>
+    isFixedCaseResult(data) &&
+    !('loads' in data) &&
+    (data.loadFactor === expectedLoadFactor ||
+      // Omitted runs also support the Sprint 1 response shape.
+      (loadFactor === undefined && data.loadFactor === undefined))
+      ? data
+      : undefined,
+  );
+}
+
+export function runThreeBus(
+  signal: AbortSignal,
+  loads: SimulationLoad[],
+): Promise<SimulationRun> {
+  if (!isLoadSnapshot(loads)) return Promise.resolve({ error: 'invalidInput' });
+  const submittedLoads = loads.map((load) => ({ ...load }));
+  return submitSimulation(
+    signal,
+    { caseId: THREE_BUS_CASE_ID, loads: submittedLoads },
+    (data) => isThreeBusResult(data, submittedLoads) ? data : undefined,
+  );
+}
+
+async function submitSimulation(
+  signal: AbortSignal,
+  payload:
+    | { caseId: typeof FIXED_CASE_ID; loadFactor?: number }
+    | { caseId: typeof THREE_BUS_CASE_ID; loads: SimulationLoad[] },
+  parse: (data: unknown) => ConvergedSimulationResult | undefined,
+): Promise<SimulationRun> {
+  if (signal.aborted) return { error: 'failed' };
   const controller = new AbortController();
   const cancel = () => controller.abort();
-  if (signal.aborted) return { error: 'failed' };
-  if (loadFactor !== undefined && !isValidLoadFactor(loadFactor)) {
-    return { error: 'invalidInput' };
-  }
-  const payload = { caseId: FIXED_CASE_ID, loadFactor };
-  const expectedLoadFactor = loadFactor ?? DEFAULT_LOAD_FACTOR;
   signal.addEventListener('abort', cancel, { once: true });
 
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -210,15 +302,10 @@ export async function runFixedCase(
         skipErrorHandler: true,
       },
       { responseReturn: 'raw', timeout: requestTimeout },
-    ).then(({ data, status }): SimulationRun =>
-      status === 200 &&
-      isFixedCaseResult(data) &&
-      (data.loadFactor === expectedLoadFactor ||
-        // Omitted runs also support the Sprint 1 response shape.
-        (loadFactor === undefined && data.loadFactor === undefined))
-        ? data
-        : { error: 'failed' },
-    );
+    ).then(({ data, status }): SimulationRun => {
+      const result = status === 200 ? parse(data) : undefined;
+      return result ?? { error: 'failed' };
+    });
     return await Promise.race([response, deadline]);
   } catch (error: unknown) {
     const response = isRecord(error) ? error.response : undefined;

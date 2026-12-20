@@ -1,0 +1,59 @@
+✖ submits independent three-bus inputs and matches the response by ID (1.348292ms)
+✖ rejects incomplete and invalid three-bus requests locally (0.1365ms)
+✖ rejects invalid three-bus results before displaying them (0.081416ms)
+✔ sends the requested multiplier without rounding and validates the echoed value (2.102416ms)
+✔ rejects out-of-range and nonnumeric multipliers before contacting core (0.137375ms)
+✔ posts the fixed case through the authenticated core client (0.15175ms)
+✔ requires the default multiplier when core echoes an omitted input (0.213417ms)
+✔ rejects invalid success bodies without displaying a partial result (0.231709ms)
+✔ maps each core rejection to a page status without returning response text (0.236292ms)
+✔ enforces the page deadline even when the shared client is waiting (0.7415ms)
+✔ cancels a pending transport when its page is disposed (0.224958ms)
+✔ uses server paging and sends the caller signal with both history reads (0.361959ms)
+✔ rejects inconsistent pagination and accepts a valid empty page past the end (0.227ms)
+✔ compares requested and returned history UUIDs without regard to casing (0.0785ms)
+✔ keeps failure details free of results and rejects mismatched success records (0.181041ms)
+✔ maps authentication and detail visibility errors without exposing server messages (0.348667ms)
+✔ reads both models on one history page and rejects malformed snapshots (0.187583ms)
+✔ checks three-bus details by ID and preserves safe failures (0.183ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 15
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.12075
+
+✖ failing tests:
+
+test at tests/simulation-request.test.mjs:56:1
+✖ submits independent three-bus inputs and matches the response by ID (1.348292ms)
+  TypeError [Error]: runThreeBus is not a function
+      at TestContext.<anonymous> (file:///<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:62:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/simulation-request.test.mjs:69:1
+✖ rejects incomplete and invalid three-bus requests locally (0.1365ms)
+  TypeError [Error]: runThreeBus is not a function
+      at TestContext.<anonymous> (file:///<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:85:28)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/simulation-request.test.mjs:90:1
+✖ rejects invalid three-bus results before displaying them (0.081416ms)
+  TypeError [Error]: runThreeBus is not a function
+      at TestContext.<anonymous> (file:///<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:101:28)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

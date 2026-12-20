@@ -11,7 +11,7 @@
 |目标软件、运行记录和阶段报告|[发布报告](sprint1-report.md)与[证据索引](sprint-1/06-交付证据索引.md)已归档，单机 Docker 快照连续两轮保卷复验通过|补充空库重建验证及各版本部署记录|
 |原版、新功能与最终回归用例|[用例设计](sprint-1/03-测试与缺陷度量.md)含 BASE 27 项、SIM 24 项，FINAL 引用 51 项|按用例 ID 更新执行结果，补齐菜单及协议回归|
 |单机 Docker 非功能测试|[停服与恢复](sprint-1/05-联合验收方案与记录.md)、权限和租户隔离已实测|按[非功能计划](../tests/nonfunctional-plan.md)开展高可用切换、性能和安全专项测试|
-|汇报 PPT|[阶段总结](sprint-1/01-阶段总结.md)已整理分工、范围和关键结果|最终版汇总各轮数据、演示及成员贡献|
+|汇报 PPT|[阶段总结](sprint-1/01-阶段总结.md)、[U3 可编辑汇报稿](../records/sprint-3/U3/presentation/SConnect-课程汇报.pptx)、[展示稿](../records/sprint-3/U3/presentation/SConnect-课程汇报.pdf)|组长核对各轮数据和成员贡献，按统一候选替换[备用演示材料](../records/sprint-3/U3/demo.md)|
 
 ## 版本登记
 

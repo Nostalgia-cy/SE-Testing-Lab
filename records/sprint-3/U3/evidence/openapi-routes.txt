@@ -1,0 +1,3 @@
+/api/simulation/run ['post']
+/api/simulation/history ['get']
+/api/simulation/history/{runId} ['get']

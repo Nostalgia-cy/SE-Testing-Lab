@@ -1,0 +1,288 @@
+{
+  "twoBus": {
+    "runId": "48ad372f-6d31-4f7d-a70f-3d50e3c77b69",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.5,
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-LOAD",
+        "voltagePu": 0.9987977407815526
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 45.26227028175638
+      }
+    ]
+  },
+  "default": {
+    "runId": "0c3f035f-6f67-46bd-978d-977b3912bce9",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1,
+        "qMvar": 0.3
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9983946063017791
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9975923119229435
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 60.39833371064255
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 30.211308273432692
+      }
+    ]
+  },
+  "bActivePower": {
+    "runId": "c914a658-e1d7-4f69-85f6-af3c48d00fff",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.5,
+        "qMvar": 0.3
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9981411781570202
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9970871924852005
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 74.4053671238576
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 44.28780618631737
+      }
+    ]
+  },
+  "bReactivePower": {
+    "runId": "10d412a7-5915-4677-99a0-4c8f338e11c0",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.5,
+        "qMvar": 0.5
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9979404026863324
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9966854576517191
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 75.98704958254527
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 45.79533704274789
+      }
+    ]
+  },
+  "boundary": {
+    "runId": "342ab889-e7d4-4dd6-b08a-33f276513675",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 0,
+        "qMvar": 0
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 2,
+        "qMvar": 0.6
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9983904768789674
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9967838577629636
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 60.47162307453265
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 60.47162307452761
+      }
+    ]
+  },
+  "history": {
+    "runId": "10d412a7-5915-4677-99a0-4c8f338e11c0",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.5,
+        "qMvar": 0.5
+      }
+    ],
+    "createdAt": "2026-12-20T05:56:25.184Z",
+    "status": "SUCCESS",
+    "result": {
+      "runId": "10d412a7-5915-4677-99a0-4c8f338e11c0",
+      "caseId": "three-bus-20kv-v1",
+      "loads": [
+        {
+          "busId": "BUS-A",
+          "pMw": 1,
+          "qMvar": 0.3
+        },
+        {
+          "busId": "BUS-B",
+          "pMw": 1.5,
+          "qMvar": 0.5
+        }
+      ],
+      "converged": true,
+      "buses": [
+        {
+          "id": "BUS-SLACK",
+          "voltagePu": 1
+        },
+        {
+          "id": "BUS-A",
+          "voltagePu": 0.9979404026863324
+        },
+        {
+          "id": "BUS-B",
+          "voltagePu": 0.9966854576517191
+        }
+      ],
+      "lines": [
+        {
+          "id": "LINE-1",
+          "loadingPercent": 75.98704958254527
+        },
+        {
+          "id": "LINE-2",
+          "loadingPercent": 45.79533704274789
+        }
+      ]
+    }
+  },
+  "recoveredAfterControlledTimeout": {
+    "runId": "19a6fb74-178a-4e39-ad25-2b038955ff58",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1,
+        "qMvar": 0.3
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9983946063017791
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9975923119229435
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 60.39833371064255
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 30.211308273432692
+      }
+    ]
+  }
+}
