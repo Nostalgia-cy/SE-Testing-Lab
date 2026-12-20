@@ -18,6 +18,7 @@ are never written to evidence.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
@@ -92,6 +93,20 @@ def assert_result(response: Response, factor: float) -> str:
     return body["runId"]
 
 
+def assert_history_page(response: Response, *, page_size: int) -> dict[str, Any]:
+    assert response.status == 200 and isinstance(response.body, dict), response.body
+    assert set(response.body) == {"data", "totalElements", "totalPages", "hasNext"}, response.body
+    assert isinstance(response.body["data"], list)
+    assert len(response.body["data"]) <= page_size, response.body
+    assert all("result" not in item for item in response.body["data"]), response.body
+    return response.body
+
+
+def assert_history_order(data: list[dict[str, Any]]) -> None:
+    keys = [(item["createdAt"], item["runId"]) for item in data]
+    assert keys == sorted(keys, reverse=True), keys
+
+
 def run_checks(base_url: str, token: str, token_b: str | None, token_c: str | None) -> int:
     print("T2 independent contract checks")
 
@@ -102,6 +117,44 @@ def run_checks(base_url: str, token: str, token_b: str | None, token_c: str | No
     for factor in (0.5, 1.25, 1.5):
         assert_result(request(base_url, token, "POST", "/api/simulation/run", {"caseId": "two-bus-20kv-v1", "loadFactor": factor}), factor)
 
+    # Alternate factors and repeat the same input.  This catches a solver or
+    # Core implementation that mutates shared state or merely scales an old
+    # response instead of creating a fresh model per request.
+    alternating_ids = []
+    for factor in (0.5, 1.5, 0.75, 1.25, 0.5, 1.5):
+        alternating_ids.append(
+            assert_result(
+                request(
+                    base_url,
+                    token,
+                    "POST",
+                    "/api/simulation/run",
+                    {"caseId": "two-bus-20kv-v1", "loadFactor": factor},
+                ),
+                factor,
+            )
+        )
+    assert len(set(alternating_ids)) == len(alternating_ids), alternating_ids
+
+    # Concurrent calls must each receive a fresh, numerically correct result.
+    def concurrent_run(factor: float) -> str:
+        return assert_result(
+            request(
+                base_url,
+                token,
+                "POST",
+                "/api/simulation/run",
+                {"caseId": "two-bus-20kv-v1", "loadFactor": factor},
+            ),
+            factor,
+        )
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        concurrent_ids = list(executor.map(concurrent_run, (0.5, 1.0, 1.25, 1.5)))
+    assert len(set(concurrent_ids)) == len(concurrent_ids), concurrent_ids
+
+    before_invalid = request(base_url, token, "GET", "/api/simulation/history?page=0&pageSize=100")
+    before_invalid_page = assert_history_page(before_invalid, page_size=100)
     invalid = (
         {"caseId": "two-bus-20kv-v1", "loadFactor": 0.49999},
         {"caseId": "two-bus-20kv-v1", "loadFactor": 1.50001},
@@ -114,11 +167,38 @@ def run_checks(base_url: str, token: str, token_b: str | None, token_c: str | No
     )
     for payload in invalid:
         assert_error(request(base_url, token, "POST", "/api/simulation/run", payload), 400, "INVALID_INPUT")
+    after_invalid_page = assert_history_page(
+        request(base_url, token, "GET", "/api/simulation/history?page=0&pageSize=100"),
+        page_size=100,
+    )
+    assert after_invalid_page["totalElements"] == before_invalid_page["totalElements"], (
+        before_invalid_page,
+        after_invalid_page,
+    )
+    assert [item["runId"] for item in after_invalid_page["data"]] == [
+        item["runId"] for item in before_invalid_page["data"]
+    ]
 
     history = request(base_url, token, "GET", "/api/simulation/history?page=0&pageSize=20")
-    assert history.status == 200 and isinstance(history.body, dict), history.body
-    assert set(history.body) == {"data", "totalElements", "totalPages", "hasNext"}, history.body
-    assert all("result" not in item for item in history.body["data"]), history.body
+    history_page = assert_history_page(history, page_size=20)
+    assert_history_order(history_page["data"])
+    page_size_one = assert_history_page(
+        request(base_url, token, "GET", "/api/simulation/history?page=0&pageSize=1"),
+        page_size=1,
+    )
+    assert_history_order(page_size_one["data"])
+    last_page = max(page_size_one["totalPages"] - 1, 0)
+    last_page_body = assert_history_page(
+        request(base_url, token, "GET", f"/api/simulation/history?page={last_page}&pageSize=1"),
+        page_size=1,
+    )
+    assert last_page_body["totalElements"] == page_size_one["totalElements"]
+    empty_page = assert_history_page(
+        request(base_url, token, "GET", f"/api/simulation/history?page={page_size_one['totalPages']}&pageSize=1"),
+        page_size=1,
+    )
+    assert empty_page["data"] == [], empty_page
+    assert empty_page["totalElements"] == page_size_one["totalElements"]
     detail = request(base_url, token, "GET", f"/api/simulation/history/{default_id}")
     assert detail.status == 200 and detail.body["runId"] == default_id, detail.body
     assert detail.body["result"]["runId"] == default_id, detail.body
