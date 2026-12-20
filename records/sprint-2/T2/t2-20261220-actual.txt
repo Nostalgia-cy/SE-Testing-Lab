@@ -1,0 +1,29 @@
+# T2 实际执行记录 · 2026-12-20
+
+## 环境
+
+- 候选工作区 HEAD：`2099565a3f18cc5d8e5299613806f035777b0a62`
+- Core：`http://127.0.0.1:28280`，`GET /actuator/health` 返回 `{"status":"UP"}`
+- 仿真服务：`se-testing-lab/simulation:sprint1`，容器健康
+- 账号：三个临时 `SIMULATION_ENGINEER` 账号 A/B/C；密码和 Token 未写入本记录
+
+## 命令
+
+```sh
+SIM_CORE_URL=http://127.0.0.1:28280 \\
+SIM_ENGINEER_TOKEN="$TOKEN_A" \\
+SIM_ENGINEER_TOKEN_B="$TOKEN_B" \\
+SIM_ENGINEER_TOKEN_C="$TOKEN_C" \\
+python3 -B tests/e2e/verify_t2_contract.py
+```
+
+## 结果
+
+```text
+T2 independent contract checks
+visibility checks: same-tenant and cross-tenant passed
+run/factor/input/history checks: passed
+exit code: 0
+```
+
+测试过程使用临时环境变量传递 Token，执行结束后未保存 Token、密码或完整响应。
