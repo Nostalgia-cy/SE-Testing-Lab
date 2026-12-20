@@ -1,0 +1,26 @@
+✔ submits independent three-bus inputs and matches the response by ID (2.577791ms)
+✔ rejects incomplete and invalid three-bus requests locally (0.398958ms)
+✔ rejects invalid three-bus results before displaying them (0.304417ms)
+✔ sends the requested multiplier without rounding and validates the echoed value (0.186708ms)
+✔ rejects out-of-range and nonnumeric multipliers before contacting core (0.1615ms)
+✔ posts the fixed case through the authenticated core client (0.1345ms)
+✔ requires the default multiplier when core echoes an omitted input (0.169166ms)
+✔ rejects invalid success bodies without displaying a partial result (0.169542ms)
+✔ maps each core rejection to a page status without returning response text (0.358667ms)
+✔ enforces the page deadline even when the shared client is waiting (0.444875ms)
+✔ cancels a pending transport when its page is disposed (0.1135ms)
+✔ uses server paging and sends the caller signal with both history reads (0.3825ms)
+✔ rejects inconsistent pagination and accepts a valid empty page past the end (0.069875ms)
+✔ compares requested and returned history UUIDs without regard to casing (0.041625ms)
+✔ keeps failure details free of results and rejects mismatched success records (0.087083ms)
+✔ maps authentication and detail visibility errors without exposing server messages (0.071292ms)
+✔ reads both models on one history page and rejects malformed snapshots (0.109917ms)
+✔ checks three-bus details by ID and preserves safe failures (0.150167ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.234083

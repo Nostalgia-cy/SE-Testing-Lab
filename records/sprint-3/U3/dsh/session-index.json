@@ -1,0 +1,65 @@
+{
+  "task": "U3-DSH-20261220-CANDIDATE-REVIEW",
+  "dshVersion": "0.2.2-rc.5",
+  "sharedTasks": {
+    "task-1": "completed",
+    "task-2": "completed",
+    "task-3": "completed"
+  },
+  "testExecution": {
+    "runs": 1,
+    "exitCode": 0,
+    "pass": 18,
+    "fail": 0
+  },
+  "sessions": [
+    {
+      "id": "a7911677-b754-4930-8620-fd0486e97ad3",
+      "preset": "requirements-analyst",
+      "parent": "session-7627d45d-59bc-400c-9467-304861c7fd4a",
+      "model": "deepseek-flash",
+      "firstTurnStartedAt": "2026-12-20T06:34:36+00:00",
+      "lastTurnCompletedAt": "2026-12-20T06:35:47+00:00",
+      "completedTurns": 1,
+      "toolCalls": 20,
+      "toolResults": 20,
+      "sourceSha256": "c83a05675f710165e10a8f8fa8ada5a6b5f0870efe81637098845c4f2d2ceee4"
+    },
+    {
+      "id": "c3053820-aac3-4bf1-ad5a-817b7b23adcb",
+      "preset": "test-engineer",
+      "parent": "session-7627d45d-59bc-400c-9467-304861c7fd4a",
+      "model": "deepseek-flash",
+      "firstTurnStartedAt": "2026-12-20T06:34:36+00:00",
+      "lastTurnCompletedAt": "2026-12-20T06:34:56+00:00",
+      "completedTurns": 2,
+      "toolCalls": 11,
+      "toolResults": 11,
+      "sourceSha256": "4d0164b4534a20b3b8a2f5d106288945ef7d8e17fd1b000183973509aa49b634"
+    },
+    {
+      "id": "fac79f45-5295-4bb8-abeb-387817fdceaf",
+      "preset": "developer",
+      "parent": "session-7627d45d-59bc-400c-9467-304861c7fd4a",
+      "model": "deepseek-flash",
+      "firstTurnStartedAt": "2026-12-20T06:34:36+00:00",
+      "lastTurnCompletedAt": "2026-12-20T06:38:44+00:00",
+      "completedTurns": 1,
+      "toolCalls": 29,
+      "toolResults": 29,
+      "sourceSha256": "50881d28611c0c59c3ad88cfeb29cd728b46b0db3d3b97b2bb6555dd2fd60e2e"
+    },
+    {
+      "id": "session-7627d45d-59bc-400c-9467-304861c7fd4a",
+      "preset": "project-manager",
+      "parent": null,
+      "model": "deepseek-flash",
+      "firstTurnStartedAt": "2026-12-20T06:34:15+00:00",
+      "lastTurnCompletedAt": "2026-12-20T06:39:09+00:00",
+      "completedTurns": 1,
+      "toolCalls": 37,
+      "toolResults": 37,
+      "sourceSha256": "12603e6fb32bc324e2af7c7a12033b9d897455815201183e9ea96da6a836080b"
+    }
+  ]
+}

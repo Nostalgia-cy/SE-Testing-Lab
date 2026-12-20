@@ -11,7 +11,7 @@
 
 ## 证据与复跑
 
-- [前端请求测试红灯](evidence/request-red.txt) · [复测](evidence/request-green.txt)
+- [前端请求测试红灯](evidence/request-red.txt) · [复测](evidence/request-green.txt) · [DSH 四角色审查与独立复测](dsh/README.md)
 - [真实 Chromium 结果](evidence/browser.txt) · [脱敏响应](evidence/browser-responses.json) · [拓扑截图](evidence/three-bus-topology.png) · [历史截图](evidence/three-bus-history.png)
 - [真实停服与恢复](evidence/outage.txt) · [历史失败快照与成功重试](evidence/outage-responses.json)
 - [API/UI 契约](evidence/contract.txt) · [OpenAPI 生成](evidence/openapi-generation.txt) · [生成文件校验](evidence/openapi-check.txt) · [类型检查](evidence/typecheck.txt) · [生产构建](evidence/build.txt)
@@ -24,7 +24,7 @@
 
 请求测试初次为 15 项通过、3 项因缺少三节点运行适配失败，实现在场后 18 项通过。API/UI 契约 16 项通过，生成客户端校验、类型检查与 Vite 生产构建退出 0。Docker 内两次完整生产构建被系统终止，随后使用相同的锁定依赖版本及 macOS 原生包在宿主机通过。Chromium 实跑五组检查，其中页面超时为受控 504，求解容器暂停产生的真实 504 单独归档。真实停服时历史依然可读，失败详情保存原 P/Q 并且无成功结果，恢复后同输入得到新运行编号。
 
-[DSH 项目经理任务](dsh-task.md)和审查快照已准备。隔离会话停在 DeepSeek 登录或 API Key 提示，未生成四角色审查记录。同学 4 的统一候选独立 T11/T12、同学 5 的最终部署复验与组长签核仍待团队执行。
+[DSH 四角色审查](dsh/README.md)已完成。测试工程师实跑 18 项请求测试全部通过，静态审查发现与验证边界已单独归档。同学 4 的统一候选独立 T11/T12、同学 5 的最终部署复验与组长签核仍待团队执行。
 
 从仓库根目录运行请求单测。Node 需要支持 `registerHooks`。
 
