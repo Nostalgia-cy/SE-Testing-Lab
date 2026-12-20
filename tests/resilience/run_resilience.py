@@ -94,36 +94,63 @@ def run_rec01(base_url: str, token: str, sim_container: str) -> dict[str, Any]:
     if rc_stop != 0:
         raise RuntimeError(f"Failed to stop {sim_container}: {err_stop}")
 
-    # Fault window probes
-    fault_probes: list[dict[str, Any]] = []
-    for i in range(3):
-        st, txt, lat, err = http_request(f"{base_url}/api/simulation/run", "POST", run_headers, body)
-        fault_probes.append(
-            {
-                "attempt": i + 1,
-                "timestamp": utc_now(),
-                "httpStatus": st,
-                "errorCode": parse_error_code(txt),
-                "latencyMs": lat,
-                "clientError": err,
-            }
+    try:
+        # Fault window probes
+        fault_probes: list[dict[str, Any]] = []
+        for i in range(3):
+            st, txt, lat, err = http_request(f"{base_url}/api/simulation/run", "POST", run_headers, body)
+            fault_probes.append(
+                {
+                    "attempt": i + 1,
+                    "timestamp": utc_now(),
+                    "httpStatus": st,
+                    "errorCode": parse_error_code(txt),
+                    "latencyMs": lat,
+                    "clientError": err,
+                }
+            )
+
+        # Verify platform auth & existing history still work during simulation outage
+        st_auth, _, lat_auth, _ = http_request(f"{base_url}/api/auth/user", "GET", auth_headers)
+        st_hist, txt_hist, lat_hist, _ = http_request(
+            f"{base_url}/api/simulation/history/{baseline_run_id}", "GET", auth_headers
         )
+        st_page, page_text, _, _ = http_request(
+            f"{base_url}/api/simulation/history?page=0&pageSize=3", headers=auth_headers
+        )
+        if st_page != 200:
+            raise RuntimeError(f"Outage history read failed: HTTP {st_page}")
+        page = json.loads(page_text)
+        history_during = int(page["totalElements"])
+        rows = page["data"]
+    finally:
+        # Start simulation container again (preserving all volumes)
+        t_start_utc = utc_now()
+        t_start_mono = time.perf_counter()
+        rc_start, _, err_start = run_cmd(["docker", "start", sim_container])
+        if rc_start != 0:
+            raise RuntimeError(f"Failed to start {sim_container}: {err_start}")
 
-    # Verify platform auth & existing history still work during simulation outage
-    st_auth, _, lat_auth, _ = http_request(f"{base_url}/api/auth/user", "GET", auth_headers)
-    st_hist, txt_hist, lat_hist, _ = http_request(
-        f"{base_url}/api/simulation/history/{baseline_run_id}", "GET", auth_headers
+        # Wait for health + first success + 3 consecutive successes
+    # The dedicated account must have no concurrent writers during REC-01.
+    expected_codes = {503: "SIMULATION_UNAVAILABLE", 504: "SIMULATION_TIMEOUT"}
+    faults_ok = all(
+        p["httpStatus"] in expected_codes
+        and p["errorCode"] == expected_codes[p["httpStatus"]]
+        for p in fault_probes
     )
-    history_during = get_history_total(base_url, token)
+    history_ok = (
+        faults_ok
+        and history_during == history_before + len(fault_probes)
+        and len(rows) == len(fault_probes)
+        and len({row["runId"] for row in rows}) == len(rows)
+        and all(
+            row.get("status") == row.get("errorCode") == probe["errorCode"]
+            and "result" not in row
+            for row, probe in zip(rows, reversed(fault_probes))
+        )
+    )
 
-    # Start simulation container again (preserving all volumes)
-    t_start_utc = utc_now()
-    t_start_mono = time.perf_counter()
-    rc_start, _, err_start = run_cmd(["docker", "start", sim_container])
-    if rc_start != 0:
-        raise RuntimeError(f"Failed to start {sim_container}: {err_start}")
-
-    # Wait for health + first success + 3 consecutive successes
     t_healthy_utc = None
     t_healthy_sec = None
     t_first_ok_utc = None
@@ -188,6 +215,8 @@ def run_rec01(base_url: str, token: str, sim_container: str) -> dict[str, Any]:
         "historyBefore": history_before,
         "stopUtc": t_stop_utc,
         "faultProbes": fault_probes,
+        "faultResponsesValid": faults_ok,
+        "failureHistoryValid": history_ok,
         "duringOutage": {
             "authUserHttp": st_auth,
             "authUserLatencyMs": lat_auth,
@@ -207,12 +236,13 @@ def run_rec01(base_url: str, token: str, sim_container: str) -> dict[str, Any]:
         "historyAfter": history_after,
         "baselineDetailAfterHttp": st_old,
         "passed": bool(
-            t_first_ok_utc is not None
+            history_ok
+            and t_first_ok_utc is not None
             and t_stable_ok_utc is not None
             and st_auth == 200
             and st_hist == 200
             and st_old == 200
-            and history_after > history_before
+            and history_after >= history_during + 3
         ),
     }
 

@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import unittest
 
-from tests.security import check_runtime_security as crs
+if __package__:
+    from . import check_runtime_security as crs
+else:
+    import check_runtime_security as crs
 
 
 class LeakDetectionTests(unittest.TestCase):
