@@ -8,10 +8,12 @@
 4. 保持 A 的输入不变，把 B 的 P 改为 1.5 MW，运行并对照两段线路和末端电压。再把 B 的 Q 从 0.3 改为 0.5 Mvar，核对 P 仍是 1.5 MW。
 5. 在「仿真历史」打开两次运行详情。详情显示受理时的输入和结果。点击「载入本次记录」可在主表单恢复模型、输入和结果，页面不会自动提交。失败历史保留当时的输入与错误码，可载入参数后手动重试。
 6. 运行超时后先刷新历史，按 UTC 时间、模型和输入确认本次运行是否已有记录。切换模型会取消正在等待的页面请求并清除旧结果，已受理的运行仍可出现在原账号历史。换号后只显示新账号自己的记录。
+7. 历史列表或详情查询超过 10 秒时，可在当前页面点击「重试列表」或「重试详情」。
 
 ## 证据与复跑
 
 - [前端请求测试红灯](evidence/request-red.txt) · [复测](evidence/request-green.txt) · [DSH 四角色审查与独立复测](dsh/README.md)
+- [历史审查修复及最新回归](history-review/README.md)
 - [真实 Chromium 结果](evidence/browser.txt) · [脱敏响应](evidence/browser-responses.json) · [拓扑截图](evidence/three-bus-topology.png) · [历史截图](evidence/three-bus-history.png)
 - [真实停服与恢复](evidence/outage.txt) · [历史失败快照与成功重试](evidence/outage-responses.json)
 - [API/UI 契约](evidence/contract.txt) · [OpenAPI 生成](evidence/openapi-generation.txt) · [生成文件校验](evidence/openapi-check.txt) · [类型检查](evidence/typecheck.txt) · [生产构建](evidence/build.txt)

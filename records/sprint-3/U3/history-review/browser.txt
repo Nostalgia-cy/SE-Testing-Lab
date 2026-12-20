@@ -1,0 +1,6 @@
+PASS real Core dual-bus regression, three-bus default and topology mapping
+PASS real Core independent P and Q, accepted boundaries and browser rejection
+PASS real mixed history, reload and restore both models without resubmitting
+PASS controlled browser history list and detail timeout, real Core retry succeeds
+PASS controlled browser timeout, real request succeeds on retry
+PASS model and account switches while real Core responses are delayed

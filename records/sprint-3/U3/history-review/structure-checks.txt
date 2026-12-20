@@ -1,0 +1,46 @@
+7.5.4
+Repository entry points OK
+test_all_brokers_leave_native_memory_and_use_their_own_volume (test_infra_startup.InfraStartupTests.test_all_brokers_leave_native_memory_and_use_their_own_volume) ... ok
+test_failed_initializer_fails_startup (test_infra_startup.InfraStartupTests.test_failed_initializer_fails_startup) ... ok
+test_failed_readiness_stops_before_initializer (test_infra_startup.InfraStartupTests.test_failed_readiness_stops_before_initializer) ... ok
+test_failure_to_inspect_logs_stops_startup (test_infra_startup.InfraStartupTests.test_failure_to_inspect_logs_stops_startup) ... ok
+test_legacy_kafka_logs_stop_before_recreation (test_infra_startup.InfraStartupTests.test_legacy_kafka_logs_stop_before_recreation) ... ok
+test_startup_waits_for_services_then_runs_one_shot_initializer (test_infra_startup.InfraStartupTests.test_startup_waits_for_services_then_runs_one_shot_initializer) ... ok
+test_authenticated_proxy_is_rejected (test_prepare.PrepareTests.test_authenticated_proxy_is_rejected) ... ok
+test_database_injection_is_rejected (test_prepare.PrepareTests.test_database_injection_is_rejected) ... ok
+test_fresh_local_configuration_uses_lf_and_random_secret (test_prepare.PrepareTests.test_fresh_local_configuration_uses_lf_and_random_secret) ... ok
+test_repeat_preserves_credentials_and_core_environment (test_prepare.PrepareTests.test_repeat_preserves_credentials_and_core_environment) ... ok
+test_api_prefix_without_local_env (test_readiness.ConsoleDefaults.test_api_prefix_without_local_env) ... ok
+test_html_and_mismatched_status_are_retried (test_readiness.StartupTests.test_html_and_mismatched_status_are_retried) ... ok
+test_html_is_not_ready (test_readiness.StartupTests.test_html_is_not_ready) ... ok
+test_initial_setup_is_reachable (test_readiness.StartupTests.test_initial_setup_is_reachable) ... ok
+test_invalid_core_never_starts_console (test_readiness.StartupTests.test_invalid_core_never_starts_console) ... ok
+test_requires_exact_json_status_key (test_readiness.StartupTests.test_requires_exact_json_status_key) ... ok
+test_stalled_proxy_has_deadline (test_readiness.StartupTests.test_stalled_proxy_has_deadline) ... ok
+test_up_one_success_does_not_override_deadline (test_readiness.StartupTests.test_up_one_success_does_not_override_deadline) ... ok
+test_up_resets_stability_after_proxy_failure (test_readiness.StartupTests.test_up_resets_stability_after_proxy_failure) ... ok
+test_up_starts_console_only_after_core (test_readiness.StartupTests.test_up_starts_console_only_after_core) ... ok
+test_simulation_shares_core_network_without_publishing_ports (test_simulation.SimulationDeploymentTests.test_simulation_shares_core_network_without_publishing_ports) ... ok
+test_accepts_reference_values_by_id (test_simulation.SimulationResultTests.test_accepts_reference_values_by_id) ... ok
+test_g0_rejects_extra_response_fields (test_simulation.SimulationResultTests.test_g0_rejects_extra_response_fields) ... ok
+test_g0_requires_only_id_and_measurement_in_each_row (test_simulation.SimulationResultTests.test_g0_requires_only_id_and_measurement_in_each_row) ... ok
+test_rejects_duplicate_bus_and_out_of_tolerance_values (test_simulation.SimulationResultTests.test_rejects_duplicate_bus_and_out_of_tolerance_values) ... ok
+test_rejects_incorrect_loading_units (test_simulation.SimulationResultTests.test_rejects_incorrect_loading_units) ... ok
+test_rejects_wrong_case_and_unconverged_result (test_simulation.SimulationResultTests.test_rejects_wrong_case_and_unconverged_result) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 38.869s
+
+OK
+deploy/build-backend.sh OK
+test_existing_run_cannot_be_overwritten (test_capture.CaptureTests.test_existing_run_cannot_be_overwritten) ... ok
+test_launch_error_records_reason (test_capture.CaptureTests.test_launch_error_records_reason) ... ok
+test_nonzero_exit_retains_both_streams (test_capture.CaptureTests.test_nonzero_exit_retains_both_streams) ... ok
+test_timeout_preserves_partial_output (test_capture.CaptureTests.test_timeout_preserves_partial_output) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK
+deploy/environment.ps1 OK
+app/script/xinfra.ps1 OK

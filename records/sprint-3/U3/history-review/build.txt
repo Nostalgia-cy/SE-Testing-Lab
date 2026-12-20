@@ -1,0 +1,7 @@
+Node 24.23.0 / macOS arm64 / console
+node ../../node_modules/vue-tsc/bin/vue-tsc.js --noEmit --skipLibCheck (exit 0)
+RAYON_NUM_THREADS=2 node ../../node_modules/vite/bin/vite.js build --mode production (exit 0)
+vite v8.2.2 building client environment for production...
+✓ 12473 modules transformed.
+✓ built in 5.32s
+(!) Some chunks are larger than 2000 kB after minification. Consider:
