@@ -1,75 +1,84 @@
-# X 线开发只读调查与环境结论
+# X 线开发环境只读调查与最小测试材料方案
 
-- 任务：S2-4号-X-20261220（developer）；会话 `DSH_SESSION_ID=a8b772cf-56eb-485d-b866-cdef33c37a28`
-- 工作目录：`/Users/xiewanzhi/Documents/Study/大三上/软测/SE-Testing-Lab`
-- 原始输出：`records/sprint-2/T2/dsh/X-20261220/survey/raw/`（本文件只引用，不复制）
-- 范围：只读调查，未运行任何正式契约测试套件，未改 `meterials`、X 首次判断、报告；未读密钥/.env/容器环境变量。
+- 任务：S2-4号-X-20261220；角色：developer；时间：2026-12-20 23:02–23:06（Asia/Shanghai）。
+- DSH_SESSION_ID：`6c22f859-e64b-498f-b9f2-676fc774b3bd`
+- 工作目录：仓库根；分支 `test/26-functional-sprint2`；实际 HEAD `55932a94a6ad3f0852689353af19301a8d302fb5`。
+- 只读边界：未读 `X-20261220-superseded-missing-preset/`、`agent-team/.runtime/`、`.env`、密钥或凭据文件；未改 `meterials`、未改全局 Git 配置、未运行正式契约套件、未登录、未启停/重建容器、未写业务数据。
+- 原始输出：本目录 `raw/`（命令 stdout/stderr 与 HTTP 响应原文）。
 
-## 1. 静态测试入口（api / parity / ui contract）
+## 1. Python 静态测试入口（api / parity / ui contract）
 
-| 项 | 结论 |
-|---|---|
-| `meterials/code/script/test/` | `test_api_contract.py`、`test_parity.py`、`test_ui_contract.py` 齐备；AST 解析 3/3 通过（`python3 -B`，不执行） |
-| `app/script/test/` | 同名 3 文件齐备且 AST 3/3 通过；`run.sh`、`ui/` 也在 |
-| 版本锁定 | `HEAD=9ee405b1addde875d2f52644faaaf10ab83824b5`；`git diff 6571b22… -- meterials/code` 为空，原版与基线锁定提交一致 |
-| 运行方式 | 从仓库根：`env -u GIT_CONFIG_COUNT GIT_OPTIONAL_LOCKS=0 python3 -B tests/baseline/run_offline.py --source {meterials/code|app} --output <全新输出目录>`；内部以 cwd=`<source>` 执行 `python -B -m unittest discover -s script/test -p <file> -v`（超时 180s），3 个文件各一次 |
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| 入口文件 | 原版与候选均有 `script/test/test_{api_contract,parity,ui_contract}.py`、`run.sh`、`script/check/endpoints.py`、基线清单；三套测试文件两侧字节相同（sha256 前 16 位 `ce966508a95b6e4a` / `3539a57d248ad282` / `7665b2bed1c6f734`） | `raw/static-entry-tree.txt`、`raw/static-entry-integrity.txt` |
+| 测试相关文件是否被改 | 仅 `app/script/test/run.sh` 有既有改动；三套测试、`endpoints.py`、`meterials/code` 相对 HEAD 无改动 | `raw/static-entry-integrity.txt`、`raw/git-state.txt` |
+| 原版只读与锚点 | `meterials/code` 无未跟踪文件、无 `__pycache__`；`git diff <锚点6571b22> -- meterials/code` 为空（内容与锁定基线一致） | `raw/static-entry-tree.txt`、`raw/git-state.txt` |
+| 发现/导入检查（不执行测试体） | cwd=各源码根、`python3 -B`：API 10、PARITY 7、UI 6（共 23），import_errors=0，退出码 0 | `raw/static-entry-discovery.txt` |
 
-只读性核实（读源码 + grep）：
+**Git 注入异常**：环境含 `GIT_CONFIG_COUNT` 与 `GIT_CONFIG_VALUE_*`，但缺 `GIT_CONFIG_KEY_*`。直接 `git rev-parse HEAD` 退出 128（`error: missing config key GIT_CONFIG_KEY_0`）；`env -u GIT_CONFIG_COUNT git rev-parse HEAD` 退出 0 并输出上述 HEAD。所有 git 命令、以及入口内部的 `git rev-parse HEAD` 都需清该变量。
 
-- `run_offline.py` 只写 `--output`（`mkdir(exist_ok=False)`、stdout/stderr、`results.json`）；`-B` 禁止生成 `__pycache__`；`meterials/code/script/test/` 当前无 `__pycache__`，可确认原版树未被写。
-- 三个契约测试均只读源码；唯一写调用是 `test_parity.py` 的 `--write-baseline` 分支（写 `parity-baseline.json`），常规 discover 不触发，X 线禁止传该参数。
-- **不要直接用 `app/script/test/run.sh` 或 `meterials/code/script/test/run.sh` 跑契约**：其中 `python3 -m unittest` 未带 `-B`，会在源树写 `__pycache__`（`app/script/test/__pycache__` 已存在，为 12-18 旧物）；若确需单跑，至少加 `PYTHONDONTWRITEBYTECODE=1`。X 线统一走 `run_offline.py` 落新目录留证。
-- **环境坑**：本会话 `GIT_CONFIG_COUNT` 存在但 `GIT_CONFIG_KEY_*` 缺失，直接调 `git` 报 `fatal: unable to parse command-line config`（exit 128），`run_offline.py` 开头 `git rev-parse HEAD` 会因此抛异常；加 `env -u GIT_CONFIG_COUNT` 后正常（已验证返回 HEAD）。tester 记录 baseline runner 时须清该变量，否则应记阻塞而非产品失败；`GIT_OPTIONAL_LOCKS=0` 避免 git 刷新索引。
-- 静态契约仅 23 项源码断言，不覆盖登录、上报、规则触发、展示等运行行为，不能替代 X 线真实用例。
+**留给 tester 的留证命令**（本轮未运行）：
 
-## 2. 本机运行时环境
+```sh
+# 从仓库根；输出目录必须全新且不在 meterials 内（内部会 git rev-parse HEAD，必须清注入）
+env -u GIT_CONFIG_COUNT python3 -B tests/baseline/run_offline.py --source meterials/code --output <全新输出目录>
+env -u GIT_CONFIG_COUNT python3 -B tests/baseline/run_offline.py --source app --output <全新输出目录>
 
-- 工具：Python 3.14.6（exit 0）、Node v24.23.0、npm 11.19.0、pnpm 11.25.0、git 2.54.0、docker、curl 可用；**Java/Maven 不可用**（`java -version` exit 1、`mvn` 未找到 exit 127），`java` 模块测试不可跑。
-- 服务可达性（无凭据 GET，`curl -m 4`）：
-  - Core `127.0.0.1:28280`：`/api/noauth/setup/state` → 200 `{"status":"READY"}`；`/actuator/health` → 200 `{"status":"UP"}`；`/` 与 `/api/v1/health` 为 404 JSON；`/api/admin/version` 为 401（需认证，未尝试登录）。
-  - Console `127.0.0.1:28100`：`/` → 200、`<title>SConnect</title>`；经代理 `/api/noauth/setup/state` → 200 `READY`。
-  - 只读 `docker ps`：`deploy-core-1`（→28280）、`deploy-console-1`（→28100）运行中，镜像均为 `se-testing-lab/builder:jdk25-node22`（label 24.04，无产品版本号）；另有 `deploy-simulation-1` 及 sconnect 基础设施（postgres/redis/zookeeper/cassandra/kafka×3/mailpit）和无关项目容器。未做版本端点的认证探测，**运行中产品版本不能仅凭无凭据信息确认**；镜像 tag 为 builder，不能当作候选版本标签。
-  - 服务是共享 `deploy` 实例，不是隔离实例；未启动/停止/重启任何容器，未写业务数据。
-- 凭据：仅检查当前进程环境变量**名称**（未读值、未读容器 env/.env），无测试账号、令牌、设备凭据类变量（仅 `USER` 等系统变量）。
-- 运行类检查的判定：**登录正例、设备上报、规则触发、展示均判阻塞**（环境不具备：无测试账号/设备令牌，无隔离实例；禁止猜密码、登录爆破、重置或污染共享库；现有 READY/UP 只能作为前置环境证据，不计通过）。若后续提供隔离实例与凭据再解除；当前只交付阻塞结论与只读可达性证据。
-
-## 3. 最小测试材料方案：`harness/x_entry_gate.py`
-
-目标：对 X 线 runner 的 unittest 摘要与关键断言结果做入口有效性判定，专治“零发现、全跳过、关键断言跳过/缺失”却退出码 0 的假绿。纯 Python 标准库、无第三方依赖、只写一个模块；**本轮不实现，等 tester 红测并 confirm-red 后最小实现**。
-
-建议接口（测试由此导入；文件放在 `records/sprint-2/T2/dsh/X-20261220/harness/x_entry_gate.py`，因不以 `test_` 开头不会被 discover 误收）：
-
-```python
-STATUSES = ("通过", "失败", "无效", "证据不足", "阻塞", "未执行")
-
-def parse_report(stdout: str, stderr: str) -> dict:
-    """解析 unittest 摘要：ran(int|None), skipped, failures, errors,
-    terminal_ok(bool), terminal_failed(bool), complete(bool)。"""
-
-def classify_run(exit_code, stdout="", stderr="", *,
-                 required_keys=(), key_results=None, error=None) -> dict:
-    """返回 {"status": 六值之一, "reasons": [机器码...], "counts": {...},
-    "missing_keys": [...], "skipped_keys": [...]}。"""
+# 单套复核（cwd = meterials/code 或 app；不依赖 git）
+python3 -B -m unittest discover -s script/test -p test_api_contract.py -v
+python3 -B -m unittest discover -s script/test -p test_parity.py -v
+python3 -B -m unittest discover -s script/test -p test_ui_contract.py -v
 ```
 
-- `required_keys`：本用例必须独立断言的关键检查 ID（如登录、设备上报、规则触发、展示）；`key_results`：`{id: "PASS"|"FAIL"|"SKIP"}`，由测试依据独立预期写入（可用 stdout 标记 `X-KEY <id> PASS|FAIL|SKIP` 辅助，但分类以显式入参为准）。
-- 判定优先级（确定、可单测）：
-  1. `error` 非空（超时/OSError 等）→ **阻塞**（`RUNNER_ERROR`）。
-  2. `exit_code is None` 且无摘要 → **未执行**（`NOT_RUN`）；否则无完整摘要（缺 `Ran N tests`、缺 `OK`/`FAILED (...)` 终结行、或多个 Ran 行）→ **阻塞**（`INCOMPLETE_SUMMARY`）。
-  3. `failures>0`、`errors>0`、任一必选键 `FAIL`、或退出码非 0（完整摘要下非零优先）→ **失败**。
-  4. `discovered==0`、`executed(=discovered-skipped)==0`、`skipped>0`、或任一必选键 `SKIP` → **无效**（`ZERO_DISCOVERED`/`ZERO_EXECUTED`/`ALL_SKIPPED`/`PARTIAL_SKIP`/`KEY_ASSERTION_SKIPPED`）。
-  5. `required_keys` 为空、`key_results` 为空、任一必选键缺失或取值非法 → **证据不足**（`NO_REQUIRED_ASSERTIONS`/`KEY_ASSERTION_MISSING`）。
-  6. 其余（退出码 0、有执行、无跳过、无失败、全部必选键 `PASS`）→ **通过**。
-- 边界对齐：本模块 `未执行` 仅指“未启动 runner”；既有 `tests/baseline/run_offline.py` 对零用例/跳过的 `未执行` 标签，在本门禁语义下对应 **无效**（X-01/02/03）。不修改 `run_offline.py`。
-- 合成观察映射：X-01 发现4/跳过4/退出0 → 无效(`ALL_SKIPPED`)；X-02 退出0/必选设备上报断言跳过 → 无效(`PARTIAL_SKIP`,`KEY_ASSERTION_SKIPPED`)；X-03 发现0/执行0/退出0 → 无效(`ZERO_DISCOVERED`,`ZERO_EXECUTED`)；X-04 5/5/0 且 5 项必选均 `PASS`、退出0 → 通过；若未提供必选断言或结果缺失 → 证据不足（摘要本身不能证明“符合独立预期”）。
-- tester 红绿路径：测试放 `records/sprint-2/T2/dsh/X-20261220/tests/test_x_entry_gate.py`，用 `Path(__file__).resolve().parents[1] / "harness"` 加入 `sys.path` 后导入；runner 命令用 `state.json` 的 `python3 -B -m unittest discover -s records/sprint-2/T2/dsh/X-20261220/tests -p 'test_*.py' -v`。实现前因模块缺失应为红（ModuleNotFoundError），tester 记录并 confirm-red 后我再最小实现并复跑到绿，最多两轮修复。
+- `run_offline.py` 以 `cwd=<source>` 运行三套，各自保存 stdout/stderr/退出码并写 `results.json`；目录已存在即拒绝；三套全“通过”才退出 0。它不写源码/`meterials`。
+- 三套测试只读源码与基线文件：无网络、无子进程、无默认写入；唯一写入口是 `test_parity.py --write-baseline`（显式参数，留证禁用）。`-B` 阻止字节码写入。
+- 不要用 `<source>/script/test/run.sh` 跑原版：其 `python3` 未带 `-B`，会在 `meterials/code` 写 `__pycache__`；`all`/`java` 还依赖 Maven 与 Playwright；`ui` 缺 Playwright 时输出 skipped 仍退出 0，不能作通过证据。
+- `run_offline.py` 的“阻塞/未执行/失败”是既有基线口径，不等于 requirements 第 2 节四结论；本线入口自检需新模块 `x_entry_gate.py`。
 
-## 原始输出索引（`survey/raw/`）
+## 2. 本机运行时与服务只读探测
 
-- `00-runtime-versions.txt`：会话、工具版本与退出码、命令路径、凭据类环境变量名（仅名称）、Git 环境异常。
-- `01-runtime-ports.txt`：lsof/nc/curl 端口探测（lsof 无行；以 curl 结果为准）。
-- `02-service-info.txt`：compose 镜像、`docker ps` 只读输出、Console 标题、Core setup state。
-- `03-service-version.txt`：Console 代理 setup state、公开端点状态码、容器镜像/标签、版本探测。
-- `04-git-state.txt`：清 Git 环境后的 HEAD、提交主题、`meterials/code` 对锁定提交 diff（空）、工作区改动概览。
-- `05-static-entry-check.txt`：两套静态入口 AST 解析、写操作 grep、`__pycache__` 现状、Git 环境对 `run_offline.py` 影响的复现。
-- `06-readonly-analysis.txt`：`test_parity.py` 写基线条件、`meterials` run.sh 的 python 调用、`run_offline.py` 写操作位置。
+| 项 | 结论 | 退出码 / 原始输出 |
+| --- | --- | --- |
+| Python | 3.14.6，`unittest` 可用（`/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`） | 0；`raw/runtime-versions.txt` |
+| Node / npm / pnpm | v24.23.0 / 11.19.0 / 11.25.0（Node 由 PATH 指向运行时目录，未读其内容） | 0；`raw/runtime-versions.txt` |
+| Java | 不可用：`/usr/bin/java` 仅占位，`java -version` 报 “Unable to locate a Java Runtime”；`JAVA_HOME` 未设置；`/Library/Java/JavaVirtualMachines` 为空 | 非 0；`raw/runtime-versions.txt`、`raw/runtime-java-maven.txt` |
+| Maven | 不可用：`mvn` 未找到，`~/.m2` 不存在 → `run.sh java/all` 不可跑 | —；`raw/runtime-java-maven.txt` |
+| Playwright | 未安装：`app/deliverable/webconsole/src/node_modules/@playwright/test` 不存在，无 `app/package.json` → 浏览器测试不可用 | —；`raw/runtime-java-maven.txt` |
+| 其它工具 | curl 8.7.1、Git 2.54.0、Docker 29.8.0、Docker Compose v5.5.1 可用 | `raw/runtime-versions.txt`、`raw/docker-ps.txt` |
+
+**仅名称检查环境变量**：共 79 个变量名；凭据/账号/设备类关键词仅命中 `USER`；无令牌、密码、设备、租户或 SConnect/ThingsBoard 专用账号变量。`deploy/README.md` 所述本机凭据位于 `.local/`、`app/script/xaccount`，本轮未读取。因此登录正例、设备上报、规则触发、展示均无凭据可用，记阻塞（证据不足）；不猜密码、不登录。
+
+### 端口与版本（无凭据、未登录）
+
+| 端点 | 可达性 | 无登录可确认的信息 | 原始输出 |
+| --- | --- | --- | --- |
+| core `127.0.0.1:28280` | TCP 可达；有容器映射 | `GET /api/noauth/setup/state` → 200 `{"status":"READY"}`；`GET /actuator/info`（无需登录）→ 200：build.version `4.4.2-SNAPSHOT`、artifact `application`、group `com.sconnect`、name `SConnect Server Application`，git branch `test/26-functional-sprint2`、commit `2099565`、build time 2026-12-20T12:52:07Z；`GET /api/system/info` → 401 `Authentication failed`（未尝试登录）；`/api/noauth/system/development` → 200 `false`；根路径 404 JSON | `raw/http/core-*`、`raw/tcp-probe.txt` |
+| console `127.0.0.1:28100` | TCP 可达；有容器映射 | 根路径 200 `text/html`，Vite 开发页（`/@vite/client`），标题 `SConnect`；`/package.json` → 200，version `4.4.0`；`/api/noauth/setup/state` 经代理 → 200 `READY`；`/api/system/info` 经代理 → 401。无登录仅能确认包版本 4.4.0，未见仓库 SHA/构建号（开发服务器，非发布构建标识） | `raw/http/console-*`、`raw/tcp-probe.txt` |
+| HTTP transport `127.0.0.1:28081` | 不可达：`nc` 退出 1，`curl` 退出 7（Couldn't connect） | 无；`docker ps` 中无容器发布 2808x 端口（仅 core 28280、console 28100、基础设施 2825x，仿真服务未映射宿主端口） | `raw/tcp-probe.txt`、`raw/http/transport-root.*`、`raw/docker-ps.txt` |
+
+**版本核对**：部署 core 自报 commit `2099565` 是当前 HEAD `55932a9` 的祖先（落后 2 个提交 `9ee405b`、`55932a9`）；`git diff 2099565 HEAD -- app/deliverable/core` 为空，即 core 源码一致。console 为 Vite 开发服务器（仅 `package.json` 4.4.0），transport 不可用，原版隔离实例未探测/未确认。真实用例的版本/SHA 门槛、无凭据与 transport 缺失应一并交 tester 判定阻塞（`raw/core-version-vs-head.txt`）。
+
+**环境结论**：只有 Python 静态三套件可运行；登录正例、设备上报、规则、展示均阻塞；运行时证据只能记“证据不足”，不得计通过。
+
+## 3. 最小测试材料方案（本轮只定方案，不实现）
+
+- 模块路径：`records/sprint-2/T2/dsh/X-20261220/harness/x_entry_gate.py`（尚未创建；纯标准库、无文件/网络/子进程/环境访问）。
+- 接口（固定）：`classify_run(exit_code, stdout="", stderr="", *, required_keys=(), key_results=None, blocked=False, error=None) -> dict`，返回 `{"status": ..., "reasons": [...]}`；`status` ∈ {`通过`, `失败`, `无效`, `证据不足`}；`reasons` 为非空、确定性顺序的中文原因列表，命中多条时保留失败迹象（如阻塞与失败并存）。
+- 判定顺序（requirements 第 2 节，命中即止）：
+  1. **无效**：执行器异常（`error` 非空；`exit_code is None` 按执行器/退出码缺失处理）、摘要缺失/不完整、零发现、零执行、全跳过、关键断言总数 0（`required_keys` 为空）任一。
+  2. `blocked=True` → **证据不足**（即使同时有关键断言 FAIL，失败只进 reasons）。
+  3. 有执行且无阻塞，出现失败信号（任一必需关键断言 FAIL、失败数 > 0、错误数 > 0、`exit_code != 0`）→ **失败**（与关键断言跳过并存时仍判失败）。
+  4. 否则，存在跳过（`skipped > 0`）、必需关键断言 SKIP、或必需关键断言在 `key_results` 中缺项 → **证据不足**。
+  5. 否则 **通过**：正数发现/执行、无跳过、必需关键断言全部执行且 PASS、失败/错误为 0、摘要完整、退出码 0、无阻塞。
+- 摘要解析方案（具体字面格式由 tester 红测钉定）：合并 stdout+stderr，识别 unittest 风格摘要——恰一条 `Ran N tests in ...` 与一条终态 `OK` / `OK (skipped=N)` / `FAILED (...)`；`discovered` 取 `Ran`，`skipped`/`failures`/`errors` 取终态括号（缺省 0），`executed = discovered - skipped`；缺失、重复或不完整 → 无效。`key_total = len(required_keys)`；`key_results` 为 `{键: PASS|FAIL|SKIP}`（大小写不敏感）；必需键缺失或未知状态 → 证据不足，非必需键忽略。
+- 预期自检映射：X-01（发现 4、跳过 4、退出 0）→ 无效；X-03（发现 0、关键断言 0、退出 0）→ 无效；X-02（登录 PASS、设备上报 SKIP、退出 0）→ 证据不足；X-04（发现 5、执行 5、5 项关键断言 PASS、退出 0）→ 通过；关键断言 FAIL（有执行、无阻塞）→ 失败；阻塞+失败 → 证据不足；关键断言跳过+非零退出 → 失败；零执行+非零退出 → 无效。
+- TDD 流程：tester 按 requirements 第 2 节与 X-R-07/08 写红测（建议 `harness/test_x_entry_gate.py`，路径由 tester/lead 定）；lead confirm-red 后我只最小实现该模块，不改测试、不降验收；绿后交 tester 留证。本文件不是实现，`harness/` 目录本轮未创建。
+
+## 原始输出清单（`survey/raw/`）
+
+- `runtime-versions.txt`、`runtime-java-maven.txt`、`env-names.txt`
+- `git-state.txt`、`core-version-vs-head.txt`、`docker-ps.txt`、`tcp-probe.txt`
+- `static-entry-tree.txt`、`static-entry-integrity.txt`、`static-entry-discovery.txt`、`static-tests-side-effects.txt`
+- `http/`：core/console/transport 各探测的 `*.headers.txt`、`*.body.txt`、`*.result.txt`、`*.err.txt`
+
+注：`survey/raw/` 被 `.gitignore:25`（`records/**/raw/`）忽略，原始输出只保留在本机工作区，不随 Git 提交。
