@@ -1,0 +1,15 @@
+total=12
+three-bus-20kv-v1|rows=9|owners=2
+two-bus-20kv-v1|rows=3|owners=1
+10000000-0000-0000-0000-000000000099|two-bus-20kv-v1|factor=1.25|loads=NULL|status=SUCCESS|error=NULL|result_bytes=265
+aae0be47-0939-4537-9e34-8b82489ee043|two-bus-20kv-v1|factor=1|loads=NULL|status=SUCCESS|error=NULL|result_bytes=264
+57502401-66eb-4264-bd37-f583bb4f4f05|two-bus-20kv-v1|factor=1.5|loads=NULL|status=SUCCESS|error=NULL|result_bytes=264
+87bd85a8-3172-4ff0-a08b-5038e4b7d116|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":1.0,"qMvar":0.3},{"busId":"BUS-B","pMw":1.0,"qMvar":0.3}]|status=SUCCESS|error=NULL|result_bytes=434
+1b8c68ff-41d3-4960-8416-c0638227967d|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":1.0,"qMvar":0.3},{"busId":"BUS-B","pMw":1.5,"qMvar":0.3}]|status=SUCCESS|error=NULL|result_bytes=432
+17f8c057-972e-4f53-ac53-6f819cb4a17d|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":1.0,"qMvar":0.3},{"busId":"BUS-B","pMw":1.0,"qMvar":0.5}]|status=SUCCESS|error=NULL|result_bytes=435
+828917ff-ba6d-4585-b1f6-d1e769aec2bc|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":1.0,"qMvar":0.3},{"busId":"BUS-B","pMw":1.5,"qMvar":0.5}]|status=SUCCESS|error=NULL|result_bytes=433
+c89ec23a-cb19-4d3f-97a8-222443b80592|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":0.0,"qMvar":0.0},{"busId":"BUS-B","pMw":0.0,"qMvar":0.0}]|status=SUCCESS|error=NULL|result_bytes=375
+e50ca569-73cf-499e-bf44-f79470b1f84d|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-B","pMw":2.0,"qMvar":0.6},{"busId":"BUS-A","pMw":0.0,"qMvar":0.0}]|status=SUCCESS|error=NULL|result_bytes=433
+2a7dffce-988e-46c5-a5b6-4e25a7a37a03|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-B","pMw":1.2,"qMvar":0.4},{"busId":"BUS-A","pMw":0.8,"qMvar":0.2}]|status=SUCCESS|error=NULL|result_bytes=432
+345cbc80-04f6-4006-a3e0-8c3a6ed5f87f|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":0.8,"qMvar":0.2},{"busId":"BUS-B","pMw":0.3,"qMvar":0.1}]|status=SIMULATION_UNAVAILABLE|error=SIMULATION_UNAVAILABLE|result_bytes=0
+407598c0-07bd-4549-ab09-be0712ded224|three-bus-20kv-v1|factor=NULL|loads=[{"busId":"BUS-A","pMw":0.8,"qMvar":0.2},{"busId":"BUS-B","pMw":0.3,"qMvar":0.1}]|status=SUCCESS|error=NULL|result_bytes=433

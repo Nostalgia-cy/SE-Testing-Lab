@@ -1,0 +1,48 @@
+
+===== case =====
+test_fixed_case_matches_independent_analytic_reference (test_case.FixedCaseTests.test_fixed_case_matches_independent_analytic_reference) ... ok
+test_two_runs_return_the_same_values (test_case.FixedCaseTests.test_two_runs_return_the_same_values) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.169s
+
+OK
+
+===== http =====
+test_distinguishes_non_convergence (test_service.SimulationServiceTests.test_distinguishes_non_convergence) ... ok
+test_health (test_service.SimulationServiceTests.test_health) ... ok
+test_rejects_invalid_fields_and_types (test_service.SimulationServiceTests.test_rejects_invalid_fields_and_types) ... ok
+test_rejects_malformed_json (test_service.SimulationServiceTests.test_rejects_malformed_json) ... ok
+test_rejects_non_finite_solver_output (test_service.SimulationServiceTests.test_rejects_non_finite_solver_output) ... ok
+test_rejects_oversized_body (test_service.SimulationServiceTests.test_rejects_oversized_body) ... ok
+test_rejects_unknown_case (test_service.SimulationServiceTests.test_rejects_unknown_case) ... ok
+test_rejects_unsupported_media_type (test_service.SimulationServiceTests.test_rejects_unsupported_media_type) ... ok
+test_sanitizes_internal_failure (test_service.SimulationServiceTests.test_sanitizes_internal_failure) ... ok
+test_success_returns_real_calculation (test_service.SimulationServiceTests.test_success_returns_real_calculation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.183s
+
+OK
+
+===== factor =====
+test_boundaries_and_repeated_requests (test_factor.FactorTests.test_boundaries_and_repeated_requests) ... ok
+test_concurrent_requests (test_factor.FactorTests.test_concurrent_requests) ... ok
+test_default_is_one (test_factor.FactorTests.test_default_is_one) ... ok
+test_invalid_factors (test_factor.FactorTests.test_invalid_factors) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.853s
+
+OK
+
+===== three =====
+test_duplicate_keys_and_tail (test_three.ThreeTests.test_duplicate_keys_and_tail) ... ok
+test_invalid (test_three.ThreeTests.test_invalid) ... ok
+test_sweep (test_three.ThreeTests.test_sweep) ... ok
+test_tail_off_matches_original (test_three.ThreeTests.test_tail_off_matches_original) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.502s
+
+OK

@@ -1,0 +1,33 @@
+PASS engineer_a1 real password login
+PASS engineer_a1 profile role
+PASS engineer_a2 real password login
+PASS engineer_a2 profile role
+PASS engineer_b1 real password login
+PASS engineer_b1 profile role
+PASS legacy history page
+PASS legacy list identity
+PASS legacy list omits inapplicable loads
+PASS legacy detail compatibility
+PASS legacy detail omits loads
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-3/B3/20261220-official-s1/verify_official_s1.py", line 182, in <module>
+    service = start_service()
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-3/B3/20261220-official-s1/verify_official_s1.py", line 87, in start_service
+    process = subprocess.Popen([
+        str(S1_VENV / "waitress-serve"), f"--listen=127.0.0.1:{S1_PORT}", "--threads=2",
+        "app.deliverable.productservices.simulation.service:app",
+    ], cwd=S1_REPO_ROOT, env=env, stdin=subprocess.DEVNULL,
+       stdout=log_file, stderr=subprocess.STDOUT)
+  File "/Users/chellyma/.local/share/uv/python/cpython-3.13.2-macos-aarch64-none/lib/python3.13/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chellyma/.local/share/uv/python/cpython-3.13.2-macos-aarch64-none/lib/python3.13/subprocess.py", line 1974, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/se3-venv/waitress-serve'
