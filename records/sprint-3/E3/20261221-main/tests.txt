@@ -1,0 +1,114 @@
+frontend (exit 0)
+✔ submits independent three-bus inputs and matches the response by ID (7.3274ms)
+✔ rejects incomplete and invalid three-bus requests locally (0.4042ms)
+✔ rejects invalid three-bus results before displaying them (0.6427ms)
+✔ sends the requested multiplier without rounding and validates the echoed value (0.3843ms)
+✔ rejects out-of-range and nonnumeric multipliers before contacting core (0.2046ms)
+✔ posts the fixed case through the authenticated core client (0.4496ms)
+✔ requires the default multiplier when core echoes an omitted input (0.4001ms)
+✔ rejects invalid success bodies without displaying a partial result (0.3915ms)
+✔ maps each core rejection to a page status without returning response text (0.5755ms)
+✔ enforces the page deadline even when the shared client is waiting (0.8331ms)
+✔ cancels a pending transport when its page is disposed (0.1966ms)
+✔ uses server paging and abortable requests for both history reads (0.4528ms)
+✔ applies the page deadline to history list and detail while the shared client waits (0.3153ms)
+✔ cancels both history reads on disposal even if the transport does not settle (0.2819ms)
+✔ rejects inconsistent pagination and accepts a valid empty page past the end (0.2534ms)
+✔ rejects an empty page that the server says contains history (0.1413ms)
+✔ rejects duplicate history run IDs even when their UUID casing differs (0.0944ms)
+✔ compares requested and returned history UUIDs without regard to casing (0.1579ms)
+✔ keeps failure details free of results and rejects mismatched success records (0.5416ms)
+✔ maps authentication and detail visibility errors without exposing server messages (0.2836ms)
+✔ reads both models on one history page and rejects malformed snapshots (0.4281ms)
+✔ checks three-bus details by ID and preserves safe failures (0.4113ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.7293
+
+resilience (exit 0)
+test_lost_recovery_rows (test_run_resilience.RecoveryTests.test_lost_recovery_rows) ... ok
+test_missing_history (test_run_resilience.RecoveryTests.test_missing_history) ... ok
+test_no_outage (test_run_resilience.RecoveryTests.test_no_outage) ... ok
+test_restart_on_history_error (test_run_resilience.RecoveryTests.test_restart_on_history_error) ... ok
+test_restart_on_interrupt (test_run_resilience.RecoveryTests.test_restart_on_interrupt) ... ok
+test_timeout (test_run_resilience.RecoveryTests.test_timeout) ... ok
+test_unavailable (test_run_resilience.RecoveryTests.test_unavailable) ... ok
+test_wrong_code (test_run_resilience.RecoveryTests.test_wrong_code) ... ok
+test_wrong_history (test_run_resilience.RecoveryTests.test_wrong_history) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+
+security (exit 0)
+test_ignored_local_files_and_uncommitted_changes (test_check_evidence.ReviewTests.test_ignored_local_files_and_uncommitted_changes) ... ok
+test_location_without_content (test_check_evidence.ReviewTests.test_location_without_content) ... ok
+test_missing_ignore_rule (test_check_evidence.ReviewTests.test_missing_ignore_rule) ... ok
+test_placeholder_and_dynamic_reference (test_check_evidence.ReviewTests.test_placeholder_and_dynamic_reference) ... ok
+test_sensitive_shapes (test_check_evidence.ReviewTests.test_sensitive_shapes) ... ok
+test_tracked_private_file_even_if_empty (test_check_evidence.ReviewTests.test_tracked_private_file_even_if_empty) ... ok
+test_unreadable_export_requires_review (test_check_evidence.ReviewTests.test_unreadable_export_requires_review) ... ok
+test_empty_export (test_export_failures.FailureTests.test_empty_export) ... ok
+test_incomplete_manifest (test_export_failures.FailureTests.test_incomplete_manifest) ... ok
+test_missing_export (test_export_failures.FailureTests.test_missing_export) ... ok
+test_nonzero_preserves_output (test_export_failures.FailureTests.test_nonzero_preserves_output) ... ok
+test_timeout_preserves_flushed_output (test_export_failures.FailureTests.test_timeout_preserves_flushed_output) ... ok
+test_unredacted_example_is_flagged_after_capture (test_export_failures.FailureTests.test_unredacted_example_is_flagged_after_capture) ... ok
+test_clean_error_body_has_no_leaks (test_runtime_security.LeakDetectionTests.test_clean_error_body_has_no_leaks) ... ok
+test_detects_stacktrace_sql_and_internal_url (test_runtime_security.LeakDetectionTests.test_detects_stacktrace_sql_and_internal_url) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 13.377s
+
+OK
+
+records (exit 0)
+test_existing_run_cannot_be_overwritten (test_capture.CaptureTests.test_existing_run_cannot_be_overwritten) ... ok
+test_launch_error_records_reason (test_capture.CaptureTests.test_launch_error_records_reason) ... ok
+test_nonzero_exit_retains_both_streams (test_capture.CaptureTests.test_nonzero_exit_retains_both_streams) ... ok
+test_timeout_preserves_partial_output (test_capture.CaptureTests.test_timeout_preserves_partial_output) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.635s
+
+OK
+
+deploy (exit 0)
+test_all_brokers_leave_native_memory_and_use_their_own_volume (test_infra_startup.InfraStartupTests.test_all_brokers_leave_native_memory_and_use_their_own_volume) ... ok
+test_failed_initializer_fails_startup (test_infra_startup.InfraStartupTests.test_failed_initializer_fails_startup) ... ok
+test_failed_readiness_stops_before_initializer (test_infra_startup.InfraStartupTests.test_failed_readiness_stops_before_initializer) ... ok
+test_failure_to_inspect_logs_stops_startup (test_infra_startup.InfraStartupTests.test_failure_to_inspect_logs_stops_startup) ... ok
+test_legacy_kafka_logs_stop_before_recreation (test_infra_startup.InfraStartupTests.test_legacy_kafka_logs_stop_before_recreation) ... ok
+test_startup_waits_for_services_then_runs_one_shot_initializer (test_infra_startup.InfraStartupTests.test_startup_waits_for_services_then_runs_one_shot_initializer) ... ok
+test_authenticated_proxy_is_rejected (test_prepare.PrepareTests.test_authenticated_proxy_is_rejected) ... ok
+test_database_injection_is_rejected (test_prepare.PrepareTests.test_database_injection_is_rejected) ... ok
+test_fresh_local_configuration_uses_lf_and_random_secret (test_prepare.PrepareTests.test_fresh_local_configuration_uses_lf_and_random_secret) ... ok
+test_repeat_preserves_credentials_and_core_environment (test_prepare.PrepareTests.test_repeat_preserves_credentials_and_core_environment) ... ok
+test_api_prefix_without_local_env (test_readiness.ConsoleDefaults.test_api_prefix_without_local_env) ... ok
+test_html_and_mismatched_status_are_retried (test_readiness.StartupTests.test_html_and_mismatched_status_are_retried) ... ok
+test_html_is_not_ready (test_readiness.StartupTests.test_html_is_not_ready) ... ok
+test_initial_setup_is_reachable (test_readiness.StartupTests.test_initial_setup_is_reachable) ... ok
+test_invalid_core_never_starts_console (test_readiness.StartupTests.test_invalid_core_never_starts_console) ... ok
+test_requires_exact_json_status_key (test_readiness.StartupTests.test_requires_exact_json_status_key) ... ok
+test_stalled_proxy_has_deadline (test_readiness.StartupTests.test_stalled_proxy_has_deadline) ... ok
+test_up_one_success_does_not_override_deadline (test_readiness.StartupTests.test_up_one_success_does_not_override_deadline) ... ok
+test_up_resets_stability_after_proxy_failure (test_readiness.StartupTests.test_up_resets_stability_after_proxy_failure) ... ok
+test_up_starts_console_only_after_core (test_readiness.StartupTests.test_up_starts_console_only_after_core) ... ok
+test_simulation_shares_core_network_without_publishing_ports (test_simulation.SimulationDeploymentTests.test_simulation_shares_core_network_without_publishing_ports) ... ok
+test_accepts_reference_values_by_id (test_simulation.SimulationResultTests.test_accepts_reference_values_by_id) ... ok
+test_g0_rejects_extra_response_fields (test_simulation.SimulationResultTests.test_g0_rejects_extra_response_fields) ... ok
+test_g0_requires_only_id_and_measurement_in_each_row (test_simulation.SimulationResultTests.test_g0_requires_only_id_and_measurement_in_each_row) ... ok
+test_rejects_duplicate_bus_and_out_of_tolerance_values (test_simulation.SimulationResultTests.test_rejects_duplicate_bus_and_out_of_tolerance_values) ... ok
+test_rejects_incorrect_loading_units (test_simulation.SimulationResultTests.test_rejects_incorrect_loading_units) ... ok
+test_rejects_wrong_case_and_unconverged_result (test_simulation.SimulationResultTests.test_rejects_wrong_case_and_unconverged_result) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 51.598s
+
+OK
