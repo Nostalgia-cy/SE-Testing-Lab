@@ -17,7 +17,7 @@
 - [真实 Chromium 结果](evidence/browser.txt) · [脱敏响应](evidence/browser-responses.json) · [拓扑截图](evidence/three-bus-topology.png) · [历史截图](evidence/three-bus-history.png)
 - [真实停服与恢复](evidence/outage.txt) · [历史失败快照与成功重试](evidence/outage-responses.json)
 - [API/UI 契约](evidence/contract.txt) · [OpenAPI 生成](evidence/openapi-generation.txt) · [生成文件校验](evidence/openapi-check.txt) · [类型检查](evidence/typecheck.txt) · [生产构建](evidence/build.txt)
-- [可编辑汇报](presentation/SConnect-课程汇报.pptx) · [展示版](presentation/SConnect-课程汇报.pdf) · [汇报素材与彩排](demo.md)
+- [演示步骤与彩排](demo.md)
 - [R11/T11、R12/T12](https://github.com/k0mondor/SE-Testing-Lab/blob/main/docs/sprint-3-simulation.md) · [U3 #47](https://github.com/k0mondor/SE-Testing-Lab/issues/47)
 
 12 月 20 日在本机隔离环境复跑，前端基于团队 `main` 的 `2e1db8d`，混合历史复用 #48 `eac6e32`，Core 取 #44 `581b1a5`，求解器取 #50 `362b80a`。Core、连接层和求解器三个范围内 93 个上游改动文件与 PR 提交字节一致。运行使用 PostgreSQL 16、JDK 25 与 Chromium，登录用同租户两名独立的临时仿真工程师。
