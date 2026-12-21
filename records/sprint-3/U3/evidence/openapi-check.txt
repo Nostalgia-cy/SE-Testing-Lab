@@ -1,0 +1,1 @@
+openapi: generated client up to date (721 paths)

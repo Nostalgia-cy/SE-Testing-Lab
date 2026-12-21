@@ -1,0 +1,17 @@
+Node 24.23.0, macOS arm64, from apps/console
+$ VITE_GLOB_API_URL=/api VITE_APP_TITLE=SConnect RAYON_NUM_THREADS=2 node ../../node_modules/vite/bin/vite.js build --mode production
+Exit 0
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 12473 modules transformed.
+rendering chunks...
+✨configuration file is build successfully!
+dist/_app-config-4.4.0-4deb3559.js                    0.17 kB
+dist/js/editor.api-DOvRieol.js                    2,655.20 kB
+
+✓ built in 9.96s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 2000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

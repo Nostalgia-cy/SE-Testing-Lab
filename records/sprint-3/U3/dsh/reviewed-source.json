@@ -1,0 +1,21 @@
+{
+  "commit": "c88442b534dec472414ed26eafcc96d57cac2063",
+  "fileCount": 14,
+  "sha256ByPath": {
+    "agent-team/evidence_runner.py": "bd3e5fcc1a0bccb43a9056d25ee933dab89bdaffcb1e2cae1b90797bae6ac2c6",
+    "app/deliverable/webconsole/src/apps/console/src/api/console/simulation.ts": "28df05626517b4d246cb1b8ff72b959fc77396b34bedb14efd65afe96d9c9d5a",
+    "app/deliverable/webconsole/src/apps/console/src/api/generated/client.ts": "c35de7602c9cba650a9b0b076447145aadfa62c15241d0f90b89b3adddcf2a7e",
+    "app/deliverable/webconsole/src/apps/console/src/types/simulation.ts": "232cc5715c19d7a24ea38666337f7bee1cd013896960bd9baf4ba5ff929ffec9",
+    "app/deliverable/webconsole/src/apps/console/src/views/console/simulation/fixed-case.vue": "c99b67f4762eba98fd8dbb8d659b637a05ab30d94bd065e10766913c9596f810",
+    "app/deliverable/webconsole/src/apps/console/src/views/console/simulation/history.vue": "5a139166364054702815017b03e6b3e9960d5f68ba7f66def9dd0a96e91a1051",
+    "app/deliverable/webconsole/src/apps/console/src/views/console/simulation/index.vue": "6501accc35d1e0059c2828ec2eae4c6e4371e280cb80968c6b4b35551b9f776f",
+    "app/deliverable/webconsole/src/apps/console/src/views/console/simulation/three-bus-topology.vue": "b98e032eb5c6ac5d47e2bb4c380d03e779b65024db14800a1945592e82caf40c",
+    "app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs": "b3e5ddefe493a27e8123d9477e49174c3a6daed81e4cbdfcca95e8e17a591a2b",
+    "app/script/test/ui/simulation-multicase-live.mjs": "6f3dccb575d4d0f2ab2d51dd32d57933d846dfc97526e0b8739ee4eea764b68e",
+    "docs/sprint-3-simulation.md": "7d9a8e495f036413003a92a17d52cb6a26ce9a0c8a19d16cb6a8c8e048685f1d",
+    "records/sprint-3/U3/evidence/browser.txt": "66178659a40b74064d0724fb947a026efe9590a13d51a844be36acbfd80be6d8",
+    "records/sprint-3/U3/evidence/request-green.txt": "83d767d07b43d566e0f9b753a285c9774819455aa3e60b6ddc2b3e00792488c9",
+    "records/sprint-3/U3/evidence/request-red.txt": "8059a46838b912d540e881f913b3980a4a5601e7e2b2dc86241bc689e94ba962"
+  },
+  "unexpectedOrDifferent": []
+}

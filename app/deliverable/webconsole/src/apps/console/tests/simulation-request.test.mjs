@@ -15,7 +15,7 @@ const hooks = registerHooks({
     return nextResolve(modules.get(specifier) ?? specifier, context);
   },
 });
-const { getSimulationHistoryDetail, listSimulationHistory, runFixedCase } =
+const { getSimulationHistoryDetail, listSimulationHistory, runFixedCase, runThreeBus } =
   await import('../src/api/console/simulation.ts');
 hooks.deregister();
 
@@ -33,6 +33,74 @@ const validResult = {
 function coreError(status, data) {
   return { response: { status, data } };
 }
+
+const threeBusLoads = [
+  { busId: 'BUS-A', pMw: 0, qMvar: 0.6 },
+  { busId: 'BUS-B', pMw: 1.50001, qMvar: 0 },
+];
+const threeBusResult = {
+  ...validResult,
+  caseId: 'three-bus-20kv-v1',
+  loads: [...threeBusLoads].reverse(),
+  buses: [
+    { id: 'BUS-B', voltagePu: 0.997592 },
+    { id: 'BUS-SLACK', voltagePu: 1 },
+    { id: 'BUS-A', voltagePu: 0.998395 },
+  ],
+  lines: [
+    { id: 'LINE-2', loadingPercent: 30.2113 },
+    { id: 'LINE-1', loadingPercent: 60.3983 },
+  ],
+};
+
+test('submits independent three-bus inputs and matches the response by ID', async (t) => {
+  const request = t.mock.method(requestClient, 'request', async () => ({
+    data: threeBusResult,
+    status: 200,
+  }));
+  const signal = new AbortController().signal;
+  assert.deepEqual(await runThreeBus(signal, threeBusLoads), threeBusResult);
+  assert.deepEqual(JSON.parse(request.mock.calls[0].arguments[1].data), {
+    caseId: 'three-bus-20kv-v1',
+    loads: threeBusLoads,
+  });
+});
+
+test('rejects incomplete and invalid three-bus requests locally', async (t) => {
+  const request = t.mock.method(requestClient, 'request', async () => ({
+    data: threeBusResult,
+    status: 200,
+  }));
+  const signal = new AbortController().signal;
+  for (const loads of [
+    [threeBusLoads[0]],
+    [threeBusLoads[0], threeBusLoads[0]],
+    ...[NaN, Infinity, '', -0.00001, 2.00001].map((pMw) => [
+      { ...threeBusLoads[0], pMw },
+      threeBusLoads[1],
+    ]),
+    [{ ...threeBusLoads[0], qMvar: 0.60001 }, threeBusLoads[1]],
+    [{ ...threeBusLoads[0], extra: true }, threeBusLoads[1]],
+  ]) {
+    assert.deepEqual(await runThreeBus(signal, loads), { error: 'invalidInput' });
+  }
+  assert.equal(request.mock.callCount(), 0);
+});
+
+test('rejects invalid three-bus results before displaying them', async (t) => {
+  let data;
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  const signal = new AbortController().signal;
+  for (data of [
+    validResult,
+    { ...threeBusResult, loadFactor: 1 },
+    { ...threeBusResult, loads: [{ ...threeBusLoads[0], pMw: 1 }, threeBusLoads[1]] },
+    { ...threeBusResult, lines: [threeBusResult.lines[0], threeBusResult.lines[0]] },
+    { ...threeBusResult, buses: threeBusResult.buses.slice(0, 2) },
+  ]) {
+    assert.deepEqual(await runThreeBus(signal, threeBusLoads), { error: 'failed' });
+  }
+});
 
 test('sends the requested multiplier without rounding and validates the echoed value', async (t) => {
   let responseMultiplier = 0.50001;
@@ -187,7 +255,7 @@ const historyItem = {
   status: 'SUCCESS',
 };
 
-test('uses server paging and sends the caller signal with both history reads', async (t) => {
+test('uses server paging and abortable requests for both history reads', async (t) => {
   const page = { data: [historyItem], hasNext: false, totalElements: 21, totalPages: 2 };
   const detail = { ...historyItem, result: { ...validResult, loadFactor: 1 } };
   const signal = new AbortController().signal;
@@ -204,9 +272,58 @@ test('uses server paging and sends the caller signal with both history reads', a
   assert.equal(single[0], `/simulation/history/${historyItem.runId}`);
   for (const config of [list[1], single[1]]) {
     assert.equal(config.method, 'GET');
-    assert.equal(config.signal, signal);
+    assert.ok(config.signal instanceof AbortSignal);
     assert.equal(config.skipErrorHandler, true);
   }
+});
+
+test('applies the page deadline to history list and detail while the shared client waits', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const transportSignals = [];
+  t.mock.method(requestClient, 'request', (_url, config) => {
+    transportSignals.push(config.signal);
+    return new Promise(() => {});
+  });
+  const signal = new AbortController().signal;
+  const requests = Promise.all([
+    listSimulationHistory(0, 20, signal),
+    getSimulationHistoryDetail(historyItem.runId, signal),
+  ]);
+
+  t.mock.timers.tick(10_000);
+  const nextTurn = new Promise((resolve) => setImmediate(() => resolve('still waiting')));
+  assert.deepEqual(await Promise.race([requests, nextTurn]), [
+    { error: 'timeout' },
+    { error: 'timeout' },
+  ]);
+  assert.equal(transportSignals.length, 2);
+  assert.ok(transportSignals.every((transport) => transport.aborted));
+  assert.equal(signal.aborted, false);
+});
+
+test('cancels both history reads on disposal even if the transport does not settle', async (t) => {
+  const page = new AbortController();
+  const transportSignals = [];
+  const request = t.mock.method(requestClient, 'request', (_url, config) => {
+    transportSignals.push(config.signal);
+    return new Promise(() => {});
+  });
+  const requests = Promise.all([
+    listSimulationHistory(0, 20, page.signal),
+    getSimulationHistoryDetail(historyItem.runId, page.signal),
+  ]);
+  page.abort();
+
+  const nextTurn = new Promise((resolve) => setImmediate(() => resolve('still waiting')));
+  assert.deepEqual(await Promise.race([requests, nextTurn]), [
+    { error: 'failed' },
+    { error: 'failed' },
+  ]);
+  assert.equal(transportSignals.length, 2);
+  assert.ok(transportSignals.every((transport) => transport.aborted));
+  assert.deepEqual(await listSimulationHistory(0, 20, page.signal), { error: 'failed' });
+  assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, page.signal), { error: 'failed' });
+  assert.equal(request.mock.callCount(), 2);
 });
 
 test('rejects inconsistent pagination and accepts a valid empty page past the end', async (t) => {
@@ -214,6 +331,8 @@ test('rejects inconsistent pagination and accepts a valid empty page past the en
   t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
   const signal = new AbortController().signal;
   assert.deepEqual(await listSimulationHistory(1, 1, signal), data);
+  data = { data: [], hasNext: false, totalElements: 0, totalPages: 0 };
+  assert.deepEqual(await listSimulationHistory(0, 1, signal), data);
 
   for (const badPage of [
     { data: [historyItem], hasNext: true, totalElements: 1, totalPages: 1 },
@@ -223,6 +342,23 @@ test('rejects inconsistent pagination and accepts a valid empty page past the en
     data = badPage;
     assert.deepEqual(await listSimulationHistory(0, 1, signal), { error: 'failed' });
   }
+});
+
+test('rejects an empty page that the server says contains history', async (t) => {
+  const data = { data: [], hasNext: false, totalElements: 1, totalPages: 1 };
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  assert.deepEqual(await listSimulationHistory(0, 20, new AbortController().signal), { error: 'failed' });
+});
+
+test('rejects duplicate history run IDs even when their UUID casing differs', async (t) => {
+  const data = {
+    data: [historyItem, { ...historyItem, runId: historyItem.runId.toUpperCase() }],
+    hasNext: false,
+    totalElements: 2,
+    totalPages: 1,
+  };
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  assert.deepEqual(await listSimulationHistory(0, 20, new AbortController().signal), { error: 'failed' });
 });
 
 test('compares requested and returned history UUIDs without regard to casing', async (t) => {
@@ -264,4 +400,64 @@ test('maps authentication and detail visibility errors without exposing server m
     status = http;
     assert.deepEqual(await getSimulationHistoryDetail(historyItem.runId, signal), { error });
   }
+});
+
+const threeItem = {
+  caseId: 'three-bus-20kv-v1',
+  createdAt: historyItem.createdAt,
+  loads: [
+    { busId: 'BUS-A', pMw: 0, qMvar: 0.6 },
+    { busId: 'BUS-B', pMw: 2, qMvar: 0 },
+  ],
+  runId: '37e29265-b32d-4039-9004-a95953190398',
+  status: 'SUCCESS',
+};
+
+test('reads both models on one history page and rejects malformed snapshots', async (t) => {
+  const page = { data: [historyItem, threeItem], hasNext: false, totalElements: 2, totalPages: 1 };
+  const signal = new AbortController().signal;
+  t.mock.method(requestClient, 'request', async () => ({ data: page, status: 200 }));
+  assert.deepEqual(await listSimulationHistory(0, 20, signal), page);
+  const [a, b] = threeItem.loads;
+  for (const invalid of [
+    { ...historyItem, loads: [a, b] },
+    { ...threeItem, loadFactor: 1 },
+    { ...threeItem, caseId: 'unknown' },
+    { ...threeItem, loads: [a, a] },
+    { ...threeItem, loads: [a, { ...b, pMw: 2.01 }] },
+    { ...threeItem, loads: [a, { ...b, qMvar: -1 }] },
+    { ...threeItem, loads: [a, { ...b, pMw: '1' }] },
+  ]) {
+    page.data[1] = invalid;
+    assert.deepEqual(await listSimulationHistory(0, 20, signal), { error: 'failed' });
+  }
+});
+
+test('checks three-bus details by ID and preserves safe failures', async (t) => {
+  const result = {
+    caseId: threeItem.caseId,
+    runId: threeItem.runId,
+    converged: true,
+    loads: [...threeItem.loads].reverse(),
+    buses: ['BUS-A', 'BUS-B', 'BUS-SLACK'].map((id) => ({ id, voltagePu: 1 })),
+    lines: ['LINE-2', 'LINE-1'].map((id) => ({ id, loadingPercent: 20 })),
+  };
+  let data = { ...threeItem, result };
+  const read = () => getSimulationHistoryDetail(threeItem.runId, new AbortController().signal);
+  t.mock.method(requestClient, 'request', async () => ({ data, status: 200 }));
+  assert.deepEqual(await read(), data);
+  for (const change of [
+    { lines: result.lines.slice(1) },
+    { buses: result.buses.slice(1) },
+    { loads: threeItem.loads.map((load) => ({ ...load, pMw: 1 })) },
+    { runId: historyItem.runId },
+    { loadFactor: 1 },
+  ]) {
+    data = { ...threeItem, result: { ...result, ...change } };
+    assert.deepEqual(await read(), { error: 'failed' });
+  }
+  data = { ...threeItem, status: 'SIMULATION_TIMEOUT', errorCode: 'SIMULATION_TIMEOUT' };
+  assert.deepEqual(await read(), data);
+  data = { ...data, result };
+  assert.deepEqual(await read(), { error: 'failed' });
 });

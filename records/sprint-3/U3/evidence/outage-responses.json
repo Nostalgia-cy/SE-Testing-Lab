@@ -1,0 +1,67 @@
+{
+  "timeoutStatus": 504,
+  "timeoutCode": "SIMULATION_TIMEOUT",
+  "historyDuringOutageStatus": 200,
+  "historyCountBefore": 7,
+  "historyCountDuringOutage": 8,
+  "failedDetail": {
+    "runId": "5e26b744-eeeb-4ef5-b6b4-ddc0c6655499",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.5,
+        "qMvar": 0.5
+      }
+    ],
+    "createdAt": "2026-12-20T05:50:07.533Z",
+    "status": "SIMULATION_TIMEOUT",
+    "errorCode": "SIMULATION_TIMEOUT"
+  },
+  "recovered": {
+    "runId": "d265aecb-b1b3-4cc5-9b01-8f146ef0f3c2",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.5,
+        "qMvar": 0.5
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1.0
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9979404026863324
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9966854576517191
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 75.98704958254527
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 45.79533704274789
+      }
+    ]
+  }
+}

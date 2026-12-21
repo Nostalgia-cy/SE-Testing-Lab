@@ -1,0 +1,2 @@
+openapi: wrote schema.d.ts, paths.ts from 721 paths and 1027 schemas (sha256 baa376370c48)
+openapi: wrote doc/api-client.md

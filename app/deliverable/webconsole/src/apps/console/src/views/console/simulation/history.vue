@@ -14,8 +14,12 @@ import {
   getSimulationHistoryDetail,
   listSimulationHistory,
 } from '#/api/console/simulation';
+import { THREE_BUS_CASE_ID } from '#/types/simulation';
+
+import ThreeBusTopology from './three-bus-topology.vue';
 
 const props = defineProps<{ refreshVersion: number }>();
+const emit = defineEmits<{ restore: [record: SimulationHistoryDetail] }>();
 
 const pageSize = 20;
 const statuses: Record<SimulationHistoryItem['status'], string> = {
@@ -150,7 +154,7 @@ onScopeDispose(() => {
               <tr>
                 <th scope="col">受理时间（UTC）</th>
                 <th scope="col">运行编号</th>
-                <th scope="col">负载倍率</th>
+                <th scope="col">算例与负载</th>
                 <th scope="col">状态</th>
               </tr>
             </thead>
@@ -167,7 +171,10 @@ onScopeDispose(() => {
                     {{ item.runId }}
                   </Button>
                 </td>
-                <td>{{ item.loadFactor }}</td>
+                <td>
+                  <template v-if="item.loads">三节点 · 双负载</template>
+                  <template v-else>双节点 · {{ item.loadFactor }} 倍</template>
+                </td>
                 <td>
                   <Tag :color="item.status === 'SUCCESS' ? 'success' : 'error'">
                     {{ statuses[item.status] }}
@@ -207,7 +214,15 @@ onScopeDispose(() => {
           <dl>
             <dt>运行编号</dt><dd>{{ detail.runId }}</dd>
             <dt>算例</dt><dd>{{ detail.caseId }}</dd>
-            <dt>负载倍率</dt><dd>{{ detail.loadFactor }}</dd>
+            <template v-if="detail.loads">
+              <template v-for="load in detail.loads" :key="load.busId">
+                <dt>{{ load.busId }}</dt>
+                <dd>P = {{ load.pMw }} MW，Q = {{ load.qMvar }} Mvar</dd>
+              </template>
+            </template>
+            <template v-else>
+              <dt>负载倍率</dt><dd>{{ detail.loadFactor }}</dd>
+            </template>
             <dt>受理时间（UTC）</dt>
             <dd><time :datetime="detail.createdAt">{{ formatTime(detail.createdAt) }}</time></dd>
             <dt>状态</dt><dd>{{ statuses[detail.status] }}</dd>
@@ -215,7 +230,9 @@ onScopeDispose(() => {
               <dt>错误码</dt><dd><code>{{ detail.errorCode }}</code></dd>
             </template>
           </dl>
+          <Button @click="emit('restore', detail)">载入本次记录</Button>
           <template v-if="detail.result">
+            <ThreeBusTopology v-if="detail.caseId === THREE_BUS_CASE_ID" :result="detail.result" />
             <table aria-label="历史节点电压">
               <thead><tr><th scope="col">节点</th><th scope="col">电压（p.u.）</th></tr></thead>
               <tbody>

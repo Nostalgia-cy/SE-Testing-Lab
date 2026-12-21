@@ -1,0 +1,147 @@
+✔ submits independent three-bus inputs and matches the response by ID (3.041667ms)
+✔ rejects incomplete and invalid three-bus requests locally (0.170625ms)
+✔ rejects invalid three-bus results before displaying them (0.300833ms)
+✔ sends the requested multiplier without rounding and validates the echoed value (0.184333ms)
+✔ rejects out-of-range and nonnumeric multipliers before contacting core (0.062459ms)
+✔ posts the fixed case through the authenticated core client (0.114375ms)
+✔ requires the default multiplier when core echoes an omitted input (0.211ms)
+✔ rejects invalid success bodies without displaying a partial result (0.155958ms)
+✔ maps each core rejection to a page status without returning response text (0.231583ms)
+✔ enforces the page deadline even when the shared client is waiting (0.647583ms)
+✔ cancels a pending transport when its page is disposed (0.095583ms)
+✔ uses server paging and abortable requests for both history reads (0.473166ms)
+✖ applies the page deadline to history list and detail while the shared client waits (4.127375ms)
+✖ cancels both history reads on disposal even if the transport does not settle (0.728917ms)
+✔ rejects inconsistent pagination and accepts a valid empty page past the end (0.149875ms)
+✖ rejects an empty page that the server says contains history (0.227583ms)
+✖ rejects duplicate history run IDs even when their UUID casing differs (0.156792ms)
+✔ compares requested and returned history UUIDs without regard to casing (0.052084ms)
+✔ keeps failure details free of results and rejects mismatched success records (0.096416ms)
+✔ maps authentication and detail visibility errors without exposing server messages (0.073333ms)
+✔ reads both models on one history page and rejects malformed snapshots (0.105584ms)
+✔ checks three-bus details by ID and preserves safe failures (0.149ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 18
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.297083
+
+✖ failing tests:
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:280:1
+✖ applies the page deadline to history list and detail while the shared client waits (4.127375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + 'still waiting'
+  - [
+  -   {
+  -     error: 'timeout'
+  -   },
+  -   {
+  -     error: 'timeout'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:295:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'still waiting',
+    expected: [ { error: 'timeout' }, { error: 'timeout' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:304:1
+✖ cancels both history reads on disposal even if the transport does not settle (0.728917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + 'still waiting'
+  - [
+  -   {
+  -     error: 'failed'
+  -   },
+  -   {
+  -     error: 'failed'
+  -   }
+  - ]
+
+      at TestContext.<anonymous> (<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:318:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'still waiting',
+    expected: [ { error: 'failed' }, { error: 'failed' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:347:1
+✖ rejects an empty page that the server says contains history (0.227583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   data: [],
+  +   hasNext: false,
+  +   totalElements: 1,
+  +   totalPages: 1
+  -   error: 'failed'
+    }
+
+      at TestContext.<anonymous> (<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:350:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { data: [], hasNext: false, totalElements: 1, totalPages: 1 },
+    expected: { error: 'failed' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:353:1
+✖ rejects duplicate history run IDs even when their UUID casing differs (0.156792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   data: [
+  +     {
+  +       caseId: 'two-bus-20kv-v1',
+  +       createdAt: '2026-12-18T08:00:00.123Z',
+  +       loadFactor: 1,
+  +       runId: '875273ae-d5c2-45b2-8d09-a69fab2749c6',
+  +       status: 'SUCCESS'
+  +     },
+  +     {
+  +       caseId: 'two-bus-20kv-v1',
+  +       createdAt: '2026-12-18T08:00:00.123Z',
+  +       loadFactor: 1,
+  +       runId: '875273AE-D5C2-45B2-8D09-A69FAB2749C6',
+  +       status: 'SUCCESS'
+  +     }
+  +   ],
+  +   hasNext: false,
+  +   totalElements: 2,
+  +   totalPages: 1
+  -   error: 'failed'
+    }
+
+      at TestContext.<anonymous> (<repo>/app/deliverable/webconsole/src/apps/console/tests/simulation-request.test.mjs:361:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { data: [ [Object], [Object] ], hasNext: false, totalElements: 2, totalPages: 1 },
+    expected: { error: 'failed' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
