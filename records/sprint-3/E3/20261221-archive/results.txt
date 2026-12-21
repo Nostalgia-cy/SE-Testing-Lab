@@ -1,0 +1,16 @@
+B3 f10ea9508d28559f27040ddefe4df83dffa14138 only manifest changed; order and retained lines identical
+main 383de9c000186312d65e7cfc348c9cc9a7a966bb 43/46; excluded ['__pycache__/reference_service.cpython-313.pyc', '__pycache__/reference_service.cpython-315.pyc', '__pycache__/verify_sprint3.cpython-315.pyc']
+#58 43/43 matched, missing=0 extra=0 duplicates=0
+T2 2da00ec5e85db2cc912efe17260424304b344fdb {'部分通过': 4, '未执行': 4}
+X table [('X-R-01', '通过'), ('X-R-02', '通过'), ('X-R-03', '阻塞'), ('X-R-04', '阻塞'), ('X-R-05', '阻塞'), ('X-R-06', '阻塞'), ('X-R-07', '通过'), ('X-R-08', '通过')]
+project-manager Git bytes 394768 matches bytes True matches sourceSha256 False
+requirements Git bytes 214410 matches bytes True matches sourceSha256 False
+developer Git bytes 182887 matches bytes True matches sourceSha256 False
+tester Git bytes 180154 matches bytes True matches sourceSha256 False
+8/8 in Sprint 2 index True
+T2 source hashes are reported separately from export existence.
+merge 383de9c 2da00ec exit 1
+CONFLICT (content): Merge conflict in records/sprint-2/README.md
+merge d9ad432 2da00ec exit 1
+CONFLICT (content): Merge conflict in records/sprint-2/README.md
+merge d9ad432 f10ea95 exit 0
