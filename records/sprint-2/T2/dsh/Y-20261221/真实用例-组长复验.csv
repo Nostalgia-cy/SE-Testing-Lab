@@ -12,6 +12,6 @@ Y-R-10,非法后合法仅合法请求增加历史,历史增量和状态符合预
 Y-R-11,合法/非法/合法交替请求互不污染,交替请求结果和历史一致,通过,leader/20261222-recheck/final.log
 Y-R-12,重复合法请求各生成独立记录,重复请求不丢失不串值,通过,leader/20261222-recheck/final.log
 Y-R-13,并发合法请求各自返回正确结果和唯一ID,同步屏障并发通过且无串值,通过,leader/20261222-recheck/final.log
-Y-R-14,按节点ID核对原值、结果和页面百分数,节点数值/单位/历史一致,通过,leader/20261222-recheck/final.log
-Y-R-15,按线路ID核对原值、结果和页面百分数,线路数值/单位/历史一致,通过,leader/20261222-recheck/final.log
+Y-R-14,按节点ID核对原值、结果和页面电压（p.u.）,节点数值/单位/历史一致,通过,leader/20261222-recheck/final.log； leader/20261222-recheck/ui2.log
+Y-R-15,按线路ID核对原值、结果和页面负载率（%）,线路数值/单位/历史一致,通过,leader/20261222-recheck/final.log； leader/20261222-recheck/ui2.log
 Y-R-16,工程师角色可登录并成功运行,工程师入口授权和结果历史通过,通过,leader/20261222-recheck/final.log

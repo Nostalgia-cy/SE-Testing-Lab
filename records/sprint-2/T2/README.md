@@ -1,4 +1,4 @@
-# 同学4 T2 独立系统验证 · 2026-12-20 复核
+# 同学4 T2 独立系统验证 · 2026-12-22 复核
 
 本目录对应 Sprint 2 的 T2：倍率、历史、分页及租户/用户隔离的独立系统测试入口。测试代码为 `tests/e2e/verify_t2_contract.py`，基于 G0 v2（4.4.3）契约，直接调用 Core，不复用模块测试客户端，也不把同学1、2、3、5的结果冒充本成员执行结果。
 
@@ -23,15 +23,15 @@
 |真实 Core 三账号执行|本次补交未执行：没有可安全使用的工程师 Token；不得以管理员页面或他人记录替代|
 |同租户/跨租户执行|未执行：当前没有可安全使用的 A/B/C 工程师会话；页面空历史不证明隔离|
 |扩展：分页/拒绝不落库/交替/并发|未执行：入口代码已有断言，但本次没有三账号现场 API 输出|
-|X/Y/INT DSH 归档|X 已完成；Y 正在创建独立会话；INT 尚未创建，见 [`dsh-index.md`](dsh-index.md)|
+|X/Y/INT DSH 归档|三条独立会话均已归档，真实执行状态分列，见 [`dsh-index.md`](dsh-index.md)|
 
 真实执行必须在统一候选版本、专用租户和专用账号上完成；获得账号后运行：
 
 ```sh
-SIM_CORE_URL=http://127.0.0.1:28280 \\
-SIM_ENGINEER_TOKEN="$TOKEN_A" \\
-SIM_ENGINEER_TOKEN_B="$TOKEN_B" \\
-SIM_ENGINEER_TOKEN_C="$TOKEN_C" \\
+SIM_CORE_URL=http://127.0.0.1:28280 \
+SIM_ENGINEER_TOKEN="$TOKEN_A" \
+SIM_ENGINEER_TOKEN_B="$TOKEN_B" \
+SIM_ENGINEER_TOKEN_C="$TOKEN_C" \
 python3 -B tests/e2e/verify_t2_contract.py
 ```
 

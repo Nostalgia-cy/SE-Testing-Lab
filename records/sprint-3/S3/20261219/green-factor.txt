@@ -1,0 +1,12 @@
+3.13.2 python -B -m unittest discover -s app/deliverable/productservices/simulation/tests/factor -v
+test_boundaries_and_repeated_requests (test_factor.FactorTests.test_boundaries_and_repeated_requests) ... ok
+test_concurrent_requests (test_factor.FactorTests.test_concurrent_requests) ... ok
+test_default_is_one (test_factor.FactorTests.test_default_is_one) ... ok
+test_invalid_factors (test_factor.FactorTests.test_invalid_factors) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.445s
+
+OK
+
+exit=0

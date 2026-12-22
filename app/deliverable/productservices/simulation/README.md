@@ -87,3 +87,20 @@ docker run --rm --publish 127.0.0.1:8080:8080 se-testing-simulation:sprint1
 ```
 
 镜像以普通用户运行，监听容器端口 8080，内置 `GET /health` 检查，Waitress 使用两个工作线程，OpenBLAS 使用单线程。成员 5 将服务加入内部 Compose 网络并实测资源用量，core 通过内部地址访问。上面的端口映射用于本机复验。
+
+## Sprint 3 三节点调用
+
+向同一 POST /simulate 发送完整负荷。默认值由前端填写，服务端不补缺项。
+
+~~~json
+{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}
+~~~
+
+20 kV 电源 BUS-SLACK 经 LINE-1 到 BUS-A，再经 LINE-2 到 BUS-B。每段 1 km，串联阻抗 0.2 + j0.4 Ω，额定 0.1 kA，无并联支路。恒功率负荷按 ID 绑定，顺序不限。每处有功 [0,2] MW、无功 [0,0.6] Mvar。拒绝混用 loadFactor、重复键、缺项、额外字段和非法数值，返回 400 INVALID_INPUT。旧内部接口仅传未知 caseId 时仍为 404，与 #44 f27e74b 的 UNKNOWN_CASE 一致，草案 400 待组长确认。
+
+响应只含 caseId、converged、buses 和 lines。Core 补充 runId 和 loads。默认电压 BUS-A 约 0.998395 p.u.、BUS-B 约 0.997592 p.u.，线路负载率依次约 60.3983% 和 30.2113%。展示舍入值不用于验收。
+
+~~~powershell
+& $python -B -m unittest discover -s "$sim/tests/three" -v
+& $python "$sim/three_reference.py"
+~~~

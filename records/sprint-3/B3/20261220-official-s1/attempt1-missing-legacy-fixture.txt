@@ -1,0 +1,13 @@
+PASS engineer_a1 real password login
+PASS engineer_a1 profile role
+PASS engineer_a2 real password login
+PASS engineer_a2 profile role
+PASS engineer_b1 real password login
+PASS engineer_b1 profile role
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-3/B3/20261220-official-s1/verify_official_s1.py", line 171, in <module>
+    expect("legacy history page", (status, old_page["totalElements"]), (200, 1))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-3/B3/20261220-official-s1/verify_official_s1.py", line 39, in expect
+    raise AssertionError(f"{label}: expected {expected!r}, received {actual!r}")
+AssertionError: legacy history page: expected (200, 1), received (200, 0)

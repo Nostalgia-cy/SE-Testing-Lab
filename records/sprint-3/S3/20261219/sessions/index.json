@@ -1,0 +1,40 @@
+[
+  {
+    "id": "ac74b191-e948-476e-8582-81b6fdad2b86",
+    "parent": "session-157204c1-38bb-4223-bb3a-1b3bec0d58f8",
+    "role": "检查公式与边界实现",
+    "preset": "developer",
+    "end": "completed",
+    "calls": 2,
+    "name": "ac74b191-e948-476e-8582-81b6fdad2b86.md",
+    "sha256": "ab99ddd7faf8aaa8212b47c298ee20a51313c16d0ca00c277f7a339a7374375b"
+  },
+  {
+    "id": "dc6967fd-d440-4ceb-ad99-003fbbb589df",
+    "parent": "session-157204c1-38bb-4223-bb3a-1b3bec0d58f8",
+    "role": "检查测试误差与覆盖范围",
+    "preset": "test-engineer",
+    "end": "completed",
+    "calls": 4,
+    "name": "dc6967fd-d440-4ceb-ad99-003fbbb589df.md",
+    "sha256": "ec76692d550ac82189ec4d08d3d4f43b8a194519195d16f077ce7f753f19d055"
+  },
+  {
+    "id": "e1a372e3-7b52-46cb-a98a-220876b86d56",
+    "parent": "session-157204c1-38bb-4223-bb3a-1b3bec0d58f8",
+    "role": "核对需求文档与 service.py",
+    "preset": "requirements-analyst",
+    "end": "completed",
+    "calls": 2,
+    "name": "e1a372e3-7b52-46cb-a98a-220876b86d56.md",
+    "sha256": "16e3799b23325da93a3d42c930175797ea6c5752908cdeefeb5c1c8776d2326a"
+  },
+  {
+    "id": "session-157204c1-38bb-4223-bb3a-1b3bec0d58f8",
+    "role": "项目经理",
+    "end": "completed",
+    "calls": 12,
+    "name": "session-157204c1-38bb-4223-bb3a-1b3bec0d58f8.md",
+    "sha256": "dd07b4d14df2886d0f6dd11be01070727adf62b7ae4fc16ba40ab5212070a0b2"
+  }
+]

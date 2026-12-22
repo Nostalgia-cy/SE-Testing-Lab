@@ -1,0 +1,9 @@
+test_existing_run_cannot_be_overwritten (test_capture.CaptureTests.test_existing_run_cannot_be_overwritten) ... ok
+test_launch_error_records_reason (test_capture.CaptureTests.test_launch_error_records_reason) ... ok
+test_nonzero_exit_retains_both_streams (test_capture.CaptureTests.test_nonzero_exit_retains_both_streams) ... ok
+test_timeout_preserves_partial_output (test_capture.CaptureTests.test_timeout_preserves_partial_output) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.355s
+
+OK

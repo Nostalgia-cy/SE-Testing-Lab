@@ -1,0 +1,23 @@
+2026-12-20T10:40:55.851+08:00  INFO 30231 --- [.0-28828-exec-3] c.s.s.controller.SimulationController    : Simulation run accepted: runId=aae0be47-0939-4537-9e34-8b82489ee043
+2026-12-20T10:40:55.994+08:00  INFO 30231 --- [.0-28828-exec-3] c.s.s.controller.SimulationController    : Simulation run completed: runId=aae0be47-0939-4537-9e34-8b82489ee043, status=200, code=OK
+2026-12-20T10:40:56.006+08:00  INFO 30231 --- [.0-28828-exec-5] c.s.s.controller.SimulationController    : Simulation run accepted: runId=57502401-66eb-4264-bd37-f583bb4f4f05
+2026-12-20T10:40:56.063+08:00  INFO 30231 --- [.0-28828-exec-5] c.s.s.controller.SimulationController    : Simulation run completed: runId=57502401-66eb-4264-bd37-f583bb4f4f05, status=200, code=OK
+2026-12-20T10:40:56.074+08:00  INFO 30231 --- [.0-28828-exec-7] c.s.s.controller.SimulationController    : Simulation run accepted: runId=87bd85a8-3172-4ff0-a08b-5038e4b7d116
+2026-12-20T10:40:56.132+08:00  INFO 30231 --- [.0-28828-exec-7] c.s.s.controller.SimulationController    : Simulation run completed: runId=87bd85a8-3172-4ff0-a08b-5038e4b7d116, status=200, code=OK
+2026-12-20T10:40:56.140+08:00  INFO 30231 --- [.0-28828-exec-9] c.s.s.controller.SimulationController    : Simulation run accepted: runId=1b8c68ff-41d3-4960-8416-c0638227967d
+2026-12-20T10:40:56.197+08:00  INFO 30231 --- [.0-28828-exec-9] c.s.s.controller.SimulationController    : Simulation run completed: runId=1b8c68ff-41d3-4960-8416-c0638227967d, status=200, code=OK
+2026-12-20T10:40:56.204+08:00  INFO 30231 --- [.0-28828-exec-1] c.s.s.controller.SimulationController    : Simulation run accepted: runId=17f8c057-972e-4f53-ac53-6f819cb4a17d
+2026-12-20T10:40:56.261+08:00  INFO 30231 --- [.0-28828-exec-1] c.s.s.controller.SimulationController    : Simulation run completed: runId=17f8c057-972e-4f53-ac53-6f819cb4a17d, status=200, code=OK
+2026-12-20T10:40:56.268+08:00  INFO 30231 --- [.0-28828-exec-3] c.s.s.controller.SimulationController    : Simulation run accepted: runId=828917ff-ba6d-4585-b1f6-d1e769aec2bc
+2026-12-20T10:40:56.324+08:00  INFO 30231 --- [.0-28828-exec-3] c.s.s.controller.SimulationController    : Simulation run completed: runId=828917ff-ba6d-4585-b1f6-d1e769aec2bc, status=200, code=OK
+2026-12-20T10:40:56.330+08:00  INFO 30231 --- [.0-28828-exec-5] c.s.s.controller.SimulationController    : Simulation run accepted: runId=c89ec23a-cb19-4d3f-97a8-222443b80592
+2026-12-20T10:40:56.385+08:00  INFO 30231 --- [.0-28828-exec-5] c.s.s.controller.SimulationController    : Simulation run completed: runId=c89ec23a-cb19-4d3f-97a8-222443b80592, status=200, code=OK
+2026-12-20T10:40:56.392+08:00  INFO 30231 --- [.0-28828-exec-7] c.s.s.controller.SimulationController    : Simulation run accepted: runId=e50ca569-73cf-499e-bf44-f79470b1f84d
+2026-12-20T10:40:56.446+08:00  INFO 30231 --- [.0-28828-exec-7] c.s.s.controller.SimulationController    : Simulation run completed: runId=e50ca569-73cf-499e-bf44-f79470b1f84d, status=200, code=OK
+2026-12-20T10:40:56.485+08:00  INFO 30231 --- [.0-28828-exec-2] c.s.s.controller.SimulationController    : Simulation run accepted: runId=2a7dffce-988e-46c5-a5b6-4e25a7a37a03
+2026-12-20T10:40:56.541+08:00  INFO 30231 --- [.0-28828-exec-2] c.s.s.controller.SimulationController    : Simulation run completed: runId=2a7dffce-988e-46c5-a5b6-4e25a7a37a03, status=200, code=OK
+2026-12-20T10:40:56.565+08:00  INFO 30231 --- [.0-28828-exec-9] c.s.s.controller.SimulationController    : Simulation run accepted: runId=345cbc80-04f6-4006-a3e0-8c3a6ed5f87f
+2026-12-20T10:40:56.566+08:00  WARN 30231 --- [.0-28828-exec-9] c.s.s.controller.SimulationController    : Simulation run downstream failure: runId=345cbc80-04f6-4006-a3e0-8c3a6ed5f87f, failureType=CONNECTION_REFUSED, elapsedMs=1
+2026-12-20T10:40:56.566+08:00  INFO 30231 --- [.0-28828-exec-9] c.s.s.controller.SimulationController    : Simulation run completed: runId=345cbc80-04f6-4006-a3e0-8c3a6ed5f87f, status=503, code=SIMULATION_UNAVAILABLE
+2026-12-20T10:40:57.389+08:00  INFO 30231 --- [0-28828-exec-10] c.s.s.controller.SimulationController    : Simulation run accepted: runId=407598c0-07bd-4549-ab09-be0712ded224
+2026-12-20T10:40:57.449+08:00  INFO 30231 --- [0-28828-exec-10] c.s.s.controller.SimulationController    : Simulation run completed: runId=407598c0-07bd-4549-ab09-be0712ded224, status=200, code=OK

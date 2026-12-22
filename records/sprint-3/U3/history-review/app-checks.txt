@@ -1,0 +1,40 @@
+== naming
+Checking forbidden names in deliverable/ and script/ ...
+No forbidden names found.
+== scripts
+Script pairs are consistent.
+== service-types
+service types: 11 configured values, all referenced through ScServiceTypes
+== endpoints
+core routes: 894, console calls: 318
+every console call is served by a controller, with that method
+widgets: 7 widget types documented, matrix up to date
+openapi: generated client up to date (721 paths)
+test_every_call_is_served_with_its_verb (test_api_contract.ConsoleCallContract.test_every_call_is_served_with_its_verb) ... ok
+test_the_allowlist_is_empty (test_api_contract.ConsoleCallContract.test_the_allowlist_is_empty) ... ok
+test_the_console_makes_calls (test_api_contract.ConsoleCallContract.test_the_console_makes_calls) ... ok
+test_every_generated_path_is_served (test_api_contract.GeneratedClientContract.test_every_generated_path_is_served) ... ok
+test_every_served_route_is_documented_or_recorded (test_api_contract.GeneratedClientContract.test_every_served_route_is_documented_or_recorded) ... ok
+test_the_generated_client_declares_operations (test_api_contract.GeneratedClientContract.test_the_generated_client_declares_operations) ... ok
+test_the_generated_exceptions_are_still_needed (test_api_contract.GeneratedClientContract.test_the_generated_exceptions_are_still_needed) ... ok
+test_the_undocumented_list_has_no_stale_entries (test_api_contract.GeneratedClientContract.test_the_undocumented_list_has_no_stale_entries) ... ok
+test_every_module_that_calls_the_api_imports_a_helper (test_api_contract.ModuleContract.test_every_module_that_calls_the_api_imports_a_helper) ... ok
+test_no_module_calls_request_client_directly (test_api_contract.ModuleContract.test_no_module_calls_request_client_directly) ... ok
+test_every_upstream_entity_type_exists (test_parity.EntityTypeParityTest.test_every_upstream_entity_type_exists) ... ok
+test_the_console_entity_enum_follows_the_core (test_parity.EntityTypeParityTest.test_the_console_entity_enum_follows_the_core) ... ok
+test_every_upstream_resource_exists (test_parity.PermissionResourceParityTest.test_every_upstream_resource_exists) ... ok
+test_every_upstream_route_is_served_or_a_recorded_gap (test_parity.RouteParityTest.test_every_upstream_route_is_served_or_a_recorded_gap) ... ok
+test_gaps_carry_a_reason (test_parity.RouteParityTest.test_gaps_carry_a_reason) ... ok
+test_no_recorded_gap_has_been_closed_silently (test_parity.RouteParityTest.test_no_recorded_gap_has_been_closed_silently) ... ok
+test_the_baseline_describes_the_tracked_release (test_parity.RouteParityTest.test_the_baseline_describes_the_tracked_release) ... ok
+test_every_template_handler_is_defined (test_ui_contract.HandlerWiringTest.test_every_template_handler_is_defined) ... ok
+test_api_imports_resolve (test_ui_contract.ImportWiringTest.test_api_imports_resolve) ... ok
+test_the_report_page_uses_the_scheduler_api (test_ui_contract.ImportWiringTest.test_the_report_page_uses_the_scheduler_api) ... ok
+test_every_route_module_points_at_files_that_exist (test_ui_contract.RouterWiringTest.test_every_route_module_points_at_files_that_exist) ... ok
+test_the_report_page_is_routed (test_ui_contract.RouterWiringTest.test_the_report_page_is_routed) ... ok
+test_translations_exist_for_every_key_the_console_uses (test_ui_contract.TranslationWiringTest.test_translations_exist_for_every_key_the_console_uses) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.861s
+
+OK

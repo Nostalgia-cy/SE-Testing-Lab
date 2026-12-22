@@ -1,0 +1,13 @@
+Sanitized excerpts, local paths and full stacks omitted.
+
+security (exit 1)
+ERROR: test_nonzero_preserves_output (test_export_failures.FailureTests.test_nonzero_preserves_output)
+ERROR: test_timeout_preserves_flushed_output (test_export_failures.FailureTests.test_timeout_preserves_flushed_output)
+ERROR: test_unredacted_example_is_flagged_after_capture (test_export_failures.FailureTests.test_unredacted_example_is_flagged_after_capture)
+Ran 15 tests in 5.437s
+FAILED (errors=3)
+
+deploy (exit 1)
+ERROR: test_all_brokers_leave_native_memory_and_use_their_own_volume (test_infra_startup.InfraStartupTests.test_all_brokers_leave_native_memory_and_use_their_own_volume)
+Ran 27 tests in 97.314s
+FAILED (errors=1)
