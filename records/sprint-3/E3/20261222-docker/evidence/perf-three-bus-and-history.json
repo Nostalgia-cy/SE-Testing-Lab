@@ -1,0 +1,444 @@
+{
+  "config": {
+    "baseUrl": "http://127.0.0.1:28280",
+    "caseId": "three-bus-20kv-v1",
+    "loadFactor": null,
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      }
+    ],
+    "warmupSec": 5.0,
+    "stageSec": 15.0,
+    "concurrencyLevels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "historyPage": 0,
+    "historyPageSize": 20
+  },
+  "statsBefore": [
+    {
+      "name": "deploy-core-1",
+      "cpu": "30.38%",
+      "memUsage": "1.724GiB / 7.618GiB",
+      "memPerc": "22.64%"
+    },
+    {
+      "name": "deploy-simulation-1",
+      "cpu": "0.01%",
+      "memUsage": "184.7MiB / 7.618GiB",
+      "memPerc": "2.37%"
+    },
+    {
+      "name": "sconnect-postgres-1",
+      "cpu": "0.00%",
+      "memUsage": "100.2MiB / 1GiB",
+      "memPerc": "9.79%"
+    },
+    {
+      "name": "sconnect-redis-1",
+      "cpu": "0.33%",
+      "memUsage": "10.73MiB / 192MiB",
+      "memPerc": "5.59%"
+    }
+  ],
+  "perf01": {
+    "warmup": {
+      "concurrency": 1,
+      "durationSec": 5.04,
+      "totalRequests": 27,
+      "businessSuccess": 27,
+      "errorCount": 0,
+      "errorRatePct": 0.0,
+      "throughputRps": 5.36,
+      "latencyMs": {
+        "min": 130.21,
+        "p50": 153.69,
+        "p95": 196.54,
+        "p99": 226.12,
+        "max": 226.12
+      },
+      "errors": {}
+    },
+    "stages": [
+      {
+        "concurrency": 1,
+        "durationSec": 15.06,
+        "totalRequests": 81,
+        "businessSuccess": 81,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 5.38,
+        "latencyMs": {
+          "min": 129.78,
+          "p50": 153.78,
+          "p95": 188.06,
+          "p99": 228.96,
+          "max": 228.96
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "27.92%",
+            "memUsage": "1.755GiB / 7.618GiB",
+            "memPerc": "23.04%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "184.8MiB / 7.618GiB",
+            "memPerc": "2.37%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.03%",
+            "memUsage": "100.2MiB / 1GiB",
+            "memPerc": "9.79%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "4.49%",
+            "memUsage": "10.92MiB / 192MiB",
+            "memPerc": "5.69%"
+          }
+        ]
+      },
+      {
+        "concurrency": 2,
+        "durationSec": 15.27,
+        "totalRequests": 88,
+        "businessSuccess": 88,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 5.76,
+        "latencyMs": {
+          "min": 251.7,
+          "p50": 302.39,
+          "p95": 372.83,
+          "p99": 431.45,
+          "max": 431.45
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "43.81%",
+            "memUsage": "1.821GiB / 7.618GiB",
+            "memPerc": "23.91%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "185.1MiB / 7.618GiB",
+            "memPerc": "2.37%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.03%",
+            "memUsage": "100.3MiB / 1GiB",
+            "memPerc": "9.80%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.38%",
+            "memUsage": "10.3MiB / 192MiB",
+            "memPerc": "5.37%"
+          }
+        ]
+      },
+      {
+        "concurrency": 4,
+        "durationSec": 15.42,
+        "totalRequests": 103,
+        "businessSuccess": 103,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 6.68,
+        "latencyMs": {
+          "min": 375.63,
+          "p50": 544.44,
+          "p95": 712.53,
+          "p99": 781.39,
+          "max": 784.66
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "29.97%",
+            "memUsage": "1.782GiB / 7.618GiB",
+            "memPerc": "23.40%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "21.76%",
+            "memUsage": "184.1MiB / 7.618GiB",
+            "memPerc": "2.36%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "2.92%",
+            "memUsage": "101.7MiB / 1GiB",
+            "memPerc": "9.93%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.29%",
+            "memUsage": "11.37MiB / 192MiB",
+            "memPerc": "5.92%"
+          }
+        ]
+      },
+      {
+        "concurrency": 8,
+        "durationSec": 15.94,
+        "totalRequests": 108,
+        "businessSuccess": 108,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 6.78,
+        "latencyMs": {
+          "min": 359.58,
+          "p50": 1103.53,
+          "p95": 1279.8,
+          "p99": 1336.79,
+          "max": 1374.05
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "28.03%",
+            "memUsage": "1.756GiB / 7.618GiB",
+            "memPerc": "23.06%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "182.3MiB / 7.618GiB",
+            "memPerc": "2.34%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.00%",
+            "memUsage": "100.7MiB / 1GiB",
+            "memPerc": "9.83%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.32%",
+            "memUsage": "10.46MiB / 192MiB",
+            "memPerc": "5.45%"
+          }
+        ]
+      }
+    ]
+  },
+  "perf02": {
+    "historyTotalBefore": 798,
+    "historyTotalAfter": 798,
+    "historyUnchanged": true,
+    "warmup": {
+      "concurrency": 1,
+      "durationSec": 5.0,
+      "totalRequests": 81,
+      "businessSuccess": 81,
+      "errorCount": 0,
+      "errorRatePct": 0.0,
+      "throughputRps": 16.19,
+      "latencyMs": {
+        "min": 14.82,
+        "p50": 32.53,
+        "p95": 45.02,
+        "p99": 53.14,
+        "max": 53.14
+      },
+      "errors": {}
+    },
+    "stages": [
+      {
+        "concurrency": 1,
+        "durationSec": 15.05,
+        "totalRequests": 240,
+        "businessSuccess": 240,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 15.95,
+        "latencyMs": {
+          "min": 12.51,
+          "p50": 28.17,
+          "p95": 43.0,
+          "p99": 48.03,
+          "max": 53.52
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "27.86%",
+            "memUsage": "1.778GiB / 7.618GiB",
+            "memPerc": "23.34%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "22.60%",
+            "memUsage": "165.5MiB / 7.618GiB",
+            "memPerc": "2.12%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.00%",
+            "memUsage": "98.59MiB / 1GiB",
+            "memPerc": "9.63%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.33%",
+            "memUsage": "9.043MiB / 192MiB",
+            "memPerc": "4.71%"
+          }
+        ]
+      },
+      {
+        "concurrency": 2,
+        "durationSec": 15.02,
+        "totalRequests": 405,
+        "businessSuccess": 405,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 26.97,
+        "latencyMs": {
+          "min": 11.74,
+          "p50": 32.63,
+          "p95": 56.19,
+          "p99": 72.66,
+          "max": 109.21
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "24.38%",
+            "memUsage": "2.126GiB / 7.618GiB",
+            "memPerc": "27.91%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "155.6MiB / 7.618GiB",
+            "memPerc": "1.99%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.00%",
+            "memUsage": "93.82MiB / 1GiB",
+            "memPerc": "9.16%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.36%",
+            "memUsage": "12.71MiB / 192MiB",
+            "memPerc": "6.62%"
+          }
+        ]
+      },
+      {
+        "concurrency": 4,
+        "durationSec": 15.05,
+        "totalRequests": 539,
+        "businessSuccess": 539,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 35.83,
+        "latencyMs": {
+          "min": 11.29,
+          "p50": 48.11,
+          "p95": 94.22,
+          "p99": 131.0,
+          "max": 240.76
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "39.18%",
+            "memUsage": "1.804GiB / 7.618GiB",
+            "memPerc": "23.69%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "152.3MiB / 7.618GiB",
+            "memPerc": "1.95%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.16%",
+            "memUsage": "94.09MiB / 1GiB",
+            "memPerc": "9.19%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.31%",
+            "memUsage": "15.03MiB / 192MiB",
+            "memPerc": "7.83%"
+          }
+        ]
+      },
+      {
+        "concurrency": 8,
+        "durationSec": 15.08,
+        "totalRequests": 581,
+        "businessSuccess": 581,
+        "errorCount": 0,
+        "errorRatePct": 0.0,
+        "throughputRps": 38.53,
+        "latencyMs": {
+          "min": 11.91,
+          "p50": 104.87,
+          "p95": 201.04,
+          "p99": 267.6,
+          "max": 380.17
+        },
+        "errors": {},
+        "containerStatsAfter": [
+          {
+            "name": "deploy-core-1",
+            "cpu": "25.91%",
+            "memUsage": "1.815GiB / 7.618GiB",
+            "memPerc": "23.82%"
+          },
+          {
+            "name": "deploy-simulation-1",
+            "cpu": "0.01%",
+            "memUsage": "151.3MiB / 7.618GiB",
+            "memPerc": "1.94%"
+          },
+          {
+            "name": "sconnect-postgres-1",
+            "cpu": "0.01%",
+            "memUsage": "94.69MiB / 1GiB",
+            "memPerc": "9.25%"
+          },
+          {
+            "name": "sconnect-redis-1",
+            "cpu": "0.31%",
+            "memUsage": "14.98MiB / 192MiB",
+            "memPerc": "7.80%"
+          }
+        ]
+      }
+    ]
+  }
+}
