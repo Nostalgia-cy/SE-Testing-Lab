@@ -8,7 +8,7 @@
 | SIM 浏览器/接口复验 | `SIM-DEFAULT`、`SIM-BOUNDARY`、`SIM-RANGE`、`SIM-HISTORY`；Y-R-01～16 | 组长独立复验 PR #61，`537762a` 隔离环境 | 通过：Y 16/16、浏览器运行/详情/换号、分页和排序通过 | 保留本人首测阻塞和组长复验的身份区分 |
 | SIM API 契约与租户隔离 | `SIM-TYPE`、`SIM-PAGING`、`SIM-TENANT-LIST`、`SIM-TENANT-DETAIL` | PR #61 `final.log`、`verify_t2_contract.py` | 通过：三账号隔离、非法不落库、重复/并发、分页通过 | 未覆盖所有反向组合；不计为本人独立执行 |
 | X 原平台回归 | `X-R-01`~`X-R-08`；`dsh/X-20261220/X-report.md` | X DSH `ready-for-human`；红/绿门禁均留档 | 静态 23 项通过；运行项 X-R-03~06 阻塞 | 原版实例、专用账号/设备凭据、HTTP transport |
-| INT/故障恢复 | PR #61 `ui2.log`、`switch.log`；INT DSH 待补 | 组长独立复验 | 故障恢复通过；INT 独立 DSH 尚未完成 | 补 INT 四角色会话和首次判断 |
+| INT/故障恢复 | [INT-20261222/INT-report.md](dsh/INT-20261222/INT-report.md)、PR #61 `ui2.log`、`switch.log` | 本人 INT DSH + 组长独立复验 | DSH 真实环境阻塞；组长故障恢复通过 | 保留环境阻塞；X-R-03～06 和最终签收待补 |
 
 ## 阶段统计口径
 
@@ -16,3 +16,4 @@
 - X DSH 合成盲判 4 条：X-01 无效、X-02 证据不足、X-03 无效、X-04 通过；不计系统测试通过数。
 - X 真实/静态用例：2 组静态通过，4 组运行项阻塞，2 组入口自检通过但不计系统通过数。
 - 当前未发现已确认的产品缺陷；主要剩余任务是 INT 独立 DSH、X-R-03～06 原版对照，以及保留组长复验与本人执行的身份区分。
+- INT DSH 合成自检 25/25、变异 22/22 仅证明测试工装有效，不计系统通过；真实执行保持 0 通过。
