@@ -111,6 +111,12 @@ def percentile(values: list[float], pct: float) -> float:
     return round(ordered[idx], 2)
 
 
+def finite_measurement(value: Any) -> float:
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError("expected a finite JSON number")
+    return float(value)
+
+
 def validate_sim_response(
     status: int, text: str, load_factor: float, case_id: str = "two-bus-20kv-v1"
 ) -> tuple[bool, str]:
@@ -123,8 +129,8 @@ def validate_sim_response(
             return False, "wrong_case"
         if data.get("converged") is not True:
             return False, "not_converged"
-        buses = {b["id"]: float(b["voltagePu"]) for b in data["buses"]}
-        lines = {l["id"]: float(l["loadingPercent"]) for l in data["lines"]}
+        buses = {b["id"]: finite_measurement(b["voltagePu"]) for b in data["buses"]}
+        lines = {l["id"]: finite_measurement(l["loadingPercent"]) for l in data["lines"]}
         if case_id == "three-bus-20kv-v1":
             for bid, ref in REF_THREE_BUS_DEFAULT_VOLTAGES.items():
                 if abs(buses[bid] - ref) > VOLT_TOL:
