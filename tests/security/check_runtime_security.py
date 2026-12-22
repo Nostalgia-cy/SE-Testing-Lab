@@ -168,7 +168,7 @@ def get_history_total(base_url: str, token: str) -> int:
     return int(json.loads(text)["totalElements"])
 
 
-def check_sec03(base_url: str, token: str) -> dict[str, Any]:
+def check_sec03(base_url: str, token: str, include_three_bus: bool = False) -> dict[str, Any]:
     auth_json = {"Content-Type": "application/json", "X-Authorization": f"Bearer {token}"}
     before_total = get_history_total(base_url, token)
 
@@ -314,6 +314,93 @@ def check_sec03(base_url: str, token: str) -> dict[str, Any]:
         },
     ]
 
+    if include_three_bus:
+        cases.extend(
+            [
+                {
+                    "id": "SEC-03-3bus-missing-loads",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1"}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-mix-loadFactor-loads",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loadFactor":1.0,"loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-2bus-reject-loads",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"two-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-duplicate-bus",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-A","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-p-out-of-range",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":2.01,"qMvar":0.3},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-q-out-of-range",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.61},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-unknown-bus",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-C","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-3bus-extra-load-field",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"three-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3,"extra":1},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+                {
+                    "id": "SEC-03-unknown-model-with-loads",
+                    "method": "POST",
+                    "path": "/api/simulation/run",
+                    "headers": auth_json,
+                    "body": b'{"caseId":"four-bus-20kv-v1","loads":[{"busId":"BUS-A","pMw":1,"qMvar":0.3},{"busId":"BUS-B","pMw":1,"qMvar":0.3}]}',
+                    "expectedStatus": [400],
+                    "expectedCode": "INVALID_INPUT",
+                },
+            ]
+        )
+
     results: list[dict[str, Any]] = []
     all_passed = True
     for c in cases:
@@ -367,6 +454,7 @@ def main() -> int:
     parser.add_argument("--base-url", default="http://127.0.0.1:28280")
     parser.add_argument("--sim-container", default="deploy-simulation-1")
     parser.add_argument("--core-container", default="deploy-core-1")
+    parser.add_argument("--include-three-bus", action="store_true")
     parser.add_argument("--output", default="")
     args = parser.parse_args()
 
@@ -380,7 +468,7 @@ def main() -> int:
     report = {
         "sec01": check_sec01(args.sim_container, args.core_container),
         "sec02Inventory": check_sec02_inventory(args.sim_container),
-        "sec03": check_sec03(args.base_url, token),
+        "sec03": check_sec03(args.base_url, token, include_three_bus=args.include_three_bus),
     }
     report["allPassed"] = bool(
         report["sec01"]["passed"] and report["sec02Inventory"]["pipCheckPassed"] and report["sec03"]["passed"]

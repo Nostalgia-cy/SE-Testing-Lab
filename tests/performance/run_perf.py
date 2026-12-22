@@ -27,6 +27,19 @@ REF_LOADINGS = {
     1.25: 37.71098120136258,
     1.5: 45.262270281756926,
 }
+REF_THREE_BUS_DEFAULT_VOLTAGES = {
+    "BUS-SLACK": 1.0,
+    "BUS-A": 0.998394606302,
+    "BUS-B": 0.997592311923,
+}
+REF_THREE_BUS_DEFAULT_LOADINGS = {
+    "LINE-1": 60.39833371,
+    "LINE-2": 30.21130827,
+}
+THREE_BUS_DEFAULT_LOADS = [
+    {"busId": "BUS-A", "pMw": 1.0, "qMvar": 0.3},
+    {"busId": "BUS-B", "pMw": 1.0, "qMvar": 0.3},
+]
 VOLT_TOL = 1e-8
 LOAD_TOL = 1e-5
 
@@ -98,18 +111,34 @@ def percentile(values: list[float], pct: float) -> float:
     return round(ordered[idx], 2)
 
 
-def validate_sim_response(status: int, text: str, load_factor: float) -> tuple[bool, str]:
+def finite_measurement(value: Any) -> float:
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError("expected a finite JSON number")
+    return float(value)
+
+
+def validate_sim_response(
+    status: int, text: str, load_factor: float, case_id: str = "two-bus-20kv-v1"
+) -> tuple[bool, str]:
     if status != 200:
         return False, f"http_{status}"
     try:
         data = json.loads(text)
         uuid.UUID(str(data["runId"]))
-        if data.get("caseId") != "two-bus-20kv-v1":
+        if data.get("caseId") != case_id:
             return False, "wrong_case"
         if data.get("converged") is not True:
             return False, "not_converged"
-        buses = {b["id"]: float(b["voltagePu"]) for b in data["buses"]}
-        lines = {l["id"]: float(l["loadingPercent"]) for l in data["lines"]}
+        buses = {b["id"]: finite_measurement(b["voltagePu"]) for b in data["buses"]}
+        lines = {l["id"]: finite_measurement(l["loadingPercent"]) for l in data["lines"]}
+        if case_id == "three-bus-20kv-v1":
+            for bid, ref in REF_THREE_BUS_DEFAULT_VOLTAGES.items():
+                if abs(buses[bid] - ref) > VOLT_TOL:
+                    return False, f"{bid}_tol"
+            for lid, ref in REF_THREE_BUS_DEFAULT_LOADINGS.items():
+                if abs(lines[lid] - ref) > LOAD_TOL:
+                    return False, f"{lid}_tol"
+            return True, "ok"
         if abs(buses["BUS-SLACK"] - 1.0) > VOLT_TOL:
             return False, "slack_tol"
         if abs(buses["BUS-LOAD"] - REF_VOLTAGES[load_factor]) > VOLT_TOL:
@@ -192,11 +221,13 @@ def run_stage(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Sprint 2 performance tests (PERF-01 & PERF-02)")
     parser.add_argument("--base-url", default="http://127.0.0.1:28280")
+    parser.add_argument("--case-id", choices=["two-bus-20kv-v1", "three-bus-20kv-v1"], default="two-bus-20kv-v1")
     parser.add_argument("--load-factor", type=float, default=1.25)
     parser.add_argument("--warmup-sec", type=float, default=10.0)
     parser.add_argument("--stage-sec", type=float, default=20.0)
     parser.add_argument("--levels", default="1,2,4,8")
     parser.add_argument("--page-size", type=int, default=20)
+    parser.add_argument("--skip-history", action="store_true")
     parser.add_argument("--output", default="")
     args = parser.parse_args()
 
@@ -210,7 +241,10 @@ def main() -> int:
     token = login(args.base_url, username, password)
     auth_headers = {"X-Authorization": f"Bearer {token}"}
     run_headers = {"Content-Type": "application/json", "X-Authorization": f"Bearer {token}"}
-    run_body = json.dumps({"caseId": "two-bus-20kv-v1", "loadFactor": args.load_factor}).encode("utf-8")
+    if args.case_id == "three-bus-20kv-v1":
+        run_body = json.dumps({"caseId": "three-bus-20kv-v1", "loads": THREE_BUS_DEFAULT_LOADS}).encode("utf-8")
+    else:
+        run_body = json.dumps({"caseId": "two-bus-20kv-v1", "loadFactor": args.load_factor}).encode("utf-8")
     stat_containers = ["deploy-core-1", "deploy-simulation-1", "sconnect-postgres-1", "sconnect-redis-1"]
 
     def do_sim() -> tuple[bool, str, float]:
@@ -222,7 +256,7 @@ def main() -> int:
         )
         if err:
             return False, err, lat
-        ok, reason = validate_sim_response(st, txt, args.load_factor)
+        ok, reason = validate_sim_response(st, txt, args.load_factor, case_id=args.case_id)
         return ok, reason, lat
 
     # PERF-01
@@ -234,59 +268,75 @@ def main() -> int:
         stage["containerStatsAfter"] = sample_docker_stats(stat_containers)
         perf01_stages.append(stage)
 
-    # PERF-02
-    st0, txt0, _, err0 = http_request(
-        f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
-        headers=auth_headers,
-    )
-    ok0, _, history_before = validate_history_response(st0, txt0, None)
-    if not ok0 or history_before is None:
-        raise RuntimeError(f"Failed to read initial history count: status={st0} err={err0}")
-
-    def do_hist() -> tuple[bool, str, float]:
-        st, txt, lat, err = http_request(
+    if args.skip_history:
+        report = {
+            "config": {
+                "baseUrl": args.base_url,
+                "caseId": args.case_id,
+                "loadFactor": None if args.case_id == "three-bus-20kv-v1" else args.load_factor,
+                "loads": THREE_BUS_DEFAULT_LOADS if args.case_id == "three-bus-20kv-v1" else None,
+                "warmupSec": args.warmup_sec,
+                "stageSec": args.stage_sec,
+                "concurrencyLevels": levels,
+            },
+            "statsBefore": stats_before,
+            "perf01": {"warmup": warmup, "stages": perf01_stages},
+        }
+    else:
+        # PERF-02
+        st0, txt0, _, err0 = http_request(
             f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
             headers=auth_headers,
         )
-        if err:
-            return False, err, lat
-        ok, reason, _ = validate_history_response(st, txt, history_before)
-        return ok, reason, lat
+        ok0, _, history_before = validate_history_response(st0, txt0, None)
+        if not ok0 or history_before is None:
+            raise RuntimeError(f"Failed to read initial history count: status={st0} err={err0}")
 
-    hist_warmup = run_stage(1, max(5.0, args.warmup_sec / 2.0), do_hist)
-    perf02_stages = []
-    for c in levels:
-        stage = run_stage(c, args.stage_sec, do_hist)
-        stage["containerStatsAfter"] = sample_docker_stats(stat_containers)
-        perf02_stages.append(stage)
+        def do_hist() -> tuple[bool, str, float]:
+            st, txt, lat, err = http_request(
+                f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
+                headers=auth_headers,
+            )
+            if err:
+                return False, err, lat
+            ok, reason, _ = validate_history_response(st, txt, history_before)
+            return ok, reason, lat
 
-    st1, txt1, _, _ = http_request(
-        f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
-        headers=auth_headers,
-    )
-    _, _, history_after = validate_history_response(st1, txt1, None)
+        hist_warmup = run_stage(1, max(5.0, args.warmup_sec / 2.0), do_hist)
+        perf02_stages = []
+        for c in levels:
+            stage = run_stage(c, args.stage_sec, do_hist)
+            stage["containerStatsAfter"] = sample_docker_stats(stat_containers)
+            perf02_stages.append(stage)
 
-    report = {
-        "config": {
-            "baseUrl": args.base_url,
-            "caseId": "two-bus-20kv-v1",
-            "loadFactor": args.load_factor,
-            "warmupSec": args.warmup_sec,
-            "stageSec": args.stage_sec,
-            "concurrencyLevels": levels,
-            "historyPage": 0,
-            "historyPageSize": args.page_size,
-        },
-        "statsBefore": stats_before,
-        "perf01": {"warmup": warmup, "stages": perf01_stages},
-        "perf02": {
-            "historyTotalBefore": history_before,
-            "historyTotalAfter": history_after,
-            "historyUnchanged": history_before == history_after,
-            "warmup": hist_warmup,
-            "stages": perf02_stages,
-        },
-    }
+        st1, txt1, _, _ = http_request(
+            f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
+            headers=auth_headers,
+        )
+        _, _, history_after = validate_history_response(st1, txt1, None)
+
+        report = {
+            "config": {
+                "baseUrl": args.base_url,
+                "caseId": args.case_id,
+                "loadFactor": None if args.case_id == "three-bus-20kv-v1" else args.load_factor,
+                "loads": THREE_BUS_DEFAULT_LOADS if args.case_id == "three-bus-20kv-v1" else None,
+                "warmupSec": args.warmup_sec,
+                "stageSec": args.stage_sec,
+                "concurrencyLevels": levels,
+                "historyPage": 0,
+                "historyPageSize": args.page_size,
+            },
+            "statsBefore": stats_before,
+            "perf01": {"warmup": warmup, "stages": perf01_stages},
+            "perf02": {
+                "historyTotalBefore": history_before,
+                "historyTotalAfter": history_after,
+                "historyUnchanged": history_before == history_after,
+                "warmup": hist_warmup,
+                "stages": perf02_stages,
+            },
+        }
 
     text = json.dumps(report, indent=2, ensure_ascii=False)
     if args.output:
