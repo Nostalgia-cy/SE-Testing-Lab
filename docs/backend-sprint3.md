@@ -22,7 +22,7 @@
 
 core 只向下游转发规范 caseId 和对应字段：三节点只发送 caseId 与 loads，顺序与提交一致；双节点保持省略默认倍率时的旧内部请求。身份、令牌、租户、runId、endpoint 和任何伪造字段都不会转发。
 
-> 契约状态：组长原提案写“未知模型…返回400”，G0 v2 及已合并回归要求普通未知 caseId 返回404 UNKNOWN_CASE。当前实现保留简单未知请求的404，同时把携带 loads 的未知模型或畸形多算例请求作为入口格式错误返回400。已在 Issue #42 标识；组长在修复混合历史的 [PR #48](https://github.com/k0mondor/SE-Testing-Lab/pull/48) 中已将草案对齐到这一行为，但该 PR 尚未合并，最终仍以组长确认为准。若之后要求统一400，只需调整入口映射及回归，不影响历史与数据。
+> [第三轮契约](sprint-3-simulation.md)沿用 G0 v2。仅含非空未知 caseId 或另有合法 loadFactor 时返回 404 UNKNOWN_CASE。未知模型携带 loads 或多算例输入格式错误时返回 400 INVALID_INPUT。以上入口拒绝均不写历史。
 
 ## 公开结果与下游校验
 
