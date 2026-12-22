@@ -1,0 +1,43 @@
+=== sc_schema_settings ===
+schema_version | product
+----------------+---------
+     4004003000 | PE
+(1 row)
+
+=== \d simulation_history ===
+Table "public.simulation_history"
+   Column    |          Type           | Collation | Nullable | Default
+-------------+-------------------------+-----------+----------+---------
+ run_id      | uuid                    |           | not null |
+ tenant_id   | uuid                    |           | not null |
+ user_id     | uuid                    |           | not null |
+ case_id     | character varying(128)  |           | not null |
+ load_factor | double precision        |           |          |
+ created_at  | bigint                  |           | not null |
+ status      | character varying(32)   |           | not null |
+ result_json | character varying(8192) |           |          |
+ error_code  | character varying(64)   |           |          |
+ loads_json  | character varying(512)  |           |          |
+Indexes:
+    "simulation_history_pkey" PRIMARY KEY, btree (run_id)
+    "idx_simulation_history_owner_page" btree (tenant_id, user_id, created_at DESC, run_id DESC)
+    "idx_simulation_history_owner_run" btree (tenant_id, user_id, run_id)
+Check constraints:
+    "simulation_history_case_input_check" CHECK (case_id::text = 'two-bus-20kv-v1'::text AND load_factor IS NOT NULL AND load_factor >= 0.5::double precision AND load_factor <= 1.5::double precision AND loads_json IS NULL OR case_id::text = 'three-bus-20kv-v1'::text AND load_factor IS NULL AND loads_json IS NOT NULL AND octet_length(loads_json::text) <= 512)
+    "simulation_history_outcome_check" CHECK (status::text = 'SUCCESS'::text AND result_json IS NOT NULL AND octet_length(result_json::text) <= 8192 AND error_code IS NULL OR (status::text = ANY (ARRAY['INVALID_INPUT'::character varying, 'UNKNOWN_CASE'::character varying, 'PAYLOAD_TOO_LARGE'::character varying, 'UNSUPPORTED_MEDIA_TYPE'::character varying, 'NOT_CONVERGED'::character varying, 'SIMULATION_BAD_RESPONSE'::character varying, 'SIMULATION_UNAVAILABLE'::character varying, 'SIMULATION_TIMEOUT'::character varying]::text[])) AND result_json IS NULL AND error_code::text = status::text)
+
+=== Sprint 2 legacy tenant (1b7d4520-fb86-11f1-b8da-436f9eb8e7f3) preserved rows ===
+total_rows |     case_id     |         status
+------------+-----------------+------------------------
+          3 | two-bus-20kv-v1 | SIMULATION_TIMEOUT
+          2 | two-bus-20kv-v1 | SIMULATION_UNAVAILABLE
+        510 | two-bus-20kv-v1 | SUCCESS
+(3 rows)
+
+=== Sprint 2 sentinel rows ===
+run_id                |              tenant_id               |               user_id                |     case_id     | load_factor | loads_json | status
+--------------------------------------+--------------------------------------+--------------------------------------+-----------------+-------------+------------+---------
+ 394d1ec2-d8c4-4f36-8186-5f49aac4a337 | 1b7d4520-fb86-11f1-b8da-436f9eb8e7f3 | 1bf58260-fb86-11f1-b8da-436f9eb8e7f3 | two-bus-20kv-v1 |        1.25 |            | SUCCESS
+ 71633ad9-f23f-4cb8-824f-3fc5134ea635 | 1b7d4520-fb86-11f1-b8da-436f9eb8e7f3 | 1bf58260-fb86-11f1-b8da-436f9eb8e7f3 | two-bus-20kv-v1 |           1 |            | SUCCESS
+ 3e43dbf1-9840-4932-8f8f-6173dfb8aeae | 1b7d4520-fb86-11f1-b8da-436f9eb8e7f3 | 1bf58260-fb86-11f1-b8da-436f9eb8e7f3 | two-bus-20kv-v1 |           1 |            | SUCCESS
+(3 rows)

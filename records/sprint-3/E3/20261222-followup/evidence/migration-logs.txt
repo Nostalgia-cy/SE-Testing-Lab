@@ -1,0 +1,12 @@
+2026-12-22T05:09:07.114Z  INFO 1 --- [           main] c.s.s.s.install.lts.MigrationService     : Discovered 10 migration(s): [4.2.2.3, 4.3.1.2, 4.3.1.3, 4.3.1.4, 4.3.1.5, 4.3.1.6, 4.4.0.0, 4.4.1.0, 4.4.2.0, 4.4.3.0]
+2026-12-22T05:09:07.340Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : Version increased from 4.4.2.0 to 4.4.3.0. Starting system data update.
+2026-12-22T05:09:07.374Z  INFO 1 --- [er-108-thread-1] c.s.s.s.install.lts.MigrationService     : Applied SQL schema update from /workspace/deliverable/core/src/application/src/main/data/upgrade/lts/4.4.3.0/schema_update.sql
+2026-12-22T05:09:07.377Z  INFO 1 --- [er-108-thread-1] c.s.s.s.install.lts.MigrationService     : Applied schema update 4.4.3.0
+2026-12-22T05:09:07.478Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : Updated sql database views
+2026-12-22T05:09:07.500Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : Updated sql database functions
+2026-12-22T05:09:09.584Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : System widget types: 0 created, 0 updated
+2026-12-22T05:09:09.859Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : System widget bundles: 5 updated
+2026-12-22T05:09:10.398Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : Created 0 new system images
+2026-12-22T05:09:10.401Z  INFO 1 --- [er-108-thread-1] c.s.s.s.install.lts.MigrationService     : Applied migration 4.4.3.0
+2026-12-22T05:09:10.405Z  INFO 1 --- [er-108-thread-1] c.s.s.service.system.SystemPatchApplier  : System data patch update completed successfully
+2026-12-22T05:17:10.582Z  INFO 1 --- [           main] c.s.s.s.install.lts.MigrationService     : Discovered 10 migration(s): [4.2.2.3, 4.3.1.2, 4.3.1.3, 4.3.1.4, 4.3.1.5, 4.3.1.6, 4.4.0.0, 4.4.1.0, 4.4.2.0, 4.4.3.0]
