@@ -1,0 +1,39 @@
+{
+  "stage": "ready-for-human",
+  "workspace": "D:\\SE-Testing\\SE-Testing-Lab",
+  "tests": "tests/simulation-quality/tests",
+  "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/simulation-quality/tests",
+    "-v"
+  ],
+  "timeout": 180,
+  "retries": 0,
+  "runs": 2,
+  "evidence": "D:\\SE-Testing\\SE-Testing-Lab\\records\\sprint-3\\S3\\quality\\evidence",
+  "deliveries": {
+    "requirements": {
+      "D:\\SE-Testing\\SE-Testing-Lab\\records\\sprint-3\\S3\\quality\\requirements.md": "b51c776cd67c8654633e13c708b3051a6c95aef5edf40655914ac0e7badc2c3f"
+    },
+    "tester": {
+      "D:\\SE-Testing\\SE-Testing-Lab\\records\\sprint-3\\S3\\quality\\sample-table.md": "4d0b2aa73a2ccf7c691357e0425fbb7be5cfd7ba9a66d37fd2633e3ad7678dea",
+      "D:\\SE-Testing\\SE-Testing-Lab\\tests\\simulation-quality\\tests\\samples.json": "018c713ab67c563213c2c84fc381e2a067be5d86d21157f4e1c6863686851a0b",
+      "D:\\SE-Testing\\SE-Testing-Lab\\tests\\simulation-quality\\tests\\test_quality.py": "e2ed2dccc8772a1342a149e14a30f08d87687aba0d9d0236e00b3fc53c438397"
+    },
+    "developer": {
+      "D:\\SE-Testing\\SE-Testing-Lab\\tests\\simulation-quality\\check_quality.py": "3451fcca6e935818c82a8c1c124d6d5d772e0fcc60ce32c3f57adc7709e5371c"
+    }
+  },
+  "test_hashes": {
+    "samples.json": "018c713ab67c563213c2c84fc381e2a067be5d86d21157f4e1c6863686851a0b",
+    "test_quality.py": "e2ed2dccc8772a1342a149e14a30f08d87687aba0d9d0236e00b3fc53c438397"
+  },
+  "finalized": true
+}
