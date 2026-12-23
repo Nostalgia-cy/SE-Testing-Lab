@@ -1,0 +1,508 @@
+test_unique_match_ambiguous_missing_and_non_success (test_ha01.AttachReplicasTest.test_unique_match_ambiguous_missing_and_non_success) ... FAIL
+test_custom_even_count (test_ha01.BuildProbePlanTest.test_custom_even_count) ... FAIL
+test_default_plan_contract (test_ha01.BuildProbePlanTest.test_default_plan_contract) ... FAIL
+test_data_names_and_runtime_credential_reference (test_ha01.ComposeContractTest.test_data_names_and_runtime_credential_reference) ... FAIL
+test_images_are_local_and_expected (test_ha01.ComposeContractTest.test_images_are_local_and_expected) ... FAIL
+test_networks_are_project_internal_and_core_points_to_proxy (test_ha01.ComposeContractTest.test_networks_are_project_internal_and_core_points_to_proxy) ... FAIL
+test_ports_only_core_published_on_loopback (test_ha01.ComposeContractTest.test_ports_only_core_published_on_loopback) ... FAIL
+test_top_level_project_name_and_services (test_ha01.ComposeContractTest.test_top_level_project_name_and_services) ... FAIL
+test_volumes_owned_by_project_and_container_names_scoped (test_ha01.ComposeContractTest.test_volumes_owned_by_project_and_container_names_scoped) ... FAIL
+test_compliant_scenario_passes_with_default_thresholds (test_ha01.EvaluateScenarioTest.test_compliant_scenario_passes_with_default_thresholds) ... FAIL
+test_empty_failure_fault_window_does_not_trigger_late_code (test_ha01.EvaluateScenarioTest.test_empty_failure_fault_window_does_not_trigger_late_code) ... FAIL
+test_fault_failure_codes (test_ha01.EvaluateScenarioTest.test_fault_failure_codes) ... FAIL
+test_isolation_changed (test_ha01.EvaluateScenarioTest.test_isolation_changed) ... FAIL
+test_normal_failure_codes (test_ha01.EvaluateScenarioTest.test_normal_failure_codes) ... FAIL
+test_recovery_failure_codes (test_ha01.EvaluateScenarioTest.test_recovery_failure_codes) ... FAIL
+test_all_unhealthy_returns_none_until_recovery (test_ha01.HealthRouterTest.test_all_unhealthy_returns_none_until_recovery) ... FAIL
+test_failure_threshold_and_success_recovery (test_ha01.HealthRouterTest.test_failure_threshold_and_success_recovery) ... FAIL
+test_initially_all_healthy_and_round_robin (test_ha01.HealthRouterTest.test_initially_all_healthy_and_round_robin) ... FAIL
+test_thresholds_count_consecutive_results (test_ha01.HealthRouterTest.test_thresholds_count_consecutive_results) ... FAIL
+test_clean_match_with_shuffled_rows_and_totals (test_ha01.ReconcileHistoryTest.test_clean_match_with_shuffled_rows_and_totals) ... FAIL
+test_duplicate_input_probes_are_rejected (test_ha01.ReconcileHistoryTest.test_duplicate_input_probes_are_rejected) ... FAIL
+test_duplicate_rows_and_duplicate_run_id (test_ha01.ReconcileHistoryTest.test_duplicate_rows_and_duplicate_run_id) ... FAIL
+test_missing_and_extra_rows (test_ha01.ReconcileHistoryTest.test_missing_and_extra_rows) ... FAIL
+test_numeric_equality_accepts_int_and_float (test_ha01.ReconcileHistoryTest.test_numeric_equality_accepts_int_and_float) ... FAIL
+test_status_mismatch_detected (test_ha01.ReconcileHistoryTest.test_status_mismatch_detected) ... FAIL
+test_three_bus_load_order_must_match (test_ha01.ReconcileHistoryTest.test_three_bus_load_order_must_match) ... FAIL
+test_total_delta_must_equal_requests (test_ha01.ReconcileHistoryTest.test_total_delta_must_equal_requests) ... FAIL
+test_filters_whitelist_dedup_and_sorts (test_ha01.SelectAccessRecordsTest.test_filters_whitelist_dedup_and_sorts) ... FAIL
+test_time_bounds_optional (test_ha01.SelectAccessRecordsTest.test_time_bounds_optional) ... FAIL
+test_all_success_window_has_no_failure (test_ha01.SummarizeWindowTest.test_all_success_window_has_no_failure) ... FAIL
+test_http_200_with_transport_error_is_not_success (test_ha01.SummarizeWindowTest.test_http_200_with_transport_error_is_not_success) ... FAIL
+test_mixed_window_counts_spans_and_first_failure (test_ha01.SummarizeWindowTest.test_mixed_window_counts_spans_and_first_failure) ... FAIL
+test_lost_recovery_rows (test_run_resilience.RecoveryTests.test_lost_recovery_rows) ... ok
+test_missing_history (test_run_resilience.RecoveryTests.test_missing_history) ... ok
+test_no_outage (test_run_resilience.RecoveryTests.test_no_outage) ... ok
+test_restart_on_history_error (test_run_resilience.RecoveryTests.test_restart_on_history_error) ... ok
+test_restart_on_interrupt (test_run_resilience.RecoveryTests.test_restart_on_interrupt) ... ok
+test_timeout (test_run_resilience.RecoveryTests.test_timeout) ... ok
+test_unavailable (test_run_resilience.RecoveryTests.test_unavailable) ... ok
+test_wrong_code (test_run_resilience.RecoveryTests.test_wrong_code) ... ok
+test_wrong_history (test_run_resilience.RecoveryTests.test_wrong_history) ... ok
+
+======================================================================
+FAIL: test_unique_match_ambiguous_missing_and_non_success (test_ha01.AttachReplicasTest.test_unique_match_ambiguous_missing_and_non_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_custom_even_count (test_ha01.BuildProbePlanTest.test_custom_even_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_default_plan_contract (test_ha01.BuildProbePlanTest.test_default_plan_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_data_names_and_runtime_credential_reference (test_ha01.ComposeContractTest.test_data_names_and_runtime_credential_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_images_are_local_and_expected (test_ha01.ComposeContractTest.test_images_are_local_and_expected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_networks_are_project_internal_and_core_points_to_proxy (test_ha01.ComposeContractTest.test_networks_are_project_internal_and_core_points_to_proxy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_ports_only_core_published_on_loopback (test_ha01.ComposeContractTest.test_ports_only_core_published_on_loopback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_top_level_project_name_and_services (test_ha01.ComposeContractTest.test_top_level_project_name_and_services)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_volumes_owned_by_project_and_container_names_scoped (test_ha01.ComposeContractTest.test_volumes_owned_by_project_and_container_names_scoped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 295, in setUp
+    self.compose = _load_compose(self)
+                   ~~~~~~~~~~~~~^^^^^^
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 215, in _load_compose
+    case.fail("文件缺失：%s 不存在，无法校验 Compose 静态契约" % COMPOSE_FILE)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 文件缺失：E:\project\课程\软测\SE-Testing-Lab\deploy\ha01\compose.ha01.yml 不存在，无法校验 Compose 静态契约
+
+======================================================================
+FAIL: test_compliant_scenario_passes_with_default_thresholds (test_ha01.EvaluateScenarioTest.test_compliant_scenario_passes_with_default_thresholds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_empty_failure_fault_window_does_not_trigger_late_code (test_ha01.EvaluateScenarioTest.test_empty_failure_fault_window_does_not_trigger_late_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_fault_failure_codes (test_ha01.EvaluateScenarioTest.test_fault_failure_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_isolation_changed (test_ha01.EvaluateScenarioTest.test_isolation_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_normal_failure_codes (test_ha01.EvaluateScenarioTest.test_normal_failure_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_recovery_failure_codes (test_ha01.EvaluateScenarioTest.test_recovery_failure_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_all_unhealthy_returns_none_until_recovery (test_ha01.HealthRouterTest.test_all_unhealthy_returns_none_until_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_failure_threshold_and_success_recovery (test_ha01.HealthRouterTest.test_failure_threshold_and_success_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_initially_all_healthy_and_round_robin (test_ha01.HealthRouterTest.test_initially_all_healthy_and_round_robin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_thresholds_count_consecutive_results (test_ha01.HealthRouterTest.test_thresholds_count_consecutive_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_clean_match_with_shuffled_rows_and_totals (test_ha01.ReconcileHistoryTest.test_clean_match_with_shuffled_rows_and_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_duplicate_input_probes_are_rejected (test_ha01.ReconcileHistoryTest.test_duplicate_input_probes_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_duplicate_rows_and_duplicate_run_id (test_ha01.ReconcileHistoryTest.test_duplicate_rows_and_duplicate_run_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_missing_and_extra_rows (test_ha01.ReconcileHistoryTest.test_missing_and_extra_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_numeric_equality_accepts_int_and_float (test_ha01.ReconcileHistoryTest.test_numeric_equality_accepts_int_and_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_status_mismatch_detected (test_ha01.ReconcileHistoryTest.test_status_mismatch_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_three_bus_load_order_must_match (test_ha01.ReconcileHistoryTest.test_three_bus_load_order_must_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_total_delta_must_equal_requests (test_ha01.ReconcileHistoryTest.test_total_delta_must_equal_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_filters_whitelist_dedup_and_sorts (test_ha01.SelectAccessRecordsTest.test_filters_whitelist_dedup_and_sorts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_time_bounds_optional (test_ha01.SelectAccessRecordsTest.test_time_bounds_optional)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_all_success_window_has_no_failure (test_ha01.SummarizeWindowTest.test_all_success_window_has_no_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_http_200_with_transport_error_is_not_success (test_ha01.SummarizeWindowTest.test_http_200_with_transport_error_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+======================================================================
+FAIL: test_mixed_window_counts_spans_and_first_failure (test_ha01.SummarizeWindowTest.test_mixed_window_counts_spans_and_first_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\课程\软测\SE-Testing-Lab\tests\resilience\test_ha01.py", line 420, in setUp
+    self.fail(
+    ~~~~~~~~~^
+        "功能缺失：无法导入 deploy/ha01/ha01lib.py（%s）。"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "红阶段预期：纯逻辑 API 尚未实现。" % (IMPORT_ERROR,)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 功能缺失：无法导入 deploy/ha01/ha01lib.py（No module named 'ha01lib'）。红阶段预期：纯逻辑 API 尚未实现。
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.014s
+
+FAILED (failures=32)

@@ -1,0 +1,9 @@
+python : ha01 provision failed: POST /api/user: HTTP 400
+At line:1 char:544
++ ... 026-local'; python -B deploy/ha01/deploy_ha01.py provision *> "$ev/pr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ha01 provision .../user: HTTP 400:Stri
+   ng) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+provision: setup=completed

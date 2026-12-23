@@ -1,0 +1,12 @@
+collect_ha01: wrote ha01-failover-final.json and ha01-proxy-access-final.jsonl (passed=False)
+python : collect_ha01: failure stop-simulation-1 RECOVERY_FIRST_SUCCESS
+At line:1 char:298
++ ... 026-local'; python -B deploy/ha01/collect_ha01.py --label final *> "$ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (collect_ha01: f...Y_FIRST_SUCCESS:Stri
+   ng) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+collect_ha01: failure stop-simulation-1 RECOVERY_REJOIN
+collect_ha01: failure stop-simulation-2 RECOVERY_FIRST_SUCCESS
+collect_ha01: failure stop-simulation-2 RECOVERY_REJOIN

@@ -1,0 +1,13 @@
+python : compose file "E:\\project\\课程\\软测\\deploy\\ha01\\compose.ha01.yml" is inval
+id: open E:\project\课程\软测\deploy\ha01\compose.ha01.yml: The system cannot find the p
+ath specified.
+At line:1 char:593
++ ... | Out-Null; python -B deploy/ha01/deploy_ha01.py up *> 'records/sprin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (compose file "E...path specified.:Stri
+   ng) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ha01 up failed: command failed (1): docker compose -p ha01
+[ha01] seeding ha01_backend-source and ha01_maven-cache from read-only deploy volumes
+[ha01] starting postgres and redis
