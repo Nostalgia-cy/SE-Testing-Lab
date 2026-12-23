@@ -6,7 +6,7 @@
 | --- | --- |
 | 任务 / 作者 / Sprint | `U3-70-LATE-RESPONSE` / 同学3（前端） / Sprint 3 |
 | 日期 / Issue | 2026-12-23 23:39 至 2026-12-24 00:20（Asia/Shanghai） / [#70](https://github.com/k0mondor/SE-Testing-Lab/issues/70) |
-| 版本与 PR | main `77d23d4`（12-24 用 `git ls-remote` 复核仍同）；分支 `test/70-history-late-response`，提交 `f0538e7`；已推送至 `Nostalgia-cy` fork 并创建草稿 PR [#73](https://github.com/k0mondor/SE-Testing-Lab/pull/73)，CI `structure` 通过（55 s）；仅新增浏览器测试与本记录目录，无生产源码/`meterials` 改动 |
+| 版本与 PR | main `77d23d4`（12-24 用 `git ls-remote` 复核仍同）；分支 `test/70-history-late-response`，提交 `f0538e7`；已推送至 `Nostalgia-cy` fork 并创建 PR [#73](https://github.com/k0mondor/SE-Testing-Lab/pull/73)（已转正式可评审），最新 CI `structure` 通过（56 s）；仅新增浏览器测试与本记录目录，无生产源码/`meterials` 改动 |
 | 环境 / 模型 | 现有 `sconnect-u3-console` 28400 + 真实 Core 28480 / PostgreSQL / 求解器；macOS 27.2.1、Node 24.23.0、Chromium headless build 1259；DSH 0.2.2-rc.5、`deepseek-flash`；详见 [environment.md](environment.md) |
 | 验收条件 / 真实验收范围 | 正常与乱序各 3 次；最终 DOM 同时断言 B 的 runId、模型、参数、加载/错误、选中态与请求计数；仅暂扣 A 的详情 200，不伪造数据；同租户账号 `engineer_a1` |
 
@@ -81,7 +81,7 @@ node records/sprint-3/U3/late-response/fixture/check-negative-control.mjs
 | PR CI `structure.yml` 等价步骤（除 pwsh） | 入口齐全；deploy 单测 27 项（15 skipped）通过；`bash -n deploy/build-backend.sh` 通过；records 单测 4 项通过；测试脚本 `node --check`、`repro.sh` `bash -n` 通过；夹具 exit 0 | [checks/structure.txt](checks/structure.txt) |
 | 前端静态检查 | `naming.sh` 无禁用名；`scripts.sh` 脚本配对一致，均 exit 0 | [checks/frontend-static.txt](checks/frontend-static.txt) |
 | 复跑入口独立验证 | PM 用 `repro.sh`（真实页面/Core）跑 6 轮全过，`real 8.46 s`，exit 0；不替代 tester 结果 | [checks/repro-entry.txt](checks/repro-entry.txt) |
-| GitHub Actions `structure` | 草稿 PR #73 的 `structure` 检查 pass（55 s）；与本地等价检查一致，含 `pwsh` 语法步骤 | [Actions run 51378423413](https://github.com/k0mondor/SE-Testing-Lab/actions/runs/51378423413) |
+| GitHub Actions `structure` | PR #73 最新提交 `structure` 检查 pass（56 s）；与本地等价检查一致，含 `pwsh` 语法步骤 | [Actions run 51379942832](https://github.com/k0mondor/SE-Testing-Lab/actions/runs/51379942832) |
 | 证据摘要核对 | 对最终工作区字节生成并执行 `shasum -a 256 -c SHA256SUMS` 全部 OK；提交后可按 Git 原始字节复核同值 | [SHA256SUMS](SHA256SUMS) |
 | 未执行检查 | `vue-tsc`/Vite 构建未跑：无生产前端源码改动，工作区无 `node_modules`；完整 `script/test/run.sh`/Java/API/parity 未跑：本次仅新增独立浏览器回归；`pwsh` 语法步骤未跑：本机无 `pwsh`（GitHub workflow 会执行）；其它 U3 浏览器回归不在 #70 范围 | 见 [PR_BODY.md](PR_BODY.md) |
 
@@ -106,4 +106,4 @@ node records/sprint-3/U3/late-response/fixture/check-negative-control.mjs
 - **A 返回但被忽略**：真实网络下 0 次；A 在传输层已被 abort 取消，`history.vue` 的 aborted 守卫是未命中但保留的防线，不能声称该分支已覆盖。
 - 只覆盖同账号、同页既有双节点 A 与三节点 B、正常/乱序各 3 次；不覆盖换号、超时/重试、分页/刷新、失败记录、并发双击、多标签页、服务端停止计算。
 - 页面为既有容器（未重建/重启）；仅核对 `history.vue` 与基线同哈希；只断言 DOM 与 Core 返回一致，不独立复算潮流。
-- 改动文件：新增 `app/script/test/ui/simulation-history-late-response.mjs` 与 `records/sprint-3/U3/late-response/`；`meterials` 与生产源码未改。已提交 `f0538e7` 并推送 fork，[PR #73](https://github.com/k0mondor/SE-Testing-Lab/pull/73) 为草稿；人工复核项已由同学3于 2026-12-24 完成并勾选；runner finalize 例外待组长确认后再转正式 PR。
+- 改动文件：新增 `app/script/test/ui/simulation-history-late-response.mjs` 与 `records/sprint-3/U3/late-response/`；`meterials` 与生产源码未改。已提交 `f0538e7` 并推送 fork，[PR #73](https://github.com/k0mondor/SE-Testing-Lab/pull/73) 已转正式可评审；人工复核项已由同学3于 2026-12-24 完成并勾选；runner finalize 例外待组长确认后再合并。
