@@ -1,0 +1,73 @@
+Created empty database: sconnect_e3_fresh
+=== SconnectInstallApplication exit=0 ===
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.kenai.jffi.internal.StubLoader in an unnamed module (file:/root/.m2/repository/com/github/jnr/jffi/1.2.16/jffi-1.2.16.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-22 15:22:53,378 [main] WARN  org.owasp.validator.html.Policy - The directive "noopenerAndNoreferrerAnchors" is enabled by default, but disabled in this policy. It is recommended to leave it enabled to prevent reverse tabnabbing attacks.
+2026-12-22 15:22:54,417 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:55,199 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:55,477 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:56,298 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:58,031 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:58,175 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:58,245 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:59,411 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:22:59,754 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:00,001 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:00,056 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:01,128 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:01,280 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:01,495 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:01,937 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:01,980 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:02,116 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:02,128 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:02,240 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:03,469 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:03,655 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:04,280 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:04,602 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:05,089 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:05,106 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:05,262 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+2026-12-22 15:23:05,428 [main] WARN  c.s.server.dao.util.ImageUtils - Couldn't process image/png (PNG-IHDR) with ImageIO, leaving preview as original image
+
+=== Clean DB sc_schema_settings ===
+schema_version | product
+----------------+---------
+     4004003000 | PE
+(1 row)
+
+=== Clean DB \d simulation_history ===
+Table "public.simulation_history"
+   Column    |          Type           | Collation | Nullable | Default
+-------------+-------------------------+-----------+----------+---------
+ run_id      | uuid                    |           | not null |
+ tenant_id   | uuid                    |           | not null |
+ user_id     | uuid                    |           | not null |
+ case_id     | character varying(128)  |           | not null |
+ load_factor | double precision        |           |          |
+ loads_json  | character varying(512)  |           |          |
+ created_at  | bigint                  |           | not null |
+ status      | character varying(32)   |           | not null |
+ result_json | character varying(8192) |           |          |
+ error_code  | character varying(64)   |           |          |
+Indexes:
+    "simulation_history_pkey" PRIMARY KEY, btree (run_id)
+    "idx_simulation_history_owner_page" btree (tenant_id, user_id, created_at DESC, run_id DESC)
+    "idx_simulation_history_owner_run" btree (tenant_id, user_id, run_id)
+Check constraints:
+    "simulation_history_case_input_check" CHECK (case_id::text = 'two-bus-20kv-v1'::text AND load_factor IS NOT NULL AND load_factor >= 0.5::double precision AND load_factor <= 1.5::double precision AND loads_json IS NULL OR case_id::text = 'three-bus-20kv-v1'::text AND load_factor IS NULL AND loads_json IS NOT NULL AND octet_length(loads_json::text) <= 512)
+    "simulation_history_outcome_check" CHECK (status::text = 'SUCCESS'::text AND result_json IS NOT NULL AND octet_length(result_json::text) <= 8192 AND error_code IS NULL OR (status::text = ANY (ARRAY['INVALID_INPUT'::character varying, 'UNKNOWN_CASE'::character varying, 'PAYLOAD_TOO_LARGE'::character varying, 'UNSUPPORTED_MEDIA_TYPE'::character varying, 'NOT_CONVERGED'::character varying, 'SIMULATION_BAD_RESPONSE'::character varying, 'SIMULATION_UNAVAILABLE'::character varying, 'SIMULATION_TIMEOUT'::character varying]::text[])) AND result_json IS NULL AND error_code::text = status::text)
+
+=== Parity vs upgraded sconnect DB ===
+columns_match=True
+indexes_match=True
+constraints_match=True
+
+Clean core initial setup/state: {"status": "ACCOUNT_REQUIRED"}
+Clean deploy E2E allPassed=True (historyTotal=2)

@@ -1,0 +1,82 @@
+{
+  "initialSetupState": {
+    "status": "ACCOUNT_REQUIRED"
+  },
+  "setupCompleteHttp": 200,
+  "postSetupState": {
+    "status": "READY"
+  },
+  "schemaParity": {
+    "columns": true,
+    "indexes": true,
+    "constraints": true
+  },
+  "twoBusRunHttp": 200,
+  "twoBusRun": {
+    "runId": "bec2d91f-56cc-45a1-b3ff-1cb44aa6a509",
+    "caseId": "two-bus-20kv-v1",
+    "loadFactor": 1.0,
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1.0
+      },
+      {
+        "id": "BUS-LOAD",
+        "voltagePu": 0.9991989968543008
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 30.16272930776498
+      }
+    ]
+  },
+  "threeBusRunHttp": 200,
+  "threeBusRun": {
+    "runId": "7a06e257-0af7-4d30-978b-81b98e0cc8dc",
+    "caseId": "three-bus-20kv-v1",
+    "loads": [
+      {
+        "busId": "BUS-A",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      },
+      {
+        "busId": "BUS-B",
+        "pMw": 1.0,
+        "qMvar": 0.3
+      }
+    ],
+    "converged": true,
+    "buses": [
+      {
+        "id": "BUS-SLACK",
+        "voltagePu": 1.0
+      },
+      {
+        "id": "BUS-A",
+        "voltagePu": 0.9983946063017792
+      },
+      {
+        "id": "BUS-B",
+        "voltagePu": 0.9975923119229435
+      }
+    ],
+    "lines": [
+      {
+        "id": "LINE-1",
+        "loadingPercent": 60.398333710644124
+      },
+      {
+        "id": "LINE-2",
+        "loadingPercent": 30.21130827343112
+      }
+    ]
+  },
+  "historyHttp": 200,
+  "historyTotalElements": 2,
+  "allPassed": true
+}
