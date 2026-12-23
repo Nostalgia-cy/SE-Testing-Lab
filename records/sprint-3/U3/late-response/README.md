@@ -106,4 +106,4 @@ node records/sprint-3/U3/late-response/fixture/check-negative-control.mjs
 - **A 返回但被忽略**：真实网络下 0 次；A 在传输层已被 abort 取消，`history.vue` 的 aborted 守卫是未命中但保留的防线，不能声称该分支已覆盖。
 - 只覆盖同账号、同页既有双节点 A 与三节点 B、正常/乱序各 3 次；不覆盖换号、超时/重试、分页/刷新、失败记录、并发双击、多标签页、服务端停止计算。
 - 页面为既有容器（未重建/重启）；仅核对 `history.vue` 与基线同哈希；只断言 DOM 与 Core 返回一致，不独立复算潮流。
-- 改动文件：新增 `app/script/test/ui/simulation-history-late-response.mjs` 与 `records/sprint-3/U3/late-response/`；`meterials` 与生产源码未改。已提交 `f0538e7` 并推送 fork，[PR #73](https://github.com/k0mondor/SE-Testing-Lab/pull/73) 为草稿；交付检查首项待同学3人工复核，runner finalize 例外待组长确认后再转正式 PR。
+- 改动文件：新增 `app/script/test/ui/simulation-history-late-response.mjs` 与 `records/sprint-3/U3/late-response/`；`meterials` 与生产源码未改。已提交 `f0538e7` 并推送 fork，[PR #73](https://github.com/k0mondor/SE-Testing-Lab/pull/73) 为草稿；人工复核项已由同学3于 2026-12-24 完成并勾选；runner finalize 例外待组长确认后再转正式 PR。
