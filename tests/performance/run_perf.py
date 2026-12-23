@@ -150,19 +150,33 @@ def validate_sim_response(
         return False, f"parse_{type(exc).__name__}"
 
 
-def validate_history_response(status: int, text: str, expected_total: int | None) -> tuple[bool, str, int | None]:
+def validate_history_response(
+    status: int, text: str, expected_total: int | None, page: int = 0
+) -> tuple[bool, str, int | None]:
     if status != 200:
         return False, f"http_{status}", None
     try:
         data = json.loads(text)
-        total = int(data["totalElements"])
-        if not isinstance(data.get("data"), list):
-            return False, "bad_data", total
-        if expected_total is not None and total != expected_total:
-            return False, "total_changed", total
-        return True, "ok", total
+        total = data["totalElements"]
     except Exception as exc:
         return False, f"parse_{type(exc).__name__}", None
+    if isinstance(total, bool):
+        return False, "total_bool", None
+    if isinstance(total, str):
+        return False, "total_string", None
+    if type(total) is not int:
+        return False, "total_not_int", None
+    if total < 0:
+        return False, "total_negative", None
+    if not isinstance(data.get("data"), list):
+        return False, "bad_data", total
+    if page == 0 and total > 0 and len(data["data"]) == 0:
+        return False, "empty_first_page", total
+    if len(data["data"]) > total:
+        return False, "rows_exceed_total", total
+    if expected_total is not None and total != expected_total:
+        return False, "total_changed", total
+    return True, "ok", total
 
 
 def run_stage(
@@ -288,9 +302,11 @@ def main() -> int:
             f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
             headers=auth_headers,
         )
-        ok0, _, history_before = validate_history_response(st0, txt0, None)
+        ok0, reason0, history_before = validate_history_response(st0, txt0, None)
         if not ok0 or history_before is None:
-            raise RuntimeError(f"Failed to read initial history count: status={st0} err={err0}")
+            raise RuntimeError(
+                f"Failed to read initial history count: status={st0} reason={reason0} err={err0}"
+            )
 
         def do_hist() -> tuple[bool, str, float]:
             st, txt, lat, err = http_request(
@@ -313,7 +329,7 @@ def main() -> int:
             f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
             headers=auth_headers,
         )
-        _, _, history_after = validate_history_response(st1, txt1, None)
+        ok1, reason1, history_after = validate_history_response(st1, txt1, None)
 
         report = {
             "config": {
@@ -332,7 +348,9 @@ def main() -> int:
             "perf02": {
                 "historyTotalBefore": history_before,
                 "historyTotalAfter": history_after,
-                "historyUnchanged": history_before == history_after,
+                "historyAfterValid": ok1,
+                "historyAfterReason": reason1,
+                "historyUnchanged": ok1 and history_after == history_before,
                 "warmup": hist_warmup,
                 "stages": perf02_stages,
             },

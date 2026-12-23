@@ -1,0 +1,31 @@
+test_integration_a_final_empty_first_page_contradicts_matching_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_a_final_empty_first_page_contradicts_matching_total) ... ok
+test_integration_b_valid_but_total_changed (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_b_valid_but_total_changed) ... ok
+test_integration_c_valid_and_unchanged_regression (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_c_valid_and_unchanged_regression) ... ok
+test_integration_d_initial_total_bool_aborts_without_report (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_d_initial_total_bool_aborts_without_report) ... ok
+test_integration_e_final_http_failure_keeps_reason_and_none_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_e_final_http_failure_keeps_reason_and_none_total) ... ok
+test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) ... ok
+test_legacy_bad_json_is_parse_json_decode_error (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_bad_json_is_parse_json_decode_error) ... ok
+test_legacy_data_not_array_is_bad_data (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_data_not_array_is_bad_data) ... ok
+test_legacy_http_500_is_not_parsed (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_http_500_is_not_parsed) ... ok
+test_legacy_missing_total_elements_is_parse_key_error (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_missing_total_elements_is_parse_key_error) ... ok
+test_non_first_page_rows_exceed_total_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_non_first_page_rows_exceed_total_rejected) ... ok
+test_sample_01_legal_empty_library (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_01_legal_empty_library) ... ok
+test_sample_02_legal_nonempty_first_page_with_partial_rows (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_02_legal_nonempty_first_page_with_partial_rows) ... ok
+test_sample_03_total_bool_true (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_03_total_bool_true) ... ok
+test_sample_04_total_string (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_04_total_string) ... ok
+test_sample_05_total_negative (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_05_total_negative) ... ok
+test_sample_06_total_float (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_06_total_float) ... ok
+test_sample_07_empty_first_page_with_positive_total (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_07_empty_first_page_with_positive_total) ... ok
+test_sample_08_rows_exceed_total_on_first_page (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_08_rows_exceed_total_on_first_page) ... ok
+test_sample_09_total_changed (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_09_total_changed) ... ok
+test_sample_10_beyond_last_empty_page_allowed (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_10_beyond_last_empty_page_allowed) ... ok
+test_total_bool_false_is_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_bool_false_is_rejected) ... ok
+test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) ... ok
+test_measurements (test_measurements.PerformanceResponseTests.test_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.008s
+
+OK
+
+[exit code: 0]

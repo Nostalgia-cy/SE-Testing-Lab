@@ -1,0 +1,20 @@
+{
+  "stage": "initialized",
+  "workspace": "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab",
+  "tests": "tests/performance",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/performance",
+    "-v"
+  ],
+  "timeout": 120,
+  "retries": 0,
+  "runs": 0,
+  "evidence": "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/records/sprint-3/B3/history-quality",
+  "deliveries": {}
+}
