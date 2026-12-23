@@ -1,0 +1,68 @@
+{
+  "task": "U3-70-LATE-RESPONSE",
+  "issue": 70,
+  "baseline": "77d23d4",
+  "dshVersion": "0.2.2-rc.5",
+  "model": "deepseek-flash",
+  "parentSession": "session-ec81a576-6b54-48eb-a4cf-84ec13a4c267",
+  "sessions": [
+    {
+      "role": "project-manager",
+      "preset": "project-manager",
+      "id": "session-ec81a576-6b54-48eb-a4cf-84ec13a4c267",
+      "parent": null,
+      "model": "deepseek-flash",
+      "visibleReplies": 0,
+      "toolCalls": 107,
+      "toolResults": 106,
+      "sourceSha256": "54a01b5cc11a0da7a2aca02085d6ad5fd2c67c4c7c8b2ba838d7e40c56ff5d92",
+      "file": "records/sprint-3/U3/late-response/sessions/project-manager.md",
+      "finalSummaryAppended": true,
+      "exportedSha256": "e01479b6311e102c57c168ca6dee38c47523442b40cf1c20617d085b16f5bf2f"
+    },
+    {
+      "role": "requirements-analyst",
+      "preset": "requirements-analyst",
+      "id": "b8a07ad8-3dbf-4d3e-a6f2-bb44737625d0",
+      "parent": "session-ec81a576-6b54-48eb-a4cf-84ec13a4c267",
+      "model": "deepseek-flash",
+      "visibleReplies": 1,
+      "toolCalls": 49,
+      "toolResults": 49,
+      "sourceSha256": "994d1b81874c6f09f2550e8d6b6ee6538570439f573aa0ccc5ba417d42da4f36",
+      "file": "records/sprint-3/U3/late-response/sessions/requirements-analyst.md",
+      "exportedSha256": "772ab1f45ecb8069225530773982415411be628c75bc9a8e559bf04a91a4f4e3"
+    },
+    {
+      "role": "developer",
+      "preset": "developer",
+      "id": "ec27e818-4cd1-4805-b51d-93b46ce10e34",
+      "parent": "session-ec81a576-6b54-48eb-a4cf-84ec13a4c267",
+      "model": "deepseek-flash",
+      "visibleReplies": 3,
+      "toolCalls": 33,
+      "toolResults": 33,
+      "sourceSha256": "b83a21974c9965ee2304aeb9d614fe1aae1855d273ddf1cb4a6c11ee34442594",
+      "file": "records/sprint-3/U3/late-response/sessions/developer.md",
+      "exportedSha256": "dd0bf2e9ec7e9f6b836c73a43c7797c55d4c5139dbf39fdaa5075cefe6583c20"
+    },
+    {
+      "role": "test-engineer",
+      "preset": "test-engineer",
+      "id": "6fdbce7b-2054-460e-9217-3c7929187d1d",
+      "parent": "session-ec81a576-6b54-48eb-a4cf-84ec13a4c267",
+      "model": "deepseek-flash",
+      "visibleReplies": 1,
+      "toolCalls": 73,
+      "toolResults": 73,
+      "sourceSha256": "1dc5b0da2341d5b7ddb0875039993f018fa1c39b11eb9bf70427f1301ba4680b",
+      "file": "records/sprint-3/U3/late-response/sessions/test-engineer.md",
+      "exportedSha256": "111435fe51096dbccab605e32338630cb0b5f78ae1cce9d52d0dd347a005dba7"
+    }
+  ],
+  "exportNote": "主会话会话日志在本轮工具记录后补录最终交接摘要；四角色最终正文另见 ../handoffs/。",
+  "exportMethod": "本机 DSH 0.2.2-rc.5 会话日志 v4（zstd jsonl）解析导出；未使用 Web 菜单/ZIP。",
+  "visibleScope": "任务输入、工具调用参数、工具结果文本（截断）、可见助手回复；不含推理块、附件二进制和凭据。",
+  "redaction": "邮箱替换为 <email>；password/token/authorization/secret 值替换为 <redacted>；本机绝对路径替换为 <workspace>/<private-env>/<tools>/<browser-cache>。",
+  "pathNote": "会话为执行当时快照，文中 raw/ 指当时目录；最终交付已移至 outputs/（raw/ 被 .gitignore 忽略），以 README 为准。"
+}

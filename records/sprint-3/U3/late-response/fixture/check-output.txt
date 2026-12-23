@@ -1,0 +1,9 @@
+[command] PLAYWRIGHT_PACKAGE=/private/tmp/u3-70-tools/node_modules/playwright-core PLAYWRIGHT_EXECUTABLE=/private/tmp/softtest-u1-playwright-browsers/chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell node records/sprint-3/U3/late-response/fixture/check-negative-control.mjs
+[fixture] mode=broken：B 先显示=true，最终运行编号=11111111-1111-4111-8111-111111111111，算例=three-bus-20kv-v1
+[fixture] mode=broken 违规项（7）：运行编号为 11111111-1111-4111-8111-111111111111，不是 B 的 22222222-2222-4222-8222-222222222222；算例为 three-bus-20kv-v1，不是 B 的 two-bus-20kv-v1；负载倍率为 0 项 / null，不是 B 的 1 项 / 1.5；详情中仍出现 A 的 runId（11111111-1111-4111-8111-111111111111）；详情中仍出现 A 的算例（three-bus-20kv-v1）；详情中仍出现 A 的节点 BUS-A（BUS-A）；详情中仍出现 A 的节点 BUS-B（BUS-B）
+[fixture] mode=broken => NEGATIVE CONTROL DETECTED（负控识别成功；仅夹具，不是产品缺陷，不是 TDD 红灯）
+[fixture] mode=guarded：B 先显示=true，最终运行编号=22222222-2222-4222-8222-222222222222，算例=two-bus-20kv-v1
+[fixture] mode=guarded 违规项（0）：无
+[fixture] mode=guarded => 对照无违规
+[fixture] RESULT：负控识别成功且对照通过（exit 0 仅表示夹具检查有效）
+[exit 0]

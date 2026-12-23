@@ -1,0 +1,2 @@
+TEST FAILURE: Error: normal control failed in normal-1: ["N2:正常对照：B 详情 200 完成渲染与浏览器完成事件","F5.8a:每轮 A/B 详情请求各恰好 1 次（总 2 次）"]
+    at file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:1568:13

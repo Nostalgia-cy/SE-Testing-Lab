@@ -1,0 +1,5723 @@
+{
+  "test": "U3-70-LATE-RESPONSE",
+  "issue": 70,
+  "baseline": "77d23d4",
+  "pageUrl": "http://127.0.0.1:28400/simulation/fixed-case",
+  "account": "engineer_a1",
+  "timebase": "all t / *At values are milliseconds of performance.now() relative to script start (monotonic)",
+  "plan": {
+    "normalControlRounds": 3,
+    "outOfOrderRounds": 3,
+    "maxAttemptsPerOutOfOrderSlot": 3,
+    "aMustBe": "two-bus SUCCESS on history page 1 (prefer loadFactor != 1)",
+    "bMustBe": "three-bus SUCCESS on history page 1 (prefer non-default loads)",
+    "hold": "only A detail URL is intercepted once; route.fetch() takes the real 200 and waits; B and list pass through"
+  },
+  "selection": {
+    "source": "real Core history page 0 (pageSize=20, displayed as UI page 1); A/B buttons and model cells verified on the real UI table",
+    "totalElements": 39,
+    "pageItems": 20,
+    "a": {
+      "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+      "caseId": "two-bus-20kv-v1",
+      "loadFactor": 1.5,
+      "createdAt": "2026-12-20T10:30:44.987Z",
+      "status": "SUCCESS",
+      "result": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5,
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1
+          },
+          {
+            "id": "BUS-LOAD",
+            "voltagePu": 0.9987977407815526
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 45.26227028175638
+          }
+        ]
+      }
+    },
+    "b": {
+      "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+      "caseId": "three-bus-20kv-v1",
+      "loads": [
+        {
+          "busId": "BUS-A",
+          "pMw": 1,
+          "qMvar": 0.3
+        },
+        {
+          "busId": "BUS-B",
+          "pMw": 1.5,
+          "qMvar": 0.5
+        }
+      ],
+      "createdAt": "2026-12-20T10:30:47.022Z",
+      "status": "SUCCESS",
+      "result": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ],
+        "converged": true,
+        "buses": [
+          {
+            "id": "BUS-SLACK",
+            "voltagePu": 1
+          },
+          {
+            "id": "BUS-A",
+            "voltagePu": 0.9979404026863324
+          },
+          {
+            "id": "BUS-B",
+            "voltagePu": 0.9966854576517191
+          }
+        ],
+        "lines": [
+          {
+            "id": "LINE-1",
+            "loadingPercent": 75.98704958254527
+          },
+          {
+            "id": "LINE-2",
+            "loadingPercent": 45.79533704274789
+          }
+        ]
+      }
+    },
+    "distinctModels": true,
+    "ui": {
+      "rowCount": 20,
+      "aRow": [
+        "2026-12-20 10:30:44.987",
+        "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "双节点 · 1.5 倍",
+        "成功"
+      ],
+      "bRow": [
+        "2026-12-20 10:30:47.022",
+        "f746c580-ffde-446a-81d4-4df656141f2a",
+        "三节点 · 双负载",
+        "成功"
+      ]
+    }
+  },
+  "exclusiveCandidates": [
+    {
+      "key": "aRunId",
+      "label": "A.runId",
+      "value": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+      "collidesWithB": false
+    },
+    {
+      "key": "aCaseId",
+      "label": "A.caseId",
+      "value": "two-bus-20kv-v1",
+      "collidesWithB": false
+    },
+    {
+      "key": "loadFactorLabel",
+      "label": "负载倍率 label",
+      "value": "负载倍率",
+      "collidesWithB": false
+    },
+    {
+      "key": "aAcceptedAt",
+      "label": "A accepted time",
+      "value": "2026-12-20 10:30:44.987",
+      "collidesWithB": false
+    },
+    {
+      "key": "aBusLoadId",
+      "label": "A BUS-LOAD node",
+      "value": "BUS-LOAD",
+      "collidesWithB": false
+    },
+    {
+      "key": "aBusLoadVoltage",
+      "label": "A BUS-LOAD voltage",
+      "value": "0.998798",
+      "collidesWithB": false
+    },
+    {
+      "key": "aLine1Loading",
+      "label": "A LINE-1 loading",
+      "value": "45.2623",
+      "collidesWithB": false
+    }
+  ],
+  "normalRounds": [
+    {
+      "label": "normal-1",
+      "kind": "normal-control",
+      "slot": 1,
+      "attempt": 1,
+      "startedAt": 3196.8,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 3197,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 3224.2,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1118"
+        },
+        {
+          "t": 3224.4,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 3240,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "A",
+          "requestId": "14426.1118",
+          "status": 200
+        },
+        {
+          "t": 3240,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "A",
+          "requestId": "14426.1118"
+        },
+        {
+          "t": 3240.1,
+          "source": "page",
+          "event": "response",
+          "target": "A",
+          "status": 200
+        },
+        {
+          "t": 3240.4,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "A"
+        },
+        {
+          "t": 3254.6,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 3287.6,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1119"
+        },
+        {
+          "t": 3287.7,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 3304.4,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1119",
+          "status": 200
+        },
+        {
+          "t": 3304.4,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1119"
+        },
+        {
+          "t": 3304.5,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 3304.8,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 3321.5,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 3321.4
+        },
+        {
+          "t": 3845.7,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 3845.6,
+          "durationMs": 524.2
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 1,
+          "B": 1
+        },
+        "finished": {
+          "A": 1,
+          "B": 1
+        },
+        "failed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 1,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 0,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 3196.9,
+        "aRenderedAt": 3248.3,
+        "clickBAt": 3254.6,
+        "bRenderedAt": 3321.4,
+        "stableStartAt": 3321.4,
+        "stableEndAt": 3845.6
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "name": "正常对照：A 完整渲染后才点 B",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N2",
+          "name": "正常对照：B 详情 200 完成渲染与浏览器完成事件",
+          "pass": true,
+          "expected": {
+            "rendered": true,
+            "status": 200
+          },
+          "actual": {
+            "rendered": true,
+            "status": 200,
+            "finished": 1,
+            "cdpFinished": 1
+          }
+        },
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "N3",
+          "name": "正常对照：稳定窗口 >= 500ms 且无刷新/仿真/跳转",
+          "pass": true,
+          "expected": {
+            "windowMs": ">=500",
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          },
+          "actual": {
+            "windowMs": 524.2,
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          }
+        }
+      ],
+      "errors": [],
+      "urlBefore": "/simulation/fixed-case",
+      "aResponseStatus": 200,
+      "aResponseRunId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+      "aRenderedBeforeB": true,
+      "aMomentBeforeB": {
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "ff0aa82f-be26-4680-8575-c7d5189ace11"
+          },
+          {
+            "key": "算例",
+            "value": "two-bus-20kv-v1"
+          },
+          {
+            "key": "负载倍率",
+            "value": "1.5"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:44.987"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-LOAD",
+              "0.998798"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "45.2623"
+            ]
+          ]
+        },
+        "ariaA": "true"
+      },
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 524.2,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aCompleteBeforeB": true,
+        "bCompleteAfterA": true,
+        "stableWindowMs": 524.2,
+        "valid": true,
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "defectClue": false,
+      "classification": "正常对照",
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 3888.1,
+      "countersInFlightAtEnd": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "label": "normal-2",
+      "kind": "normal-control",
+      "slot": 2,
+      "attempt": 1,
+      "startedAt": 4427.9,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 4428,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 4456.4,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1120"
+        },
+        {
+          "t": 4456.4,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 4479.3,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "A",
+          "requestId": "14426.1120",
+          "status": 200
+        },
+        {
+          "t": 4479.4,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "A",
+          "requestId": "14426.1120"
+        },
+        {
+          "t": 4479.5,
+          "source": "page",
+          "event": "response",
+          "target": "A",
+          "status": 200
+        },
+        {
+          "t": 4479.7,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "A"
+        },
+        {
+          "t": 4490.2,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 4519.2,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1121"
+        },
+        {
+          "t": 4519.2,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 4534.7,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1121",
+          "status": 200
+        },
+        {
+          "t": 4535.1,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1121"
+        },
+        {
+          "t": 4535.3,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 4535.5,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 4543.2,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 4543.2
+        },
+        {
+          "t": 5067.9,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 5067.9,
+          "durationMs": 524.7
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 1,
+          "B": 1
+        },
+        "finished": {
+          "A": 1,
+          "B": 1
+        },
+        "failed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 1,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 0,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 4428,
+        "aRenderedAt": 4485.4,
+        "clickBAt": 4490.2,
+        "bRenderedAt": 4543.2,
+        "stableStartAt": 4543.2,
+        "stableEndAt": 5067.9
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "name": "正常对照：A 完整渲染后才点 B",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N2",
+          "name": "正常对照：B 详情 200 完成渲染与浏览器完成事件",
+          "pass": true,
+          "expected": {
+            "rendered": true,
+            "status": 200
+          },
+          "actual": {
+            "rendered": true,
+            "status": 200,
+            "finished": 1,
+            "cdpFinished": 1
+          }
+        },
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "N3",
+          "name": "正常对照：稳定窗口 >= 500ms 且无刷新/仿真/跳转",
+          "pass": true,
+          "expected": {
+            "windowMs": ">=500",
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          },
+          "actual": {
+            "windowMs": 524.7,
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          }
+        }
+      ],
+      "errors": [],
+      "urlBefore": "/simulation/fixed-case",
+      "aResponseStatus": 200,
+      "aResponseRunId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+      "aRenderedBeforeB": true,
+      "aMomentBeforeB": {
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "ff0aa82f-be26-4680-8575-c7d5189ace11"
+          },
+          {
+            "key": "算例",
+            "value": "two-bus-20kv-v1"
+          },
+          {
+            "key": "负载倍率",
+            "value": "1.5"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:44.987"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-LOAD",
+              "0.998798"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "45.2623"
+            ]
+          ]
+        },
+        "ariaA": "true"
+      },
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 524.7,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aCompleteBeforeB": true,
+        "bCompleteAfterA": true,
+        "stableWindowMs": 524.7,
+        "valid": true,
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "defectClue": false,
+      "classification": "正常对照",
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 5098.9,
+      "countersInFlightAtEnd": {
+        "A": 0,
+        "B": 0
+      }
+    },
+    {
+      "label": "normal-3",
+      "kind": "normal-control",
+      "slot": 3,
+      "attempt": 1,
+      "startedAt": 5127.7,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 5127.8,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 5156,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1122"
+        },
+        {
+          "t": 5156.1,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 5165.3,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "A",
+          "requestId": "14426.1122",
+          "status": 200
+        },
+        {
+          "t": 5165.5,
+          "source": "page",
+          "event": "response",
+          "target": "A",
+          "status": 200
+        },
+        {
+          "t": 5168.3,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "A",
+          "requestId": "14426.1122"
+        },
+        {
+          "t": 5168.4,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "A"
+        },
+        {
+          "t": 5182.1,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 5221,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1123"
+        },
+        {
+          "t": 5221.1,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 5239,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1123",
+          "status": 200
+        },
+        {
+          "t": 5239.1,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 5241.5,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1123"
+        },
+        {
+          "t": 5241.5,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 5254,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 5254
+        },
+        {
+          "t": 5781.2,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 5781.1,
+          "durationMs": 527.1
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 1,
+          "B": 1
+        },
+        "finished": {
+          "A": 1,
+          "B": 1
+        },
+        "failed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 1,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 0,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 0,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 5127.8,
+        "aRenderedAt": 5175.5,
+        "clickBAt": 5182.1,
+        "bRenderedAt": 5254,
+        "stableStartAt": 5254,
+        "stableEndAt": 5781.1
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "name": "正常对照：A 完整渲染后才点 B",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N2",
+          "name": "正常对照：B 详情 200 完成渲染与浏览器完成事件",
+          "pass": true,
+          "expected": {
+            "rendered": true,
+            "status": 200
+          },
+          "actual": {
+            "rendered": true,
+            "status": 200,
+            "finished": 1,
+            "cdpFinished": 1
+          }
+        },
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "N3",
+          "name": "正常对照：稳定窗口 >= 500ms 且无刷新/仿真/跳转",
+          "pass": true,
+          "expected": {
+            "windowMs": ">=500",
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          },
+          "actual": {
+            "windowMs": 527.1,
+            "list": 0,
+            "run": 0,
+            "navigations": 0
+          }
+        }
+      ],
+      "errors": [],
+      "urlBefore": "/simulation/fixed-case",
+      "aResponseStatus": 200,
+      "aResponseRunId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+      "aRenderedBeforeB": true,
+      "aMomentBeforeB": {
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "ff0aa82f-be26-4680-8575-c7d5189ace11"
+          },
+          {
+            "key": "算例",
+            "value": "two-bus-20kv-v1"
+          },
+          {
+            "key": "负载倍率",
+            "value": "1.5"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:44.987"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-LOAD",
+              "0.998798"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "45.2623"
+            ]
+          ]
+        },
+        "ariaA": "true"
+      },
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 527.1,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aCompleteBeforeB": true,
+        "bCompleteAfterA": true,
+        "stableWindowMs": 527.1,
+        "valid": true,
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "defectClue": false,
+      "classification": "正常对照",
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 5819.9,
+      "countersInFlightAtEnd": {
+        "A": 0,
+        "B": 0
+      }
+    }
+  ],
+  "outOfOrderAttempts": [
+    {
+      "label": "out-of-order-1-attempt-1",
+      "kind": "out-of-order",
+      "slot": 1,
+      "attempt": 1,
+      "startedAt": 5845.2,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 5846.9,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 5889.1,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1124"
+        },
+        {
+          "t": 5890.4,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 5916.7,
+          "source": "test",
+          "event": "hold-captured",
+          "target": "A",
+          "status": 200,
+          "capturedAt": 5916.7
+        },
+        {
+          "t": 5929.9,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 5952.9,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1125"
+        },
+        {
+          "t": 5953,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 5965.3,
+          "source": "cdp",
+          "event": "loadingFailed",
+          "target": "A",
+          "requestId": "14426.1124",
+          "errorText": "net::ERR_ABORTED",
+          "canceled": true
+        },
+        {
+          "t": 5965.4,
+          "source": "page",
+          "event": "requestfailed",
+          "target": "A",
+          "errorText": "net::ERR_ABORTED"
+        },
+        {
+          "t": 5967.6,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1125",
+          "status": 200
+        },
+        {
+          "t": 5967.7,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1125"
+        },
+        {
+          "t": 5967.8,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 5968,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 5977.6,
+          "source": "test",
+          "event": "release",
+          "target": "A",
+          "reason": "after-B-rendered",
+          "releaseCalledAt": 5977.6,
+          "holdMs": 130.7
+        },
+        {
+          "t": 5978.3,
+          "source": "test",
+          "event": "hold-handler-end",
+          "target": "A",
+          "outcome": "fulfill-resolved",
+          "handlerEndedAt": 5978.3
+        },
+        {
+          "t": 5998.6,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 5998.6
+        },
+        {
+          "t": 6523,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 6523,
+          "durationMs": 524.4
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 0,
+          "B": 1
+        },
+        "finished": {
+          "A": 0,
+          "B": 1
+        },
+        "failed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 0,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 1,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 5846.9,
+        "clickBAt": 5929.9,
+        "preReleaseAt": 5972.5,
+        "releaseCalledAt": 5977.6,
+        "aTerminalAt": 5998.6,
+        "stableStartAt": 5998.6,
+        "stableEndAt": 6523
+      },
+      "checks": [
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "T1",
+          "name": "A 处于加载态（aria-expanded=true，加载提示可见）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T2",
+          "name": "加载态详情区无 A 专属内容",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T3",
+          "name": "暂扣捕获真实 200（捕获于 B 点击前）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T4",
+          "name": "B 点击前 A 未超时/未出现重试详情",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T5",
+          "name": "B 完整渲染且响应完成，早于 A 释放",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T6",
+          "name": "A 释放晚于 B 完成",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T7",
+          "name": "A→B 点击与暂扣均小于 10s",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T8",
+          "name": "本轮无列表刷新/翻页/仿真/跳转",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T9",
+          "name": "A 释放后 handler 结束且有浏览器侧终态证据",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T10",
+          "name": "稳定窗口 >= 500ms",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T11",
+          "name": "A 暂扣释放一次",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "errors": [],
+      "hold": {
+        "pattern": "/api/simulation/history/ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "installedAt": 5846.9,
+        "capturedStatus": 200,
+        "capturedAt": 5916.7,
+        "releaseCalledAt": 5977.6,
+        "releaseReason": "after-B-rendered",
+        "releaseOutcome": "fulfill-resolved",
+        "handlerEndedAt": 5978.3,
+        "handlerEnded": true
+      },
+      "urlBefore": "/simulation/fixed-case",
+      "preB": {
+        "at": 5926.2,
+        "aExpanded": "true",
+        "bExpanded": "false",
+        "sectionPresent": true,
+        "loadingVisible": true,
+        "closeButton": true,
+        "runIdField": null,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "timeoutVisible": false,
+        "retryDetail": false,
+        "errorAlertCount": 0,
+        "capturedStatus": 200,
+        "capturedAt": 5916.7,
+        "released": false,
+        "detailText": "运行详情\n关闭详情\n正在加载运行详情"
+      },
+      "elapsedAtoB": 83,
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "preRelease": {
+        "at": 5972.5,
+        "bRendered": true,
+        "runIdField": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "loadingVisible": false,
+        "aExpanded": "false",
+        "bExpanded": "true",
+        "released": false,
+        "releasedAt": null,
+        "capturedStatus": 200,
+        "bResponseStatus": 200,
+        "bFinished": 1,
+        "bCdpFinished": 1
+      },
+      "aTerminalObserved": {
+        "pageTerminal": true,
+        "cdpTerminal": true,
+        "failed": 1,
+        "finished": 0,
+        "cdpFailed": 1,
+        "cdpFinished": 0,
+        "inFlight": 0
+      },
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 524.4,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aLoadingBeforeB": true,
+        "aContentBeforeB": false,
+        "holdCaptured200": true,
+        "timeoutBeforeB": false,
+        "elapsedAtoB": 83,
+        "clickBWithin10s": true,
+        "bRenderedBeforeRelease": true,
+        "bRenderedBeforeReleaseAt": 5972.5,
+        "released": true,
+        "releasedAfterB": true,
+        "holdMs": 130.7,
+        "holdUnder10s": true,
+        "releasedOnce": true,
+        "handlerEnded": true,
+        "releaseOutcome": "fulfill-resolved",
+        "captureAttime": {
+          "status": 200,
+          "at": 5916.7
+        },
+        "aCancelAfterB": [
+          {
+            "t": 5965.3,
+            "event": "loadingFailed",
+            "source": "cdp"
+          },
+          {
+            "t": 5965.4,
+            "event": "requestfailed",
+            "source": "page"
+          }
+        ],
+        "aCompletionAfterB": [],
+        "aTerminalObserved": {
+          "pageTerminal": true,
+          "cdpTerminal": true,
+          "failed": 1,
+          "finished": 0,
+          "cdpFailed": 1,
+          "cdpFinished": 0,
+          "inFlight": 0
+        },
+        "noListRequests": true,
+        "noRunRequests": true,
+        "noNavigations": true,
+        "stableWindowMs": 524.4,
+        "valid": true
+      },
+      "timingPassed": true,
+      "aEvidence": {
+        "pageRequestFailed": [
+          "net::ERR_ABORTED"
+        ],
+        "pageRequestFinished": false,
+        "cdpLoadingFailed": [
+          {
+            "errorText": "net::ERR_ABORTED",
+            "canceled": true
+          }
+        ],
+        "cdpLoadingFinished": false,
+        "cancelEvents": [
+          {
+            "t": 5965.3,
+            "source": "cdp",
+            "event": "loadingFailed"
+          },
+          {
+            "t": 5965.4,
+            "source": "page",
+            "event": "requestfailed"
+          }
+        ],
+        "completionEvents": [],
+        "cancelAfterB": [
+          5965.3,
+          5965.4
+        ],
+        "completionAfterB": []
+      },
+      "classification": "A 已取消",
+      "classificationNote": "cancel evidence before release; no A completion after B selected",
+      "defectClue": false,
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 6553.4
+    },
+    {
+      "label": "out-of-order-2-attempt-1",
+      "kind": "out-of-order",
+      "slot": 2,
+      "attempt": 1,
+      "startedAt": 7076,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 7076.4,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 7104.2,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1126"
+        },
+        {
+          "t": 7104.2,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 7117.8,
+          "source": "test",
+          "event": "hold-captured",
+          "target": "A",
+          "status": 200,
+          "capturedAt": 7117.8
+        },
+        {
+          "t": 7139.3,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 7167.9,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1127"
+        },
+        {
+          "t": 7168,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 7181.6,
+          "source": "cdp",
+          "event": "loadingFailed",
+          "target": "A",
+          "requestId": "14426.1126",
+          "errorText": "net::ERR_ABORTED",
+          "canceled": true
+        },
+        {
+          "t": 7181.6,
+          "source": "page",
+          "event": "requestfailed",
+          "target": "A",
+          "errorText": "net::ERR_ABORTED"
+        },
+        {
+          "t": 7188.4,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1127",
+          "status": 200
+        },
+        {
+          "t": 7188.6,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1127"
+        },
+        {
+          "t": 7188.6,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 7188.8,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 7198.2,
+          "source": "test",
+          "event": "release",
+          "target": "A",
+          "reason": "after-B-rendered",
+          "releaseCalledAt": 7198.2,
+          "holdMs": 121.8
+        },
+        {
+          "t": 7198.5,
+          "source": "test",
+          "event": "hold-handler-end",
+          "target": "A",
+          "outcome": "fulfill-resolved",
+          "handlerEndedAt": 7198.5
+        },
+        {
+          "t": 7219.6,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 7219.6
+        },
+        {
+          "t": 7743.8,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 7743.7,
+          "durationMs": 524.1
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 0,
+          "B": 1
+        },
+        "finished": {
+          "A": 0,
+          "B": 1
+        },
+        "failed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 0,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 1,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 7076.4,
+        "clickBAt": 7139.3,
+        "preReleaseAt": 7193.2,
+        "releaseCalledAt": 7198.2,
+        "aTerminalAt": 7219.6,
+        "stableStartAt": 7219.6,
+        "stableEndAt": 7743.7
+      },
+      "checks": [
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "T1",
+          "name": "A 处于加载态（aria-expanded=true，加载提示可见）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T2",
+          "name": "加载态详情区无 A 专属内容",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T3",
+          "name": "暂扣捕获真实 200（捕获于 B 点击前）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T4",
+          "name": "B 点击前 A 未超时/未出现重试详情",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T5",
+          "name": "B 完整渲染且响应完成，早于 A 释放",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T6",
+          "name": "A 释放晚于 B 完成",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T7",
+          "name": "A→B 点击与暂扣均小于 10s",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T8",
+          "name": "本轮无列表刷新/翻页/仿真/跳转",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T9",
+          "name": "A 释放后 handler 结束且有浏览器侧终态证据",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T10",
+          "name": "稳定窗口 >= 500ms",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T11",
+          "name": "A 暂扣释放一次",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "errors": [],
+      "hold": {
+        "pattern": "/api/simulation/history/ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "installedAt": 7076.4,
+        "capturedStatus": 200,
+        "capturedAt": 7117.8,
+        "releaseCalledAt": 7198.2,
+        "releaseReason": "after-B-rendered",
+        "releaseOutcome": "fulfill-resolved",
+        "handlerEndedAt": 7198.5,
+        "handlerEnded": true
+      },
+      "urlBefore": "/simulation/fixed-case",
+      "preB": {
+        "at": 7136.3,
+        "aExpanded": "true",
+        "bExpanded": "false",
+        "sectionPresent": true,
+        "loadingVisible": true,
+        "closeButton": true,
+        "runIdField": null,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "timeoutVisible": false,
+        "retryDetail": false,
+        "errorAlertCount": 0,
+        "capturedStatus": 200,
+        "capturedAt": 7117.8,
+        "released": false,
+        "detailText": "运行详情\n关闭详情\n正在加载运行详情"
+      },
+      "elapsedAtoB": 62.9,
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "preRelease": {
+        "at": 7193.2,
+        "bRendered": true,
+        "runIdField": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "loadingVisible": false,
+        "aExpanded": "false",
+        "bExpanded": "true",
+        "released": false,
+        "releasedAt": null,
+        "capturedStatus": 200,
+        "bResponseStatus": 200,
+        "bFinished": 1,
+        "bCdpFinished": 1
+      },
+      "aTerminalObserved": {
+        "pageTerminal": true,
+        "cdpTerminal": true,
+        "failed": 1,
+        "finished": 0,
+        "cdpFailed": 1,
+        "cdpFinished": 0,
+        "inFlight": 0
+      },
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 524.1,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aLoadingBeforeB": true,
+        "aContentBeforeB": false,
+        "holdCaptured200": true,
+        "timeoutBeforeB": false,
+        "elapsedAtoB": 62.9,
+        "clickBWithin10s": true,
+        "bRenderedBeforeRelease": true,
+        "bRenderedBeforeReleaseAt": 7193.2,
+        "released": true,
+        "releasedAfterB": true,
+        "holdMs": 121.8,
+        "holdUnder10s": true,
+        "releasedOnce": true,
+        "handlerEnded": true,
+        "releaseOutcome": "fulfill-resolved",
+        "captureAttime": {
+          "status": 200,
+          "at": 7117.8
+        },
+        "aCancelAfterB": [
+          {
+            "t": 7181.6,
+            "event": "loadingFailed",
+            "source": "cdp"
+          },
+          {
+            "t": 7181.6,
+            "event": "requestfailed",
+            "source": "page"
+          }
+        ],
+        "aCompletionAfterB": [],
+        "aTerminalObserved": {
+          "pageTerminal": true,
+          "cdpTerminal": true,
+          "failed": 1,
+          "finished": 0,
+          "cdpFailed": 1,
+          "cdpFinished": 0,
+          "inFlight": 0
+        },
+        "noListRequests": true,
+        "noRunRequests": true,
+        "noNavigations": true,
+        "stableWindowMs": 524.1,
+        "valid": true
+      },
+      "timingPassed": true,
+      "aEvidence": {
+        "pageRequestFailed": [
+          "net::ERR_ABORTED"
+        ],
+        "pageRequestFinished": false,
+        "cdpLoadingFailed": [
+          {
+            "errorText": "net::ERR_ABORTED",
+            "canceled": true
+          }
+        ],
+        "cdpLoadingFinished": false,
+        "cancelEvents": [
+          {
+            "t": 7181.6,
+            "source": "cdp",
+            "event": "loadingFailed"
+          },
+          {
+            "t": 7181.6,
+            "source": "page",
+            "event": "requestfailed"
+          }
+        ],
+        "completionEvents": [],
+        "cancelAfterB": [
+          7181.6,
+          7181.6
+        ],
+        "completionAfterB": []
+      },
+      "classification": "A 已取消",
+      "classificationNote": "cancel evidence before release; no A completion after B selected",
+      "defectClue": false,
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 7784.4
+    },
+    {
+      "label": "out-of-order-3-attempt-1",
+      "kind": "out-of-order",
+      "slot": 3,
+      "attempt": 1,
+      "startedAt": 7810.6,
+      "a": {
+        "runId": "ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "caseId": "two-bus-20kv-v1",
+        "loadFactor": 1.5
+      },
+      "b": {
+        "runId": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {
+            "busId": "BUS-A",
+            "pMw": 1,
+            "qMvar": 0.3
+          },
+          {
+            "busId": "BUS-B",
+            "pMw": 1.5,
+            "qMvar": 0.5
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "t": 7810.9,
+          "source": "test",
+          "event": "click-A",
+          "target": "A"
+        },
+        {
+          "t": 7836.7,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "A",
+          "requestId": "14426.1128"
+        },
+        {
+          "t": 7837,
+          "source": "page",
+          "event": "request",
+          "target": "A",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 7853.6,
+          "source": "test",
+          "event": "hold-captured",
+          "target": "A",
+          "status": 200,
+          "capturedAt": 7853.6
+        },
+        {
+          "t": 7871.6,
+          "source": "test",
+          "event": "click-B",
+          "target": "B"
+        },
+        {
+          "t": 7901.7,
+          "source": "cdp",
+          "event": "requestWillBeSent",
+          "target": "B",
+          "requestId": "14426.1129"
+        },
+        {
+          "t": 7902,
+          "source": "page",
+          "event": "request",
+          "target": "B",
+          "method": "GET",
+          "resourceType": "xhr"
+        },
+        {
+          "t": 7914.4,
+          "source": "cdp",
+          "event": "loadingFailed",
+          "target": "A",
+          "requestId": "14426.1128",
+          "errorText": "net::ERR_ABORTED",
+          "canceled": true
+        },
+        {
+          "t": 7914.5,
+          "source": "page",
+          "event": "requestfailed",
+          "target": "A",
+          "errorText": "net::ERR_ABORTED"
+        },
+        {
+          "t": 7917.1,
+          "source": "cdp",
+          "event": "responseReceived",
+          "target": "B",
+          "requestId": "14426.1129",
+          "status": 200
+        },
+        {
+          "t": 7917.1,
+          "source": "cdp",
+          "event": "loadingFinished",
+          "target": "B",
+          "requestId": "14426.1129"
+        },
+        {
+          "t": 7917.4,
+          "source": "page",
+          "event": "response",
+          "target": "B",
+          "status": 200
+        },
+        {
+          "t": 7917.5,
+          "source": "page",
+          "event": "requestfinished",
+          "target": "B"
+        },
+        {
+          "t": 7927.4,
+          "source": "test",
+          "event": "release",
+          "target": "A",
+          "reason": "after-B-rendered",
+          "releaseCalledAt": 7927.3,
+          "holdMs": 116.4
+        },
+        {
+          "t": 7927.7,
+          "source": "test",
+          "event": "hold-handler-end",
+          "target": "A",
+          "outcome": "fulfill-resolved",
+          "handlerEndedAt": 7927.7
+        },
+        {
+          "t": 7948.5,
+          "source": "test",
+          "event": "stable-window-start",
+          "target": "DOM",
+          "at": 7948.5
+        },
+        {
+          "t": 8473.4,
+          "source": "test",
+          "event": "stable-window-end",
+          "target": "DOM",
+          "at": 8473.4,
+          "durationMs": 524.9
+        }
+      ],
+      "counters": {
+        "requests": {
+          "A": 1,
+          "B": 1
+        },
+        "responses": {
+          "A": 0,
+          "B": 1
+        },
+        "finished": {
+          "A": 0,
+          "B": 1
+        },
+        "failed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpFinished": {
+          "A": 0,
+          "B": 1
+        },
+        "cdpFailed": {
+          "A": 1,
+          "B": 0
+        },
+        "cdpCanceled": {
+          "A": 1,
+          "B": 0
+        },
+        "inFlight": {
+          "A": 0,
+          "B": 0
+        },
+        "listRequests": 0,
+        "runRequests": 0,
+        "navigations": 0
+      },
+      "times": {
+        "clickAAt": 7810.9,
+        "clickBAt": 7871.6,
+        "preReleaseAt": 7922.4,
+        "releaseCalledAt": 7927.3,
+        "aTerminalAt": 7948.4,
+        "stableStartAt": 7948.5,
+        "stableEndAt": 8473.4
+      },
+      "checks": [
+        {
+          "id": "F5.1a",
+          "name": "详情 section 唯一",
+          "pass": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "id": "F5.1b",
+          "name": "详情 section 可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1c",
+          "name": "关闭详情按钮可见",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.1d",
+          "name": "无遮罩（modal/drawer mask）",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.2a",
+          "name": "详情运行编号 = B.runId",
+          "pass": true,
+          "expected": "f746c580-ffde-446a-81d4-4df656141f2a",
+          "actual": "f746c580-ffde-446a-81d4-4df656141f2a"
+        },
+        {
+          "id": "F5.2b",
+          "name": "详情区内 A.runId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.3a",
+          "name": "详情算例 = B.caseId",
+          "pass": true,
+          "expected": "three-bus-20kv-v1",
+          "actual": "three-bus-20kv-v1"
+        },
+        {
+          "id": "F5.3b",
+          "name": "列表 B 行算例与负载 = B",
+          "pass": true,
+          "expected": "三节点 · 双负载 / 成功",
+          "actual": "三节点 · 双负载 / 成功"
+        },
+        {
+          "id": "F5.3c",
+          "name": "列表 A 行仍在且为 A 模型",
+          "pass": true,
+          "expected": "双节点 · 1.5 倍 / 成功",
+          "actual": "双节点 · 1.5 倍 / 成功"
+        },
+        {
+          "id": "F5.3d",
+          "name": "详情内 A.caseId 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4a",
+          "name": "三节点 BUS-A/BUS-B 参数逐值等于 B",
+          "pass": true,
+          "expected": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ],
+          "actual": [
+            {
+              "key": "BUS-A",
+              "value": "P = 1 MW，Q = 0.3 Mvar"
+            },
+            {
+              "key": "BUS-B",
+              "value": "P = 1.5 MW，Q = 0.5 Mvar"
+            }
+          ]
+        },
+        {
+          "id": "F5.4b",
+          "name": "详情负载倍率 label 计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.4c",
+          "name": "详情无负载倍率字段",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.5a",
+          "name": "历史节点电压 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5b",
+          "name": "历史线路负载率 rows = B detail",
+          "pass": true,
+          "expected": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ],
+          "actual": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        {
+          "id": "F5.5c",
+          "name": "B 三节点：三节点拓扑 region 存在",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.5d",
+          "name": "三节点拓扑值与 B detail 一致",
+          "pass": true,
+          "expected": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ],
+          "actual": [
+            [
+              "BUS-SLACK",
+              "1.000000 p.u."
+            ],
+            [
+              "LINE-1",
+              "75.9870 %"
+            ],
+            [
+              "BUS-A",
+              "0.997940 p.u."
+            ],
+            [
+              "LINE-2",
+              "45.7953 %"
+            ],
+            [
+              "BUS-B",
+              "0.996685 p.u."
+            ]
+          ]
+        },
+        {
+          "id": "F5.5e",
+          "name": "详情内 A 专属结果/参数值计数 0",
+          "pass": true,
+          "expected": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          },
+          "actual": {
+            "aRunId": 0,
+            "aCaseId": 0,
+            "loadFactorLabel": 0,
+            "aAcceptedAt": 0,
+            "aBusLoadId": 0,
+            "aBusLoadVoltage": 0,
+            "aLine1Loading": 0
+          }
+        },
+        {
+          "id": "F5.6a",
+          "name": "全页「正在加载运行详情」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6b",
+          "name": "全页「正在加载仿真历史」计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.6c",
+          "name": "详情无错误 Alert",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": 0,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6d",
+          "name": "详情无「重试详情」",
+          "pass": true,
+          "expected": 0,
+          "actual": {
+            "section": false,
+            "page": 0
+          }
+        },
+        {
+          "id": "F5.6e",
+          "name": "详情状态 = 成功",
+          "pass": true,
+          "expected": "成功",
+          "actual": "成功"
+        },
+        {
+          "id": "F5.6f",
+          "name": "详情无错误码",
+          "pass": true,
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "F5.6g",
+          "name": "详情无错误文案",
+          "pass": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "id": "F5.7a",
+          "name": "B 按钮 aria-expanded=true",
+          "pass": true,
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "id": "F5.7b",
+          "name": "A 按钮 aria-expanded=false",
+          "pass": true,
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "id": "F5.7c",
+          "name": "A 行仍在列表",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.7d",
+          "name": "A 按钮仍在且可用",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "F5.8a",
+          "name": "每轮 A/B 详情请求各恰好 1 次（总 2 次）",
+          "pass": true,
+          "expected": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          },
+          "actual": {
+            "A": 1,
+            "B": 1,
+            "total": 2
+          }
+        },
+        {
+          "id": "F5.8b",
+          "name": "稳定窗口内无新增 A/B 详情请求",
+          "pass": true,
+          "expected": 0,
+          "actual": []
+        },
+        {
+          "id": "F5.8c",
+          "name": "无在途 A/B 详情请求",
+          "pass": true,
+          "expected": {
+            "A": 0,
+            "B": 0
+          },
+          "actual": {
+            "round": {
+              "A": 0,
+              "B": 0
+            },
+            "global": {
+              "A": 0,
+              "B": 0
+            }
+          }
+        },
+        {
+          "id": "F5.8d",
+          "name": "稳定窗口内详情保持 B（文本不变）",
+          "pass": true,
+          "expected": "identical B detail text",
+          "actual": {
+            "changed": false,
+            "hasAContent": false
+          }
+        },
+        {
+          "id": "F5.8e",
+          "name": "本轮无列表刷新/仿真请求",
+          "pass": true,
+          "expected": {
+            "list": 0,
+            "run": 0
+          },
+          "actual": {
+            "list": 0,
+            "run": 0
+          }
+        },
+        {
+          "id": "F5.9a",
+          "name": "受理时间 = B detail createdAt 展示文本",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": "2026-12-20 10:30:47.022"
+        },
+        {
+          "id": "F5.9b",
+          "name": "详情内 A 受理时间计数 0",
+          "pass": true,
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "id": "F5.9c",
+          "name": "详情时间节点 datetime = B createdAt",
+          "pass": true,
+          "expected": "2026-12-20 10:30:47.022",
+          "actual": true
+        },
+        {
+          "id": "T1",
+          "name": "A 处于加载态（aria-expanded=true，加载提示可见）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T2",
+          "name": "加载态详情区无 A 专属内容",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T3",
+          "name": "暂扣捕获真实 200（捕获于 B 点击前）",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T4",
+          "name": "B 点击前 A 未超时/未出现重试详情",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T5",
+          "name": "B 完整渲染且响应完成，早于 A 释放",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T6",
+          "name": "A 释放晚于 B 完成",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T7",
+          "name": "A→B 点击与暂扣均小于 10s",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T8",
+          "name": "本轮无列表刷新/翻页/仿真/跳转",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T9",
+          "name": "A 释放后 handler 结束且有浏览器侧终态证据",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T10",
+          "name": "稳定窗口 >= 500ms",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "T11",
+          "name": "A 暂扣释放一次",
+          "pass": true,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "errors": [],
+      "hold": {
+        "pattern": "/api/simulation/history/ff0aa82f-be26-4680-8575-c7d5189ace11",
+        "installedAt": 7810.9,
+        "capturedStatus": 200,
+        "capturedAt": 7853.6,
+        "releaseCalledAt": 7927.3,
+        "releaseReason": "after-B-rendered",
+        "releaseOutcome": "fulfill-resolved",
+        "handlerEndedAt": 7927.7,
+        "handlerEnded": true
+      },
+      "urlBefore": "/simulation/fixed-case",
+      "preB": {
+        "at": 7868.3,
+        "aExpanded": "true",
+        "bExpanded": "false",
+        "sectionPresent": true,
+        "loadingVisible": true,
+        "closeButton": true,
+        "runIdField": null,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "timeoutVisible": false,
+        "retryDetail": false,
+        "errorAlertCount": 0,
+        "capturedStatus": 200,
+        "capturedAt": 7853.6,
+        "released": false,
+        "detailText": "运行详情\n关闭详情\n正在加载运行详情"
+      },
+      "elapsedAtoB": 60.7,
+      "bResponseStatus": 200,
+      "bDetailSource": "round-response",
+      "preRelease": {
+        "at": 7922.4,
+        "bRendered": true,
+        "runIdField": "f746c580-ffde-446a-81d4-4df656141f2a",
+        "loadingVisible": false,
+        "aExpanded": "false",
+        "bExpanded": "true",
+        "released": false,
+        "releasedAt": null,
+        "capturedStatus": 200,
+        "bResponseStatus": 200,
+        "bFinished": 1,
+        "bCdpFinished": 1
+      },
+      "aTerminalObserved": {
+        "pageTerminal": true,
+        "cdpTerminal": true,
+        "failed": 1,
+        "finished": 0,
+        "cdpFailed": 1,
+        "cdpFinished": 0,
+        "inFlight": 0
+      },
+      "stableTextAtStart": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953",
+      "stableWindowMs": 524.9,
+      "finalDom": {
+        "sectionCount": 1,
+        "sectionVisible": true,
+        "fields": [
+          {
+            "key": "运行编号",
+            "value": "f746c580-ffde-446a-81d4-4df656141f2a"
+          },
+          {
+            "key": "算例",
+            "value": "three-bus-20kv-v1"
+          },
+          {
+            "key": "BUS-A",
+            "value": "P = 1 MW，Q = 0.3 Mvar"
+          },
+          {
+            "key": "BUS-B",
+            "value": "P = 1.5 MW，Q = 0.5 Mvar"
+          },
+          {
+            "key": "受理时间（UTC）",
+            "value": "2026-12-20 10:30:47.022"
+          },
+          {
+            "key": "状态",
+            "value": "成功"
+          }
+        ],
+        "fieldKeys": [
+          "运行编号",
+          "算例",
+          "BUS-A",
+          "BUS-B",
+          "受理时间（UTC）",
+          "状态"
+        ],
+        "tables": {
+          "历史节点电压": [
+            [
+              "BUS-SLACK",
+              "1.000000"
+            ],
+            [
+              "BUS-A",
+              "0.997940"
+            ],
+            [
+              "BUS-B",
+              "0.996685"
+            ]
+          ],
+          "历史线路负载率": [
+            [
+              "LINE-1",
+              "75.9870"
+            ],
+            [
+              "LINE-2",
+              "45.7953"
+            ]
+          ]
+        },
+        "topology": [
+          [
+            "BUS-SLACK",
+            "1.000000 p.u."
+          ],
+          [
+            "LINE-1",
+            "75.9870 %"
+          ],
+          [
+            "BUS-A",
+            "0.997940 p.u."
+          ],
+          [
+            "LINE-2",
+            "45.7953 %"
+          ],
+          [
+            "BUS-B",
+            "0.996685 p.u."
+          ]
+        ],
+        "loadingDetailCount": 0,
+        "loadingListCount": 0,
+        "errorAlertCount": {
+          "section": 0,
+          "page": 0
+        },
+        "retryDetail": {
+          "section": false,
+          "page": 0
+        },
+        "overlayCount": 0,
+        "ariaExpanded": {
+          "a": "false",
+          "b": "true"
+        },
+        "aRow": [
+          "2026-12-20 10:30:44.987",
+          "ff0aa82f-be26-4680-8575-c7d5189ace11",
+          "双节点 · 1.5 倍",
+          "成功"
+        ],
+        "bRow": [
+          "2026-12-20 10:30:47.022",
+          "f746c580-ffde-446a-81d4-4df656141f2a",
+          "三节点 · 双负载",
+          "成功"
+        ],
+        "aButtonStillThere": true,
+        "aButtonEnabled": true,
+        "exclusiveCounts": {
+          "aRunId": 0,
+          "aCaseId": 0,
+          "loadFactorLabel": 0,
+          "aAcceptedAt": 0,
+          "aBusLoadId": 0,
+          "aBusLoadVoltage": 0,
+          "aLine1Loading": 0
+        },
+        "hasAContent": false,
+        "contentIntact": true,
+        "stableTextChanged": false,
+        "detailText": "运行详情\n关闭详情\n运行编号\nf746c580-ffde-446a-81d4-4df656141f2a\n算例\nthree-bus-20kv-v1\nBUS-A\nP = 1 MW，Q = 0.3 Mvar\nBUS-B\nP = 1.5 MW，Q = 0.5 Mvar\n受理时间（UTC）\n2026-12-20 10:30:47.022\n状态\n成功\n载入本次记录\n三节点拓扑\nBUS-SLACK\n1.000000 p.u.\nLINE-1\n75.9870 %\nBUS-A\n0.997940 p.u.\nLINE-2\n45.7953 %\nBUS-B\n0.996685 p.u.\n节点\t电压（p.u.）\nBUS-SLACK\t1.000000\nBUS-A\t0.997940\nBUS-B\t0.996685\n线路\t负载率（%）\nLINE-1\t75.9870\nLINE-2\t45.7953"
+      },
+      "f5Passed": true,
+      "hasAContent": false,
+      "contentIntact": true,
+      "timing": {
+        "aLoadingBeforeB": true,
+        "aContentBeforeB": false,
+        "holdCaptured200": true,
+        "timeoutBeforeB": false,
+        "elapsedAtoB": 60.7,
+        "clickBWithin10s": true,
+        "bRenderedBeforeRelease": true,
+        "bRenderedBeforeReleaseAt": 7922.4,
+        "released": true,
+        "releasedAfterB": true,
+        "holdMs": 116.4,
+        "holdUnder10s": true,
+        "releasedOnce": true,
+        "handlerEnded": true,
+        "releaseOutcome": "fulfill-resolved",
+        "captureAttime": {
+          "status": 200,
+          "at": 7853.6
+        },
+        "aCancelAfterB": [
+          {
+            "t": 7914.4,
+            "event": "loadingFailed",
+            "source": "cdp"
+          },
+          {
+            "t": 7914.5,
+            "event": "requestfailed",
+            "source": "page"
+          }
+        ],
+        "aCompletionAfterB": [],
+        "aTerminalObserved": {
+          "pageTerminal": true,
+          "cdpTerminal": true,
+          "failed": 1,
+          "finished": 0,
+          "cdpFailed": 1,
+          "cdpFinished": 0,
+          "inFlight": 0
+        },
+        "noListRequests": true,
+        "noRunRequests": true,
+        "noNavigations": true,
+        "stableWindowMs": 524.9,
+        "valid": true
+      },
+      "timingPassed": true,
+      "aEvidence": {
+        "pageRequestFailed": [
+          "net::ERR_ABORTED"
+        ],
+        "pageRequestFinished": false,
+        "cdpLoadingFailed": [
+          {
+            "errorText": "net::ERR_ABORTED",
+            "canceled": true
+          }
+        ],
+        "cdpLoadingFinished": false,
+        "cancelEvents": [
+          {
+            "t": 7914.4,
+            "source": "cdp",
+            "event": "loadingFailed"
+          },
+          {
+            "t": 7914.5,
+            "source": "page",
+            "event": "requestfailed"
+          }
+        ],
+        "completionEvents": [],
+        "cancelAfterB": [
+          7914.4,
+          7914.5
+        ],
+        "completionAfterB": []
+      },
+      "classification": "A 已取消",
+      "classificationNote": "cancel evidence before release; no A completion after B selected",
+      "defectClue": false,
+      "passed": true,
+      "urlAfter": "/simulation/fixed-case",
+      "endedAt": 8512.1
+    }
+  ],
+  "outOfOrderRounds": [
+    {
+      "label": "out-of-order-1-attempt-1",
+      "kind": "out-of-order",
+      "slot": 1,
+      "attempt": 1,
+      "classification": "A 已取消",
+      "passed": true,
+      "defectClue": false,
+      "finalRunId": "f746c580-ffde-446a-81d4-4df656141f2a",
+      "finalCaseId": "three-bus-20kv-v1",
+      "timingValid": true,
+      "failedChecks": []
+    },
+    {
+      "label": "out-of-order-2-attempt-1",
+      "kind": "out-of-order",
+      "slot": 2,
+      "attempt": 1,
+      "classification": "A 已取消",
+      "passed": true,
+      "defectClue": false,
+      "finalRunId": "f746c580-ffde-446a-81d4-4df656141f2a",
+      "finalCaseId": "three-bus-20kv-v1",
+      "timingValid": true,
+      "failedChecks": []
+    },
+    {
+      "label": "out-of-order-3-attempt-1",
+      "kind": "out-of-order",
+      "slot": 3,
+      "attempt": 1,
+      "classification": "A 已取消",
+      "passed": true,
+      "defectClue": false,
+      "finalRunId": "f746c580-ffde-446a-81d4-4df656141f2a",
+      "finalCaseId": "three-bus-20kv-v1",
+      "timingValid": true,
+      "failedChecks": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "normal.png",
+      "kind": "normal-control",
+      "round": "normal-1",
+      "scope": "仿真历史 Card only (list + detail), scrolled to card top; page header and login notification excluded; no account e-mail",
+      "takenAt": 4384.6
+    },
+    {
+      "file": "out-of-order.png",
+      "kind": "out-of-order",
+      "round": "out-of-order-1-attempt-1",
+      "scope": "仿真历史 Card only (list + detail), scrolled to card top; page header and login notification excluded; no account e-mail",
+      "takenAt": 7040
+    }
+  ],
+  "summary": {
+    "normal": {
+      "required": 3,
+      "executed": 3,
+      "passed": 3
+    },
+    "outOfOrder": {
+      "required": 3,
+      "selected": 3,
+      "validPassed": 3,
+      "attempts": 3,
+      "retries": 0,
+      "classificationCounts": {
+        "A 已取消": 3,
+        "A 返回但被忽略": 0,
+        "A 覆盖 B": 0,
+        "时序未验证": 0
+      }
+    },
+    "defectClue": false,
+    "allPassed": true
+  },
+  "updatedAt": "2026-12-23T15:56:23.507Z",
+  "loginNotificationDismissed": true
+}
