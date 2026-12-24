@@ -1,0 +1,195 @@
+{
+  "provenance": {
+    "issue": 68,
+    "revision": "P 版（替代初稿 default 对称输入）：统一改用归档非对称 P 样本",
+    "input": "P: caseId=three-bus-20kv-v1; loads=[BUS-A(p=1,q=0.3), BUS-B(p=1.5,q=0.3)]; archived request records/sprint-3/S3/20261219/http-extra.txt:48",
+    "base_response": "records/sprint-3/S3/20261219/http-extra.txt:9 (P asymmetric three-bus HTTP 200 response, original order and values)",
+    "expected": "three_reference.reference(1, .3, 1.5, .3) computed at test run time from app/deliverable/productservices/simulation/three_reference.py; archived error table http-extra.txt:50-53 is cross-reference only and is not the oracle",
+    "tolerances": {
+      "voltagePu": 1e-8,
+      "loadingPercent": 1e-5,
+      "voltagePu_unit": "p.u.",
+      "loadingPercent_unit": "percentage points"
+    },
+    "samples_layout": "top-level object: provenance + samples (list of 6); run_samples(samples) takes the samples list",
+    "boundary": "M1-M4 are offline synthetic mutations, not online defects; old test_sweep only runs the real solver (no injection) and check_result only covers two-bus, so old_check is 不可比, never 0/4"
+  },
+  "samples": [
+    {
+      "id": "S0-original",
+      "kind": "normal",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3},
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3}
+        ]
+      },
+      "changed": "无（相对 P 基响应：P 请求 loads=[BUS-A(1,.3),BUS-B(1.5,.3)]，响应保持归档原序）",
+      "expected": "accept",
+      "old_check": "不覆盖（旧 test_sweep 只发逆序请求；P 原序仅归档）",
+      "response": {
+        "buses": [
+          {"id": "BUS-SLACK", "voltagePu": 1.0},
+          {"id": "BUS-A", "voltagePu": 0.9981411781570202},
+          {"id": "BUS-B", "voltagePu": 0.9970871924852005}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-1", "loadingPercent": 74.4053671238576},
+          {"id": "LINE-2", "loadingPercent": 44.28780618631737}
+        ]
+      }
+    },
+    {
+      "id": "S1-reordered",
+      "kind": "normal",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3},
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3}
+        ]
+      },
+      "changed": "请求 loads 顺序改为 [BUS-B(1.5,.3),BUS-A(1,.3)]；响应仅 buses 与 lines 数组逆序（buses: BUS-B,BUS-A,BUS-SLACK；lines: LINE-2,LINE-1），按 ID 取值不变",
+      "expected": "accept",
+      "old_check": "仅请求逆序回归覆盖（旧 test_sweep 的 P 子测试实跑 Ran 4 tests OK）；响应数组重排不可比；check_result 仅 two-bus",
+      "response": {
+        "buses": [
+          {"id": "BUS-B", "voltagePu": 0.9970871924852005},
+          {"id": "BUS-A", "voltagePu": 0.9981411781570202},
+          {"id": "BUS-SLACK", "voltagePu": 1.0}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-2", "loadingPercent": 44.28780618631737},
+          {"id": "LINE-1", "loadingPercent": 74.4053671238576}
+        ]
+      }
+    },
+    {
+      "id": "M1-swap-voltage",
+      "kind": "mutation",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3},
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3}
+        ]
+      },
+      "changed": "仅互换 buses 中 P 的 BUS-A 与 BUS-B 的 voltagePu 值（ID 与行顺序不变）",
+      "expected": "reject",
+      "old_check": "不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）",
+      "response": {
+        "buses": [
+          {"id": "BUS-SLACK", "voltagePu": 1.0},
+          {"id": "BUS-A", "voltagePu": 0.9970871924852005},
+          {"id": "BUS-B", "voltagePu": 0.9981411781570202}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-1", "loadingPercent": 74.4053671238576},
+          {"id": "LINE-2", "loadingPercent": 44.28780618631737}
+        ]
+      },
+      "required_findings": [
+        {"field": "buses[].voltagePu", "id": "BUS-A", "code": "value_tolerance"},
+        {"field": "buses[].voltagePu", "id": "BUS-B", "code": "value_tolerance"}
+      ]
+    },
+    {
+      "id": "M2-loading-unit",
+      "kind": "mutation",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3},
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3}
+        ]
+      },
+      "changed": "仅将 lines 中 P 的 LINE-1、LINE-2 的 loadingPercent 各除以 100",
+      "expected": "reject",
+      "old_check": "不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）",
+      "response": {
+        "buses": [
+          {"id": "BUS-SLACK", "voltagePu": 1.0},
+          {"id": "BUS-A", "voltagePu": 0.9981411781570202},
+          {"id": "BUS-B", "voltagePu": 0.9970871924852005}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-1", "loadingPercent": 0.744053671238576},
+          {"id": "LINE-2", "loadingPercent": 0.4428780618631737}
+        ]
+      },
+      "required_findings": [
+        {"field": "lines[].loadingPercent", "id": "LINE-1", "code": "value_tolerance"},
+        {"field": "lines[].loadingPercent", "id": "LINE-2", "code": "value_tolerance"}
+      ]
+    },
+    {
+      "id": "M3-duplicate-node",
+      "kind": "mutation",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3},
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3}
+        ]
+      },
+      "changed": "仅将 buses 中 BUS-B 行的 id 改为 BUS-A（仍 3 行，BUS-B ID 缺失、BUS-A 重复，其余值不变）",
+      "expected": "reject",
+      "old_check": "不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）",
+      "response": {
+        "buses": [
+          {"id": "BUS-SLACK", "voltagePu": 1.0},
+          {"id": "BUS-A", "voltagePu": 0.9981411781570202},
+          {"id": "BUS-A", "voltagePu": 0.9970871924852005}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-1", "loadingPercent": 74.4053671238576},
+          {"id": "LINE-2", "loadingPercent": 44.28780618631737}
+        ]
+      },
+      "required_findings": [
+        {"field": "buses[].id", "id": "BUS-A", "code": "duplicate_id"},
+        {"field": "buses[].id", "id": "BUS-B", "code": "missing_id"}
+      ]
+    },
+    {
+      "id": "M4-drop-line",
+      "kind": "mutation",
+      "request": {
+        "caseId": "three-bus-20kv-v1",
+        "loads": [
+          {"busId": "BUS-A", "pMw": 1, "qMvar": 0.3},
+          {"busId": "BUS-B", "pMw": 1.5, "qMvar": 0.3}
+        ]
+      },
+      "changed": "仅删除 lines 中 LINE-2 整行（buses 与 LINE-1 不变）",
+      "expected": "reject",
+      "old_check": "不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）",
+      "response": {
+        "buses": [
+          {"id": "BUS-SLACK", "voltagePu": 1.0},
+          {"id": "BUS-A", "voltagePu": 0.9981411781570202},
+          {"id": "BUS-B", "voltagePu": 0.9970871924852005}
+        ],
+        "caseId": "three-bus-20kv-v1",
+        "converged": true,
+        "lines": [
+          {"id": "LINE-1", "loadingPercent": 74.4053671238576}
+        ]
+      },
+      "required_findings": [
+        {"field": "lines[].id", "id": "LINE-2", "code": "missing_id"}
+      ]
+    }
+  ]
+}

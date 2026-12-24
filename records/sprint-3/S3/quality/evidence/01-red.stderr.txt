@@ -1,0 +1,197 @@
+test_run_samples_continues_after_mismatch (test_quality.BatchTests.test_run_samples_continues_after_mismatch) ... FAIL
+test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) ... 
+  test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) (sample='S0-original') ... FAIL
+  test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) (sample='S1-reordered') ... FAIL
+test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) ... FAIL
+test_run_samples_summary (test_quality.BatchTests.test_run_samples_summary) ... FAIL
+test_default_run (test_quality.CliTests.test_default_run) ... FAIL
+test_single_failure_does_not_abort (test_quality.CliTests.test_single_failure_does_not_abort) ... ok
+test_old_deploy_check_is_injectable_but_two_bus_only (test_quality.OldCheckTests.test_old_deploy_check_is_injectable_but_two_bus_only) ... ok
+test_base_response_is_archived_and_matches_reference (test_quality.SampleTableTests.test_base_response_is_archived_and_matches_reference) ... ok
+test_mutations_only_change_declared_fields (test_quality.SampleTableTests.test_mutations_only_change_declared_fields) ... ok
+test_reference_from_s0_request_matches_p_oracle_and_archive (test_quality.SampleTableTests.test_reference_from_s0_request_matches_p_oracle_and_archive) ... ok
+test_reference_preconditions (test_quality.SampleTableTests.test_reference_preconditions) ... ok
+test_request_order_only_s1_differs (test_quality.SampleTableTests.test_request_order_only_s1_differs) ... ok
+test_s1_only_reorders_arrays (test_quality.SampleTableTests.test_s1_only_reorders_arrays) ... ok
+test_schema_ids_and_provenance (test_quality.SampleTableTests.test_schema_ids_and_provenance) ... ok
+test_mutations_rejected_and_localized (test_quality.ValidateTests.test_mutations_rejected_and_localized) ... ok
+test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) ... 
+  test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) (sample='S0-original') ... FAIL
+  test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) (sample='S1-reordered') ... FAIL
+
+======================================================================
+FAIL: test_run_samples_continues_after_mismatch (test_quality.BatchTests.test_run_samples_continues_after_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 465, in test_run_samples_continues_after_mismatch
+    self.assertEqual(summary["counts"]["mismatches"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) (sample='S0-original')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 497, in test_run_samples_isolates_validate_exception
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        results[sid]["actual"], self.by_id[sid]["expected"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'reject' != 'accept'
+- reject
++ accept
+
+
+======================================================================
+FAIL: test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) (sample='S1-reordered')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 497, in test_run_samples_isolates_validate_exception
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        results[sid]["actual"], self.by_id[sid]["expected"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'reject' != 'accept'
+- reject
++ accept
+
+
+======================================================================
+FAIL: test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 501, in test_run_samples_isolates_validate_exception
+    self.assertEqual(summary["counts"]["mismatches"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_run_samples_summary (test_quality.BatchTests.test_run_samples_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 429, in test_run_samples_summary
+    self.assertEqual(counts["false_rejects"], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_default_run (test_quality.CliTests.test_default_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 509, in test_default_run
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        proc.returncode,
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+AssertionError: 1 != 0 : CLI exited 1
+stdout:
+样本: S0-original
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 不覆盖（旧 test_sweep 只发逆序请求；P 原序仅归档）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: S1-reordered
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 仅请求逆序回归覆盖（旧 test_sweep 的 P 子测试实跑 Ran 4 tests OK）；响应数组重排不可比；check_result 仅 two-bus
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+
+样本: M1-swap-voltage
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9981411781570202 与参考值 0.9975923119229435 偏差 0.000548866，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M2-loading-unit
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=0.744053671238576 与参考值 60.39833371064365 偏差 59.6543，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=0.4428780618631737 与参考值 30.21130827343073 偏差 29.7684，超过容差 1e-05
+
+样本: M3-duplicate-node
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (6):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].id | id=BUS-A | code=duplicate_id | reason=节点 ID 'BUS-A' 重复出现 2 次
+    - field=buses[].id | id=BUS-B | code=missing_id | reason=缺少参考中的节点 ID 'BUS-B'
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M4-drop-line
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (5):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines | id=lines | code=row_count | reason=lines 行数 1 与参考 2 行不符
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].id | id=LINE-2 | code=missing_id | reason=缺少参考中的线路 ID 'LINE-2'
+
+汇总:
+故障检出: 4/4
+正常误报: 2/2
+可定位: 4/4
+旧检查: 未测（不可比，不记 0/4）
+不符样本: 2/6
+
+stderr:
+
+
+======================================================================
+FAIL: test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) (sample='S0-original')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 383, in test_normal_samples_accepted
+    self.assertEqual(checker.validate(response), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'field': 'buses[].voltagePu', 'id': 'BUS[671 chars]05'}] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+{'field': 'buses[].voltagePu', 'id': 'BUS-A', 'code': 'value_tolerance', 'reason': '节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08'}
+
+Diff is 851 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) (sample='S1-reordered')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\SE-Testing\SE-Testing-Lab\tests\simulation-quality\tests\test_quality.py", line 383, in test_normal_samples_accepted
+    self.assertEqual(checker.validate(response), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'field': 'buses[].voltagePu', 'id': 'BUS[671 chars]05'}] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+{'field': 'buses[].voltagePu', 'id': 'BUS-B', 'code': 'value_tolerance', 'reason': '节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08'}
+
+Diff is 851 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.501s
+
+FAILED (failures=8)

@@ -1,0 +1,138 @@
+
+--- batch checker stdout ---
+样本: S0-original
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 不覆盖（旧 test_sweep 只发逆序请求；P 原序仅归档）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: S1-reordered
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 仅请求逆序回归覆盖（旧 test_sweep 的 P 子测试实跑 Ran 4 tests OK）；响应数组重排不可比；check_result 仅 two-bus
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+
+样本: M1-swap-voltage
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9981411781570202 与参考值 0.9975923119229435 偏差 0.000548866，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M2-loading-unit
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=0.744053671238576 与参考值 60.39833371064365 偏差 59.6543，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=0.4428780618631737 与参考值 30.21130827343073 偏差 29.7684，超过容差 1e-05
+
+样本: M3-duplicate-node
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (6):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].id | id=BUS-A | code=duplicate_id | reason=节点 ID 'BUS-A' 重复出现 2 次
+    - field=buses[].id | id=BUS-B | code=missing_id | reason=缺少参考中的节点 ID 'BUS-B'
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M4-drop-line
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (5):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines | id=lines | code=row_count | reason=lines 行数 1 与参考 2 行不符
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].id | id=LINE-2 | code=missing_id | reason=缺少参考中的线路 ID 'LINE-2'
+
+汇总:
+故障检出: 4/4
+正常误报: 2/2
+可定位: 4/4
+旧检查: 未测（不可比，不记 0/4）
+不符样本: 2/6
+
+
+--- tampered batch checker stdout ---
+样本: S0-original
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 不覆盖（旧 test_sweep 只发逆序请求；P 原序仅归档）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: S1-reordered
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 仅请求逆序回归覆盖（旧 test_sweep 的 P 子测试实跑 Ran 4 tests OK）；响应数组重排不可比；check_result 仅 two-bus
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+
+样本: M1-swap-voltage
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9981411781570202 与参考值 0.9975923119229435 偏差 0.000548866，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M2-loading-unit
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (4):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=0.744053671238576 与参考值 60.39833371064365 偏差 59.6543，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=0.4428780618631737 与参考值 30.21130827343073 偏差 29.7684，超过容差 1e-05
+
+样本: M3-duplicate-node
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (6):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9970871924852005 与参考值 0.9983946063017791 偏差 0.00130741，超过容差 1e-08
+    - field=buses[].id | id=BUS-A | code=duplicate_id | reason=节点 ID 'BUS-A' 重复出现 2 次
+    - field=buses[].id | id=BUS-B | code=missing_id | reason=缺少参考中的节点 ID 'BUS-B'
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].loadingPercent | id=LINE-2 | code=value_tolerance | reason=线路 LINE-2 的 loadingPercent=44.28780618631737 与参考值 30.21130827343073 偏差 14.0765，超过容差 1e-05
+
+样本: M4-drop-line
+  预期: reject | 实际: reject | 符合: True
+  旧检查: 不可比（旧 test_sweep 只跑真实求解不能注入；check_result 仅 two-bus）
+  findings (5):
+    - field=buses[].voltagePu | id=BUS-A | code=value_tolerance | reason=节点 BUS-A 的 voltagePu=0.9981411781570202 与参考值 0.9983946063017791 偏差 0.000253428，超过容差 1e-08
+    - field=buses[].voltagePu | id=BUS-B | code=value_tolerance | reason=节点 BUS-B 的 voltagePu=0.9970871924852005 与参考值 0.9975923119229435 偏差 0.000505119，超过容差 1e-08
+    - field=lines | id=lines | code=row_count | reason=lines 行数 1 与参考 2 行不符
+    - field=lines[].loadingPercent | id=LINE-1 | code=value_tolerance | reason=线路 LINE-1 的 loadingPercent=74.4053671238576 与参考值 60.39833371064365 偏差 14.007，超过容差 1e-05
+    - field=lines[].id | id=LINE-2 | code=missing_id | reason=缺少参考中的线路 ID 'LINE-2'
+
+样本: X-malformed
+  预期: accept | 实际: reject | 符合: False
+  旧检查: 不可比（合成畸形样本，仅验证批处理隔离）
+  findings (1):
+    - field=response | id= | code=schema | reason=响应必须是 JSON 对象 (dict)，实际类型为 NoneType
+
+汇总:
+故障检出: 5/5
+正常误报: 2/2
+可定位: 5/5
+旧检查: 未测（不可比，不记 0/4）
+不符样本: 4/7
+

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "136b1f19-a1ea-4ece-82c8-3e6d643e8676",
+    "parent": "session-445feae5-6c7f-4d7e-8a92-9ad63b71bee8",
+    "role": "需求分析：#68 三节点离线校验",
+    "preset": "requirements-analyst",
+    "end": "completed",
+    "calls": 51,
+    "name": "136b1f19-a1ea-4ece-82c8-3e6d643e8676.md",
+    "sha256": "e2806bb2dc303764c968b407736303e68963e870fcb159ae595531e28193ef4c"
+  },
+  {
+    "id": "5a42a466-d39d-4ab1-b958-eeb576639d8d",
+    "parent": "session-445feae5-6c7f-4d7e-8a92-9ad63b71bee8",
+    "role": "实现 #68 批量离线校验入口",
+    "preset": "developer",
+    "end": "completed",
+    "calls": 28,
+    "name": "5a42a466-d39d-4ab1-b958-eeb576639d8d.md",
+    "sha256": "12133915d9f2ce99f2b80e48d3183e2867391f3a8a9492c125ab47a8abd2d5bd"
+  },
+  {
+    "id": "9254e4ae-24d6-455c-9167-d9ded8912076",
+    "parent": "session-445feae5-6c7f-4d7e-8a92-9ad63b71bee8",
+    "role": "冻结 #68 离线校验测试与样本表",
+    "preset": "test-engineer",
+    "end": "completed",
+    "calls": 49,
+    "name": "9254e4ae-24d6-455c-9167-d9ded8912076.md",
+    "sha256": "e5626a50e99f6a9e3b024a4fa03e16603453d22321b2462c891139499b7c7517"
+  },
+  {
+    "id": "session-445feae5-6c7f-4d7e-8a92-9ad63b71bee8",
+    "role": "项目经理",
+    "end": "completed",
+    "calls": 149,
+    "name": "session-445feae5-6c7f-4d7e-8a92-9ad63b71bee8.md",
+    "sha256": "b8354cd4171cbe41d8293b6055b82f65bbeeb6281ae6ce0f2f00391e602f9eef"
+  }
+]

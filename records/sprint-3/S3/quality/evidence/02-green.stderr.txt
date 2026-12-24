@@ -1,0 +1,20 @@
+test_run_samples_continues_after_mismatch (test_quality.BatchTests.test_run_samples_continues_after_mismatch) ... ok
+test_run_samples_isolates_validate_exception (test_quality.BatchTests.test_run_samples_isolates_validate_exception) ... ok
+test_run_samples_summary (test_quality.BatchTests.test_run_samples_summary) ... ok
+test_default_run (test_quality.CliTests.test_default_run) ... ok
+test_single_failure_does_not_abort (test_quality.CliTests.test_single_failure_does_not_abort) ... ok
+test_old_deploy_check_is_injectable_but_two_bus_only (test_quality.OldCheckTests.test_old_deploy_check_is_injectable_but_two_bus_only) ... ok
+test_base_response_is_archived_and_matches_reference (test_quality.SampleTableTests.test_base_response_is_archived_and_matches_reference) ... ok
+test_mutations_only_change_declared_fields (test_quality.SampleTableTests.test_mutations_only_change_declared_fields) ... ok
+test_reference_from_s0_request_matches_p_oracle_and_archive (test_quality.SampleTableTests.test_reference_from_s0_request_matches_p_oracle_and_archive) ... ok
+test_reference_preconditions (test_quality.SampleTableTests.test_reference_preconditions) ... ok
+test_request_order_only_s1_differs (test_quality.SampleTableTests.test_request_order_only_s1_differs) ... ok
+test_s1_only_reorders_arrays (test_quality.SampleTableTests.test_s1_only_reorders_arrays) ... ok
+test_schema_ids_and_provenance (test_quality.SampleTableTests.test_schema_ids_and_provenance) ... ok
+test_mutations_rejected_and_localized (test_quality.ValidateTests.test_mutations_rejected_and_localized) ... ok
+test_normal_samples_accepted (test_quality.ValidateTests.test_normal_samples_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.511s
+
+OK
