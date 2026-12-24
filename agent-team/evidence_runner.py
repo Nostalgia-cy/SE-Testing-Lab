@@ -57,6 +57,41 @@ def run_gate(root, state, phase):
     return event
 
 
+def run_regression(root, state):
+    workspace = Path(state["workspace"])
+    before = fingerprint(workspace / state["tests"])
+    if not before:
+        raise ValueError("No test files found")
+    if "test_hashes" in state and before != state["test_hashes"]:
+        raise ValueError("Frozen tests changed; human review required")
+    number = state.get("runs", 0) + 1
+    start = time.monotonic()
+    prefix = root / f"{number:02d}-regression"
+    timed_out = False
+    launch_error = None
+    with prefix.with_suffix(".stdout.txt").open("wb") as out, prefix.with_suffix(".stderr.txt").open("wb") as err:
+        try:
+            result = subprocess.run(state["command"], cwd=workspace, stdout=out, stderr=err,
+                                    timeout=state["timeout"], shell=False)
+            exit_code = result.returncode
+        except subprocess.TimeoutExpired:
+            exit_code, timed_out = None, True
+        except OSError as exc:
+            exit_code, launch_error = None, str(exc)
+            err.write(str(exc).encode("utf-8"))
+    state["runs"] = number
+    event = dict(kind="test", phase="regression", command=state["command"], cwd=str(workspace),
+                 exit_code=exit_code, timeout=timed_out, launch_error=launch_error, seconds=round(time.monotonic()-start, 3),
+                 stdout=prefix.with_suffix(".stdout.txt").name, stderr=prefix.with_suffix(".stderr.txt").name)
+    changed = before != fingerprint(workspace / state["tests"])
+    if timed_out or changed or launch_error:
+        state["stage"] = "blocked"
+    else:
+        state["test_hashes"] = before
+        state["stage"] = "human-review" if exit_code == 0 else "failed"
+    save(root, state, event)
+    return event
+
 
 def artifact_hashes(state, manifest):
     workspace = Path(state["workspace"]).resolve()
@@ -78,7 +113,9 @@ def artifact_hashes(state, manifest):
 
 def write_report(root, state):
     events = [json.loads(line) for line in (root / "events.jsonl").read_text(encoding="utf-8").splitlines()]
-    rows = ["# Run report", "", "Stage: " + state["stage"], "Repair rounds: " + str(state["retries"]), "",
+    mode_line = ("Mode: regression (explicit regression gate; not TDD)"
+                 if state.get("mode", "tdd") == "regression" else "Mode: tdd")
+    rows = ["# Run report", "", mode_line, "Stage: " + state["stage"], "Repair rounds: " + str(state["retries"]), "",
             "|Phase|Exit|Timeout|Seconds|Evidence|", "|---|---|---|---|---|"]
     for e in events:
         if e["kind"] == "test":
@@ -96,8 +133,9 @@ def write_report(root, state):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["init", "requirements", "red", "confirm-red", "green", "retry", "handoff", "report", "status", "deliver", "finalize"])
+    ap.add_argument("action", choices=["init", "requirements", "red", "confirm-red", "green", "retry", "regression", "handoff", "report", "status", "deliver", "finalize"])
     ap.add_argument("--evidence", required=True)
+    ap.add_argument("--mode", choices=["tdd", "regression"], default=None)
     ap.add_argument("--workspace")
     ap.add_argument("--tests", default="tests")
     ap.add_argument("--timeout", type=int, default=120)
@@ -115,16 +153,27 @@ def main():
         testpath = (workspace / args.tests).resolve()
         if not testpath.is_relative_to(workspace): raise ValueError("Tests outside workspace")
         if args.timeout <= 0: raise ValueError("Timeout must be positive")
-        state = dict(stage="initialized", workspace=str(workspace), tests=args.tests,
+        state = dict(stage="initialized", mode=args.mode or "tdd", workspace=str(workspace), tests=args.tests,
                      command=args.command, timeout=args.timeout, retries=0, runs=0, evidence=str(root), deliveries={})
         save(root, state, dict(kind="init"))
     else:
         state = json.loads(state_path.read_text(encoding="utf-8"))
         state.setdefault("evidence", str(root))
+        state.setdefault("mode", "tdd")
+        if args.mode is not None:
+            raise ValueError("Mode is fixed at init; --mode is only accepted by init")
         if state.get("finalized") and args.action not in ("status", "report", "finalize"):
             raise ValueError("Run finalized; late messages do not reopen delivery")
+        if state["mode"] == "regression" and args.action in ("red", "confirm-red", "green", "retry"):
+            raise ValueError("TDD actions are not available in regression mode")
+        if state["mode"] != "regression" and args.action == "regression":
+            raise ValueError("Regression requires a run initialized with --mode regression")
         if args.action in ("red", "green"):
             run_gate(root, state, args.action)
+        elif args.action == "regression":
+            if state["stage"] != "requirements":
+                raise ValueError("Regression requires approved requirements")
+            run_regression(root, state)
         elif args.action in ("requirements", "confirm-red", "retry"):
             expected = dict(requirements="initialized", **{"confirm-red":"red-review", "retry":"failed"})
             if state["stage"] != expected[args.action]: raise ValueError("Invalid stage transition")

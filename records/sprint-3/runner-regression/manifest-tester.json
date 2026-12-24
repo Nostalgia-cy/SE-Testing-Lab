@@ -1,0 +1,9 @@
+[
+  "$WORKSPACE\\tests\\runner_regression\\regression_support.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_delivery_gates.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_mode_immutability.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_regression_failures.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_regression_flow.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_regression_guards.py",
+  "$WORKSPACE\\tests\\runner_regression\\test_tdd_compat.py"
+]

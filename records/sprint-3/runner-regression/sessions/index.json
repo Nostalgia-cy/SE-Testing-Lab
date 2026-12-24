@@ -1,0 +1,42 @@
+[
+  {
+    "role": "requirements",
+    "id": "6ee4b9e6-650f-41a4-8970-f1ef428929e2",
+    "parent": "session-bf304ba1-f055-4497-815a-c5396ea5b06d",
+    "agentPreset": "project-manager",
+    "createdAt": 1798087237809,
+    "lastEvent": "turn/end",
+    "exported": 36,
+    "sha256": "6456a87e72b6709826c17b5e70d007daf2ddca5219369972cc6fdec8b9e0013c"
+  },
+  {
+    "role": "developer",
+    "id": "aef2f0cb-96c3-45a7-b02e-a5bcf37b2926",
+    "parent": "session-bf304ba1-f055-4497-815a-c5396ea5b06d",
+    "agentPreset": "project-manager",
+    "createdAt": 1798087570077,
+    "lastEvent": "turn/end",
+    "exported": 70,
+    "sha256": "a36a236cd543381eaee2812058be6c906981e99fad99d50f97e9fed1a31eba58"
+  },
+  {
+    "role": "tester",
+    "id": "c4fe3ea2-9389-49c1-a486-6366daea2d6a",
+    "parent": "session-bf304ba1-f055-4497-815a-c5396ea5b06d",
+    "agentPreset": "project-manager",
+    "createdAt": 1798087306831,
+    "lastEvent": "turn/end",
+    "exported": 82,
+    "sha256": "583f775a7923c5155f4594247824cc4716a0d0a989e64de54c033eb94475efe0"
+  },
+  {
+    "role": "project-manager",
+    "id": "session-bf304ba1-f055-4497-815a-c5396ea5b06d",
+    "parent": null,
+    "agentPreset": "project-manager",
+    "createdAt": 1798087161579,
+    "lastEvent": "turn/end",
+    "exported": 139,
+    "sha256": "9d154745a857839fd2576077e35dd2ec20c7217d41b315c837d18f8da3a0b916"
+  }
+]

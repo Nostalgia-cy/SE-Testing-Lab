@@ -1,0 +1,1 @@
+tests/runner_regression/ 7文件：regression_support.py + 6个test_*.py，25用例覆盖A–L。旧runner跑冻结命令：24失败、1通过（非法--mode由argparse拒绝）；失败均因功能缺失（无--mode、无regression动作、state无mode、report无Mode行），无环境/导入/临时目录错误。另在临时目录用一次性参考实现自测25/25通过，未写仓库。风险：断言rejection事件、launch_error字段、证据名01-regression.*。原始输出：dsh-temp/dsh-hmzSAE/runner-reg-selfcheck-baseline.txt

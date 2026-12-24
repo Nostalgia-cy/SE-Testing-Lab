@@ -1,0 +1,30 @@
+test_deliver_requires_human_review (test_delivery_gates.DeliveryGateTest) ... ok
+test_finalize_rejects_changed_deliverable (test_delivery_gates.DeliveryGateTest) ... ok
+test_finalize_requires_all_three_roles (test_delivery_gates.DeliveryGateTest) ... ok
+test_non_init_actions_reject_mode_flag (test_mode_immutability.ModeImmutabilityTest) ... ok
+test_regression_action_rejects_mode_flag_without_executing (test_mode_immutability.ModeImmutabilityTest) ... ok
+test_reinit_rejected_even_when_mode_given (test_mode_immutability.ModeImmutabilityTest) ... ok
+test_tdd_run_cannot_switch_to_regression (test_mode_immutability.ModeImmutabilityTest) ... ok
+test_finalize_rejects_tests_changed_after_pass (test_regression_failures.RegressionFailureTest) ... ok
+test_launch_failure_blocks_and_cannot_be_signed (test_regression_failures.RegressionFailureTest) ... ok
+test_regression_rejects_empty_tests_dir (test_regression_failures.RegressionFailureTest) ... ok
+test_regression_rejects_pre_existing_frozen_hash_mismatch (test_regression_failures.RegressionFailureTest) ... ok
+test_tests_changed_during_regression_blocks (test_regression_failures.RegressionFailureTest) ... ok
+test_timeout_blocks_and_cannot_be_signed (test_regression_failures.RegressionFailureTest) ... ok
+test_regression_full_flow_is_not_tdd (test_regression_flow.RegressionFlowTest) ... ok
+test_failed_regression_cannot_be_signed_off (test_regression_guards.RegressionGuardTest) ... ok
+test_failed_regression_cannot_rerun_or_retry (test_regression_guards.RegressionGuardTest) ... ok
+test_regression_executes_only_once_per_run (test_regression_guards.RegressionGuardTest) ... ok
+test_regression_mode_rejects_tdd_shortcuts (test_regression_guards.RegressionGuardTest) ... ok
+test_regression_requires_approved_requirements (test_regression_guards.RegressionGuardTest) ... ok
+test_default_tdd_flow_still_works_and_reports_mode (test_tdd_compat.TddCompatibilityTest) ... ok
+test_empty_legacy_state_tdd_rejects_regression (test_tdd_compat.TddCompatibilityTest) ... ok
+test_explicit_tdd_mode_matches_default (test_tdd_compat.TddCompatibilityTest) ... ok
+test_invalid_mode_is_rejected_without_creating_run (test_tdd_compat.TddCompatibilityTest) ... ok
+test_legacy_state_without_mode_behaves_as_tdd (test_tdd_compat.TddCompatibilityTest) ... ok
+test_tdd_rejects_regression_at_requirements_stage (test_tdd_compat.TddCompatibilityTest) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 22.873s
+
+OK

@@ -1,0 +1,1 @@
+task-1完成，需求8条已写入 records/sprint-3/runner-regression/requirements.md（非空，265汉字）。report确切行：tdd/旧state为 `Mode: tdd`；regression为 `Mode: regression (explicit regression gate; not TDD)`。README须出现 `--mode`、`regression`、`不是TDD`，并说明仅复验、失败/超时不可签收。无未决问题；提示：非法 --mode 值由argparse退出2且不建运行，经runner校验的拒绝退出2、state不变并记rejection。

@@ -104,8 +104,9 @@ python agent-team/evidence_runner.py --help
 
 |动作|用途|
 |---|---|
-|init|锁定本次工作目录、测试目录、命令及超时；--command必须放最后|
+|init|锁定本次工作目录、测试目录、命令及超时；--command必须放最后；可用 `--mode tdd\|regression` 选择模式（默认 tdd，仅 init 可传，模式不可变）|
 |requirements|记录需求确认原因|
+|regression|仅回归模式可用：requirements 后执行一次冻结命令并校验测试指纹；成功可交付，失败/超时/测试改动不可签收，无 retry|
 |red / confirm-red|执行预期失败测试，检查失败原因后确认；环境失败不能冒充功能失败|
 |green / retry|复测并申请有限修复|
 |handoff|记录明确提供的交接正文，不等于完整会话导出|
@@ -113,13 +114,15 @@ python agent-team/evidence_runner.py --help
 |finalize|验证三角色交付、产物哈希及测试指纹后统一收尾，可重复调用而不重复生成完成事件|
 |report / status|生成摘要或查看状态|
 
+模式在 `init` 时用 `--mode` 确定：不传或 `--mode tdd` 走默认TDD流程；`--mode regression` 是显式回归模式，只用于对已有实现做复验。模式不可变，非 `init` 动作传 `--mode` 一律拒绝；旧 state 无 `mode` 按 TDD 处理。回归不是TDD：不产生红灯、确认与修复轮次记录，也不支持 red/confirm-red/green/retry；默认 TDD 流程不得跳过红灯或事后改模式。report.md 中独立的 Mode 行区分两种模式：`Mode: tdd` 或 `Mode: regression (explicit regression gate; not TDD)`。
+
 完成后人工检查state.json、events.jsonl、report.md、原始stdout/stderr及代码差异。ready-for-human只表示可交人工审查。测试命令成功不代表用例充分，也不代表需求正确。
 
-测试本身有错时先停止，请人批准修订，保留原记录、修改原因和diff；另建运行目录验证。已有实现上的重跑应标为回归或恢复验证，不得移走实现制造红测试后声称是新的TDD开发。
+测试本身有错时先停止，请人批准修订，保留原记录、修改原因和diff；另建运行目录验证。已有实现上的重跑应使用 `--mode regression` 新建运行目录标为回归，不得移走实现制造红测试后声称是新的TDD开发。
 
 ## 7. 当前验证范围
 
-已用小型Python任务验证四角色协作、实际代码与测试执行、runner阶段门槛、两轮修复上限、测试指纹变化拒绝、交付文件存在性与哈希检查、拒绝归档和幂等收尾。本地自动化还验证了命令启动失败、超时和缺角色交付。
+已用小型Python任务验证四角色协作、实际代码与测试执行、runner阶段门槛、两轮修复上限、测试指纹变化拒绝、交付文件存在性与哈希检查、拒绝归档和幂等收尾。本地自动化还验证了命令启动失败、超时和缺角色交付；本地自动化已验证回归模式正反例（显式回归通过后交付签收，以及缺 requirements、重复执行、失败/超时/测试改动、旧 state 兼容与拒绝路径）。
 
 尚未完成：SConnect真实任务验证、完整DSH会话自动导出、角色文件写入硬隔离、阻止Agent绕过runner、跨平台验证。项目经理提示中的顺序和输出限制仍需模型遵守；不能把当前工具称为完整强制流水线。
 

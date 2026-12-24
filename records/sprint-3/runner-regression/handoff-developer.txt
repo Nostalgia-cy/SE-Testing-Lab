@@ -1,0 +1,1 @@
+task-3完成。evidence_runner.py：--mode/regression动作、模式不可变与互斥守卫、旧state按tdd、回归执行+指纹/冲突blocked、report Mode行；README第6/7节小改。冻结命令 25/25 OK（23.2s）。无测试/需求矛盾；未写records、未跑baseline，仅改允许两文件。
