@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  隔离负控夹具（fixture only）：纯本地小页面，不访问真实页面、真实 Core 或凭据。
+  mode=broken（默认）：故意缺少取消/迟到守卫，让迟到的 A 覆盖已显示的 B。
+  mode=guarded：带取消与 aborted 守卫的对照实现，用于证明检查器不是恒报错。
+  本文件的错误 DOM 只属于夹具，不是真实产品缺陷，也不是 TDD 红灯。
+-->
+<html lang="zh-CN" data-state="idle">
+  <head>
+    <meta charset="utf-8" />
+    <title>U3-70 迟到响应负控夹具（fixture only）</title>
+  </head>
+  <body>
+    <p>隔离负控夹具（fixture only，本地模拟，非真实产品页面）</p>
+    <h1>仿真历史（夹具）</h1>
+    <table aria-label="仿真历史列表">
+      <tbody>
+        <tr>
+          <td>three-bus / A</td>
+          <td>
+            <button
+              type="button"
+              id="open-a"
+              aria-label="查看运行详情 11111111-1111-4111-8111-111111111111"
+              aria-expanded="false"
+            >
+              11111111-1111-4111-8111-111111111111
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>two-bus / B</td>
+          <td>
+            <button
+              type="button"
+              id="open-b"
+              aria-label="查看运行详情 22222222-2222-4222-8222-222222222222"
+              aria-expanded="false"
+            >
+              22222222-2222-4222-8222-222222222222
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="detail"></div>
+
+    <script>
+      const RUNS = {
+        A: {
+          key: 'A',
+          runId: '11111111-1111-4111-8111-111111111111',
+          caseId: 'three-bus-20kv-v1',
+          loads: [
+            { busId: 'BUS-A', pMw: 1, qMvar: 0.3 },
+            { busId: 'BUS-B', pMw: 1, qMvar: 0.3 },
+          ],
+          createdAt: '2026-12-23T10:00:00Z',
+          status: 'SUCCESS',
+        },
+        B: {
+          key: 'B',
+          runId: '22222222-2222-4222-8222-222222222222',
+          caseId: 'two-bus-20kv-v1',
+          loadFactor: 1.5,
+          createdAt: '2026-12-23T10:05:00Z',
+          status: 'SUCCESS',
+        },
+      };
+      // A 迟到、B 先到：broken 模式下 B 先显示，随后整个详情被 A 覆盖。
+      const LATENCY = { A: 500, B: 120 };
+      const STATUS_TEXT = { SUCCESS: '成功' };
+      const mode = new URLSearchParams(location.search).get('mode') === 'guarded' ? 'guarded' : 'broken';
+
+      let selected;
+      let detail;
+      let loading = false;
+      let detailError;
+      let pending = 0;
+      let started = false;
+      let detailRequest;
+
+      function syncState() {
+        document.documentElement.dataset.state = !started ? 'idle' : pending === 0 ? 'settled' : 'pending';
+      }
+
+      // 模拟详情接口；guarded 模式支持 AbortSignal。
+      function fetchDetail(item, signal) {
+        pending += 1;
+        started = true;
+        syncState();
+        return new Promise((resolve, reject) => {
+          const finish = () => {
+            pending -= 1;
+            syncState();
+          };
+          const timer = setTimeout(() => {
+            finish();
+            resolve(item);
+          }, LATENCY[item.key]);
+          signal?.addEventListener(
+            'abort',
+            () => {
+              clearTimeout(timer);
+              finish();
+              reject(new DOMException('Aborted', 'AbortError'));
+            },
+            { once: true },
+          );
+        });
+      }
+
+      function closeDetail() {
+        if (mode === 'guarded') detailRequest?.abort();
+        selected = undefined;
+        detail = undefined;
+        detailError = undefined;
+        loading = false;
+      }
+
+      async function openDetail(item) {
+        closeDetail();
+        const controller = new AbortController();
+        if (mode === 'guarded') detailRequest = controller;
+        selected = item;
+        detail = undefined;
+        detailError = undefined;
+        loading = true;
+        render();
+        const signal = mode === 'guarded' ? controller.signal : undefined;
+        try {
+          const response = await fetchDetail(item, signal);
+          // guarded 对照实现：迟到的响应在写状态前被守卫丢弃；broken 故意没有这一行。
+          if (mode === 'guarded' && controller.signal.aborted) return;
+          detail = response;
+        } catch {
+          if (mode === 'guarded' && controller.signal.aborted) return;
+          detailError = 'failed';
+        }
+        loading = false;
+        render();
+      }
+
+      function render() {
+        const host = document.getElementById('detail');
+        host.innerHTML = '';
+        for (const [key, run] of Object.entries(RUNS)) {
+          document
+            .getElementById(key === 'A' ? 'open-a' : 'open-b')
+            .setAttribute('aria-expanded', String(selected?.runId === run.runId));
+        }
+        if (!selected) return;
+
+        const section = document.createElement('section');
+        section.setAttribute('aria-label', '运行详情');
+        section.setAttribute('tabindex', '-1');
+        section.className = 'history-detail';
+        section.innerHTML = '<div class="history-actions"><h2>运行详情</h2><button type="button">关闭详情</button></div>';
+        section.querySelector('button').addEventListener('click', () => {
+          closeDetail();
+          render();
+        });
+
+        const live = document.createElement('div');
+        live.setAttribute('aria-live', 'polite');
+        if (loading) {
+          const p = document.createElement('p');
+          p.textContent = '正在加载运行详情';
+          live.append(p);
+        } else if (detailError) {
+          const p = document.createElement('p');
+          p.textContent = '读取历史记录失败，请重试。';
+          live.append(p);
+        } else if (detail) {
+          const dl = document.createElement('dl');
+          const add = (label, value) => {
+            const dt = document.createElement('dt');
+            dt.textContent = label;
+            const dd = document.createElement('dd');
+            dd.textContent = value;
+            dl.append(dt, dd);
+          };
+          add('运行编号', detail.runId);
+          add('算例', detail.caseId);
+          if (detail.loads) {
+            for (const load of detail.loads) {
+              add(load.busId, `P = ${load.pMw} MW，Q = ${load.qMvar} Mvar`);
+            }
+          } else {
+            add('负载倍率', String(detail.loadFactor));
+          }
+          add('受理时间（UTC）', detail.createdAt.replace('T', ' ').slice(0, -1));
+          add('状态', STATUS_TEXT[detail.status]);
+          live.append(dl);
+        }
+        section.append(live);
+        host.append(section);
+      }
+
+      document.getElementById('open-a').addEventListener('click', () => void openDetail(RUNS.A));
+      document.getElementById('open-b').addEventListener('click', () => void openDetail(RUNS.B));
+      syncState();
+    </script>
+  </body>
+</html>

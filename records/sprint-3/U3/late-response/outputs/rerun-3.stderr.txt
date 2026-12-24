@@ -1,0 +1,2 @@
+TEST FAILURE: Error: out-of-order slot 1 remained 时序未验证 after 3 attempts
+    at file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:1651:13

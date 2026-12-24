@@ -1,0 +1,5 @@
+TEST FAILURE: TypeError: response.status is not a function
+    at coreGet (file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:106:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectRecords (file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:496:17)
+    at async file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:1541:3

@@ -1,0 +1,20 @@
+{
+  "stage": "requirements",
+  "workspace": "/Users/nostalgia/Documents/ChatGPT/软测 2/SE-Testing-Lab-u3-70",
+  "tests": "app/script/test/ui/simulation-history-late-response.mjs",
+  "command": [
+    "/usr/bin/env",
+    "U3_CONSOLE_URL=http://127.0.0.1:28400",
+    "ACCOUNTS_FILE=/private/tmp/sconnect-u3.l6X7xkip/accounts.json",
+    "U3_EVIDENCE_DIR=/Users/nostalgia/Documents/ChatGPT/软测 2/SE-Testing-Lab-u3-70/records/sprint-3/U3/late-response",
+    "PLAYWRIGHT_PACKAGE=/private/tmp/u3-70-tools/node_modules/playwright-core",
+    "PLAYWRIGHT_EXECUTABLE=/private/tmp/softtest-u1-playwright-browsers/chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "node",
+    "app/script/test/ui/simulation-history-late-response.mjs"
+  ],
+  "timeout": 240,
+  "retries": 0,
+  "runs": 0,
+  "evidence": "/Users/nostalgia/Documents/ChatGPT/软测 2/SE-Testing-Lab-u3-70/records/sprint-3/U3/late-response",
+  "deliveries": {}
+}

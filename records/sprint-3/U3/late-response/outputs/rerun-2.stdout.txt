@@ -1,0 +1,2 @@
+SETUP A=ff0aa82f-be26-4680-8575-c7d5189ace11 (two-bus-20kv-v1, loadFactor=1.5) B=5185d20a-b085-414b-9744-45b17ba975c3 (three-bus-20kv-v1, loads=[{"busId":"BUS-A","pMw":0,"qMvar":0},{"busId":"BUS-B","pMw":2,"qMvar":0.6}]) totalPage1=20
+ROUND normal-1 FAIL classification=正常对照 finalRunId=5185d20a-b085-414b-9744-45b17ba975c3 aCompletedBeforeB=true requests(A=0,B=0) stableMs=525.7 failedChecks=["N2:正常对照：B 详情 200 完成渲染与浏览器完成事件","F5.8a:每轮 A/B 详情请求各恰好 1 次（总 2 次）"]

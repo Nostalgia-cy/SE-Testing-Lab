@@ -1,0 +1,8 @@
+$ bash script/check/naming.sh   # cwd: app
+Checking forbidden names in deliverable/ and script/ ...
+No forbidden names found.
+[exit 0]
+
+$ bash script/check/scripts.sh   # cwd: app
+Script pairs are consistent.
+[exit 0]

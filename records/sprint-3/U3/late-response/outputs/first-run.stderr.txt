@@ -1,0 +1,3 @@
+TEST FAILURE: page.waitForResponse: Timeout 20000ms exceeded while waiting for event "response"
+    at selectRecords (/Users/nostalgia/Documents/ChatGPT/软测 2/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:470:36)
+    at async file:///Users/nostalgia/Documents/ChatGPT/%E8%BD%AF%E6%B5%8B%202/SE-Testing-Lab-u3-70/app/script/test/ui/simulation-history-late-response.mjs:1508:3
