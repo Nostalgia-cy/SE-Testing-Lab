@@ -1,0 +1,8 @@
+python : ha01 provision failed: GET /api/tenant/ec9911e0-fee0-11f1-ace9-cdaa9dbce33c
+/users: HTTP 403
+At line:1 char:647
++ ... 026-local'; python -B deploy/ha01/deploy_ha01.py provision *> "$ev/pr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ha01 provision ...users: HTTP 403:Stri
+   ng) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError

@@ -1,0 +1,106 @@
+{
+  "taskId": "E3-HA01-20261223",
+  "issue": "#67",
+  "baseCommit": "77d23d4",
+  "businessCandidate": "8d740a1",
+  "parent": {
+    "sessionId": "session-aeade5c6-6e20-42b3-b1f9-612acd2d1794",
+    "parentSessionId": null,
+    "rolePreset": "project-manager",
+    "label": "HA-01 双副本故障切换验收",
+    "createdAt": "2026-12-23T18:19:26.529000+08:00",
+    "model": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash"
+    },
+    "turns": 1,
+    "steps": 231,
+    "llmMs": 1014516,
+    "toolMs": 21375211,
+    "decodeTokens": 151535
+  },
+  "children": [
+    {
+      "sessionId": "1bfa2882-4a7e-4f3e-bac3-70acaaaddff7",
+      "parentSessionId": "session-aeade5c6-6e20-42b3-b1f9-612acd2d1794",
+      "rolePreset": "requirements-analyst",
+      "label": "HA-01 需求与测试契约",
+      "createdAt": "2026-12-23T19:47:44.227000+08:00",
+      "model": {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "turns": 1,
+      "steps": 25,
+      "llmMs": 246114,
+      "toolMs": 1212909,
+      "decodeTokens": 48314,
+      "settledMs": 1293433
+    },
+    {
+      "sessionId": "b1574d30-a95e-411b-897f-c101a2b0b6c7",
+      "parentSessionId": "session-aeade5c6-6e20-42b3-b1f9-612acd2d1794",
+      "rolePreset": "test-engineer",
+      "label": "HA-01 红测试编写",
+      "createdAt": "2026-12-23T20:54:39.733000+08:00",
+      "model": {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "turns": 1,
+      "steps": 21,
+      "llmMs": 388290,
+      "toolMs": 1103209,
+      "decodeTokens": 79228,
+      "settledMs": 1326514
+    },
+    {
+      "sessionId": "d5658c3c-9202-40ce-987e-554b80ec616e",
+      "parentSessionId": "session-aeade5c6-6e20-42b3-b1f9-612acd2d1794",
+      "rolePreset": "developer",
+      "label": "HA-01 实现",
+      "createdAt": "2026-12-23T20:55:27.024000+08:00",
+      "model": {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "reasoningEffort": "high"
+      },
+      "turns": 2,
+      "steps": 50,
+      "llmMs": 529017,
+      "toolMs": 1351069,
+      "decodeTokens": 112338,
+      "settledMs": 1930991
+    }
+  ],
+  "teamTasks": [
+    {
+      "id": "task-1",
+      "subject": "HA-01 需求与测试契约",
+      "status": "completed",
+      "ownerId": "1bfa2882-4a7e-4f3e-bac3-70acaaaddff7",
+      "ownerName": "requirements"
+    },
+    {
+      "id": "task-2",
+      "subject": "HA-01 红测试（冻结）",
+      "status": "completed",
+      "ownerId": "b1574d30-a95e-411b-897f-c101a2b0b6c7",
+      "ownerName": "tester"
+    },
+    {
+      "id": "task-3",
+      "subject": "HA-01 实现（deploy/ha01）",
+      "status": "completed",
+      "ownerId": "d5658c3c-9202-40ce-987e-554b80ec616e",
+      "ownerName": "developer"
+    }
+  ],
+  "humanInterventions": [
+    "DSH 启动阶段因 Windows 3067-3166 端口保留改用 13080 端口。",
+    "执行期间人工审批安全命令（Docker/Python/runner），未代写被评价的 HA-01 业务或测试实现。",
+    "提交 PR 前将 PowerShell 重定向产生的 17 个非 UTF-8 .txt 日志统一转为 UTF-8（LF）以通过 check_evidence.py 扫描，并重算 SHA256SUMS.git.txt。"
+  ]
+}

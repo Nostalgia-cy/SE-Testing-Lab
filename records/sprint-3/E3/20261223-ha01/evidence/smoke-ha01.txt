@@ -1,0 +1,4 @@
+login 200
+two-bus-20kv-v1 503 False None {'error': {'code': 'SIMULATION_UNAVAILABLE', 'message': '������񲻿���'}}
+three-bus-20kv-v1 503 False None {'error': {'code': 'SIMULATION_UNAVAILABLE', 'message': '������񲻿���'}}
+history 200 2 ['SIMULATION_UNAVAILABLE', 'SIMULATION_UNAVAILABLE']

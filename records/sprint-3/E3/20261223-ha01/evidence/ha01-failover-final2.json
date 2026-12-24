@@ -1,0 +1,1724 @@
+{
+  "schema": "ha01-failover/v1",
+  "task": "E3-HA01-20261223",
+  "issue": 67,
+  "label": "final2",
+  "baseline": {
+    "archive": "77d23d4",
+    "businessCandidate": "8d740a1",
+    "worktreeHead": "77d23d4bf939ea5a111ca667f55b61673a2d4786"
+  },
+  "startedAt": "2026-12-23T15:49:12.072Z",
+  "finishedAt": "2026-12-23T16:01:58.765Z",
+  "environment": {
+    "coreUrl": "http://127.0.0.1:28282",
+    "coreContainer": "ha01-core-1",
+    "coreContainerIp": "172.21.0.7",
+    "proxyContainer": "ha01-proxy-1",
+    "simulation": {
+      "simulation-1": {
+        "container": "ha01-simulation-1-1",
+        "image": "se-testing-lab/simulation:sprint3-e8eed90"
+      },
+      "simulation-2": {
+        "container": "ha01-simulation-2-1",
+        "image": "se-testing-lab/simulation:sprint3-e8eed90"
+      }
+    },
+    "thresholds": {
+      "normal_min_requests": 8,
+      "normal_success_rate": 1.0,
+      "normal_min_success_per_replica": 2,
+      "fault_min_success_rate": 0.9,
+      "fault_max_unavailable_sec": 3.0,
+      "fault_max_first_failure_sec": 3.0,
+      "recovery_success_rate": 1.0,
+      "recovery_min_recovered_success": 2,
+      "recovery_max_sec_to_first_success": 15.0,
+      "recovery_max_sec_to_rejoin": 20.0
+    },
+    "dockerServerVersion": "29.10.1",
+    "host": {
+      "platform": "Windows-11-10.0.26100-SP0",
+      "python": "3.13.5",
+      "cpuCount": 20
+    }
+  },
+  "provisioning": {
+    "setupState": "READY",
+    "loginRole": "SIMULATION_ENGINEER",
+    "loginAuthority": "SIMULATION_ENGINEER"
+  },
+  "isolation": {
+    "before": {
+      "deploy": {
+        "containers": [
+          {
+            "id": "07175a46fb1207d16d51418adb6c3f5493fbf6211dc4b12929307af6d80ab732",
+            "status": "exited",
+            "startedAt": "2026-12-22T15:16:31.065447902Z",
+            "name": "deploy-core-1"
+          },
+          {
+            "id": "20d12a15d1ecef7ec9dade5d809628717c8322c7160fc23d9460e8c1b07dc6d1",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:16:23.814812183Z",
+            "name": "deploy-simulation-1"
+          },
+          {
+            "id": "7158cbdf3d7d0cc1d85fa30043be3d3a65e26f4700ea5d3695f6208f6e034abb",
+            "status": "exited",
+            "startedAt": "2026-12-17T04:14:11.289439294Z",
+            "name": "qingzhou-runtime-qa"
+          },
+          {
+            "id": "ba6c02e9e1b4d0dfa85e89e396dfc5b24307e301c6c724f7366d0c6afae8f8d1",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:09:17.657137785Z",
+            "name": "deploy-console-1"
+          }
+        ],
+        "volumes": [
+          "deploy_console-modules",
+          "deploy_maven-cache",
+          "deploy_pnpm-cache"
+        ],
+        "networks": [
+          "deploy_default"
+        ]
+      },
+      "sconnect": {
+        "containers": [
+          {
+            "id": "0e14dc3366704225f79afc5a956d4d569174f63056650178d4c6ea0db5295938",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.503250619Z",
+            "name": "sconnect-kafka-2-1"
+          },
+          {
+            "id": "633d518c64dbf9b7870bb0b02ff11a02a647679a46bc7c5ebfedb8aff2e4dca4",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.076654027Z",
+            "name": "sconnect-cassandra-1"
+          },
+          {
+            "id": "80ba23b281bd9300e698868c09d7ad5d8339fbe727efe0a8b6b2b65244c03b32",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.735174032Z",
+            "name": "sconnect-mailpit-1"
+          },
+          {
+            "id": "82df64e9e5f82f937024f90a90f52b07edac12dcddc9d77664d30ef1c2cdf681",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:32.220553018Z",
+            "name": "sconnect-postgres-1"
+          },
+          {
+            "id": "91016c5a8344ae7a947751645c60fcb58c85bb05f22a200b89a9239f45607efa",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:32.572932437Z",
+            "name": "sconnect-kafka-3-1"
+          },
+          {
+            "id": "a3666d8d4ed734c036c11c53d4aa06b69d649d45461df16b89a7e4640fcc84a3",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.966170975Z",
+            "name": "sconnect-redis-1"
+          },
+          {
+            "id": "b9305d7be962336af5a22f45ae1105fa06abf850ad455f5824aeb8892b470929",
+            "status": "exited",
+            "startedAt": "2026-12-13T10:17:04.442273831Z",
+            "name": "sconnect-cassandra-init-1"
+          },
+          {
+            "id": "e15ba84218a1c93fa656d0db195d3bdb5aa35cad57062d02666d5ea8dc1a3962",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.291650816Z",
+            "name": "sconnect-kafka-1-1"
+          },
+          {
+            "id": "e60353a59e8c0e00070fa9ccba9f97c9642320b0890416b782b24e06f4ee40a3",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:30.864729342Z",
+            "name": "sconnect-zookeeper-1"
+          }
+        ],
+        "volumes": [
+          "sconnect_cassandradata",
+          "sconnect_kafkadata1",
+          "sconnect_kafkadata2",
+          "sconnect_kafkadata3",
+          "sconnect_pgdata",
+          "sconnect_zookeeperdata"
+        ],
+        "networks": [
+          "sconnect_net"
+        ]
+      },
+      "sconnect_dev": {
+        "containers": [],
+        "volumes": [],
+        "networks": []
+      },
+      "sconnect-stack": {
+        "containers": [],
+        "volumes": [],
+        "networks": []
+      }
+    },
+    "after": {
+      "deploy": {
+        "containers": [
+          {
+            "id": "07175a46fb1207d16d51418adb6c3f5493fbf6211dc4b12929307af6d80ab732",
+            "status": "exited",
+            "startedAt": "2026-12-22T15:16:31.065447902Z",
+            "name": "deploy-core-1"
+          },
+          {
+            "id": "20d12a15d1ecef7ec9dade5d809628717c8322c7160fc23d9460e8c1b07dc6d1",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:16:23.814812183Z",
+            "name": "deploy-simulation-1"
+          },
+          {
+            "id": "7158cbdf3d7d0cc1d85fa30043be3d3a65e26f4700ea5d3695f6208f6e034abb",
+            "status": "exited",
+            "startedAt": "2026-12-17T04:14:11.289439294Z",
+            "name": "qingzhou-runtime-qa"
+          },
+          {
+            "id": "ba6c02e9e1b4d0dfa85e89e396dfc5b24307e301c6c724f7366d0c6afae8f8d1",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:09:17.657137785Z",
+            "name": "deploy-console-1"
+          }
+        ],
+        "volumes": [
+          "deploy_console-modules",
+          "deploy_maven-cache",
+          "deploy_pnpm-cache"
+        ],
+        "networks": [
+          "deploy_default"
+        ]
+      },
+      "sconnect": {
+        "containers": [
+          {
+            "id": "0e14dc3366704225f79afc5a956d4d569174f63056650178d4c6ea0db5295938",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.503250619Z",
+            "name": "sconnect-kafka-2-1"
+          },
+          {
+            "id": "633d518c64dbf9b7870bb0b02ff11a02a647679a46bc7c5ebfedb8aff2e4dca4",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.076654027Z",
+            "name": "sconnect-cassandra-1"
+          },
+          {
+            "id": "80ba23b281bd9300e698868c09d7ad5d8339fbe727efe0a8b6b2b65244c03b32",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.735174032Z",
+            "name": "sconnect-mailpit-1"
+          },
+          {
+            "id": "82df64e9e5f82f937024f90a90f52b07edac12dcddc9d77664d30ef1c2cdf681",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:32.220553018Z",
+            "name": "sconnect-postgres-1"
+          },
+          {
+            "id": "91016c5a8344ae7a947751645c60fcb58c85bb05f22a200b89a9239f45607efa",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:32.572932437Z",
+            "name": "sconnect-kafka-3-1"
+          },
+          {
+            "id": "a3666d8d4ed734c036c11c53d4aa06b69d649d45461df16b89a7e4640fcc84a3",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.966170975Z",
+            "name": "sconnect-redis-1"
+          },
+          {
+            "id": "b9305d7be962336af5a22f45ae1105fa06abf850ad455f5824aeb8892b470929",
+            "status": "exited",
+            "startedAt": "2026-12-13T10:17:04.442273831Z",
+            "name": "sconnect-cassandra-init-1"
+          },
+          {
+            "id": "e15ba84218a1c93fa656d0db195d3bdb5aa35cad57062d02666d5ea8dc1a3962",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:31.291650816Z",
+            "name": "sconnect-kafka-1-1"
+          },
+          {
+            "id": "e60353a59e8c0e00070fa9ccba9f97c9642320b0890416b782b24e06f4ee40a3",
+            "status": "exited",
+            "startedAt": "2026-12-22T05:01:30.864729342Z",
+            "name": "sconnect-zookeeper-1"
+          }
+        ],
+        "volumes": [
+          "sconnect_cassandradata",
+          "sconnect_kafkadata1",
+          "sconnect_kafkadata2",
+          "sconnect_kafkadata3",
+          "sconnect_pgdata",
+          "sconnect_zookeeperdata"
+        ],
+        "networks": [
+          "sconnect_net"
+        ]
+      },
+      "sconnect_dev": {
+        "containers": [],
+        "volumes": [],
+        "networks": []
+      },
+      "sconnect-stack": {
+        "containers": [],
+        "volumes": [],
+        "networks": []
+      }
+    },
+    "unchanged": true
+  },
+  "scenarios": [
+    {
+      "name": "stop-simulation-1",
+      "target": "simulation-1",
+      "survivor": "simulation-2",
+      "faultCommand": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml stop simulation-1",
+      "windows": {
+        "normal": {
+          "requests": 8,
+          "success": 8,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.0,
+          "endedAtT": 2.674,
+          "startedAt": "2026-12-23T15:53:19.172Z",
+          "endedAt": "2026-12-23T15:53:22.369Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-1": 4,
+            "simulation-2": 4
+          },
+          "probes": [
+            {
+              "t": 0.0,
+              "ts": "2026-12-23T15:53:19.173Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.7
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 266.6,
+              "runId": "ce86736e-0e41-44c2-b0d4-e751a2c746b4",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 0.483,
+              "ts": "2026-12-23T15:53:19.656Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.05
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.0,
+                    "qMvar": 0.25
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 181.8,
+              "runId": "6250397a-b16b-4216-a15f-7d0128b7a124",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 0.866,
+              "ts": "2026-12-23T15:53:20.038Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.9
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 156.5,
+              "runId": "dcb8ee6c-10c3-4253-8192-3d5429b90e95",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 1.223,
+              "ts": "2026-12-23T15:53:20.395Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.6,
+                    "qMvar": 0.07
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.2,
+                    "qMvar": 0.27
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 167.6,
+              "runId": "28115072-78da-4076-baa2-7b65eabc7b9a",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 1.591,
+              "ts": "2026-12-23T15:53:20.763Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.1
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 164.3,
+              "runId": "960ab4ef-857b-4b8a-9565-dff88178dc4c",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 1.956,
+              "ts": "2026-12-23T15:53:21.128Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.8,
+                    "qMvar": 0.09
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.4,
+                    "qMvar": 0.29
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 164.9,
+              "runId": "b2304d23-25d6-4d6d-b287-7a1c1ee612ad",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 2.321,
+              "ts": "2026-12-23T15:53:21.493Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.3
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 153.1,
+              "runId": "734d15cc-001e-4f68-b5a0-829d3f49f64e",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 2.674,
+              "ts": "2026-12-23T15:53:21.847Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.0,
+                    "qMvar": 0.11
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.6,
+                    "qMvar": 0.31
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 221.1,
+              "runId": "98df91f2-20c8-42c9-822c-062f6e5486a9",
+              "replica": "simulation-2",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 8,
+            "historyRows": 8,
+            "matched": 8,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 8,
+            "ok": true
+          }
+        },
+        "fault": {
+          "requests": 12,
+          "success": 12,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.0,
+          "endedAtT": 11.279,
+          "startedAt": "2026-12-23T15:54:16.969Z",
+          "endedAt": "2026-12-23T15:54:28.716Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-2": 12
+          },
+          "probes": [
+            {
+              "t": 0.0,
+              "ts": "2026-12-23T15:54:16.969Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.6429
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 4155.6,
+              "runId": "294d1f69-114e-482f-8eae-3ba4f2cbcc40",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 4.656,
+              "ts": "2026-12-23T15:54:21.625Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.05
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.0,
+                    "qMvar": 0.25
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 182.1,
+              "runId": "d1b2870a-678f-45c4-94dc-5ced57edf811",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 5.339,
+              "ts": "2026-12-23T15:54:22.308Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.7857
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 158.5,
+              "runId": "b6f6ed2e-3f9c-406a-b64a-8640324ce0ef",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 5.998,
+              "ts": "2026-12-23T15:54:22.967Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.6,
+                    "qMvar": 0.07
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.2,
+                    "qMvar": 0.27
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 135.5,
+              "runId": "3eb0aafb-3f1b-4368-ac8e-e8fe72e70a54",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 6.634,
+              "ts": "2026-12-23T15:54:23.603Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.9286
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 155.7,
+              "runId": "be3bad05-0504-4511-bb4e-dbb8e7bbb6cf",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 7.29,
+              "ts": "2026-12-23T15:54:24.259Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.8,
+                    "qMvar": 0.09
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.4,
+                    "qMvar": 0.29
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 179.6,
+              "runId": "580d3b22-d231-4d7e-abfe-c8020e11f98d",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 7.97,
+              "ts": "2026-12-23T15:54:24.939Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.0714
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 156.2,
+              "runId": "a6f4cf17-6e17-44df-9dfb-b2d31dbeb7a4",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 8.627,
+              "ts": "2026-12-23T15:54:25.596Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.0,
+                    "qMvar": 0.11
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.6,
+                    "qMvar": 0.31
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 187.4,
+              "runId": "e11d1e0d-e432-43e7-bd28-ebd184918a3a",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 9.314,
+              "ts": "2026-12-23T15:54:26.283Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.2143
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 159.8,
+              "runId": "15489e77-a574-41fa-bf44-b34737fe4666",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 9.974,
+              "ts": "2026-12-23T15:54:26.943Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.2,
+                    "qMvar": 0.13
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.8,
+                    "qMvar": 0.33
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 150.8,
+              "runId": "96c61b51-ddce-4b1b-9041-5ce18270061c",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 10.626,
+              "ts": "2026-12-23T15:54:27.595Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.3571
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 152.6,
+              "runId": "ef04d92a-40d3-457d-8f07-7cd60622fcf8",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 11.279,
+              "ts": "2026-12-23T15:54:28.248Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.4,
+                    "qMvar": 0.15
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 2.0,
+                    "qMvar": 0.35
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 167.4,
+              "runId": "f5aa7f3b-e73d-418c-97fb-538c1f17e982",
+              "replica": "simulation-2",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 12,
+            "historyRows": 12,
+            "matched": 12,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 12,
+            "ok": true
+          },
+          "stopCmdUtc": "2026-12-23T15:53:24.774Z",
+          "stopCmd": {
+            "command": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml stop simulation-1",
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "Container ha01-simulation-1-1 Stopping \n Container ha01-simulation-1-1 Stopped",
+            "stopCmdUtc": "2026-12-23T15:53:24.774Z"
+          }
+        },
+        "recovery": {
+          "requests": 6,
+          "success": 6,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.001,
+          "endedAtT": 4.354,
+          "startedAt": "2026-12-23T15:56:58.189Z",
+          "endedAt": "2026-12-23T15:57:31.174Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-1": 3,
+            "simulation-2": 3
+          },
+          "probes": [
+            {
+              "t": 0.001,
+              "ts": "2026-12-23T15:56:58.190Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.5005
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 153.1,
+              "runId": "8fc13bd2-e317-4171-976d-91f79b7659fb",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 0.655,
+              "ts": "2026-12-23T15:56:58.844Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.1
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.8,
+                    "qMvar": 0.2
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 164.4,
+              "runId": "811181cd-01a0-4fc3-aaf2-f4e8d99a777b",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 1.32,
+              "ts": "2026-12-23T15:56:59.509Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.501
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 155.5,
+              "runId": "3cb5e2fd-f14e-4a7f-80a6-1bfe458a80a1",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 3.021,
+              "ts": "2026-12-23T15:57:01.210Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.41,
+                    "qMvar": 0.101
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.81,
+                    "qMvar": 0.201
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 166.8,
+              "runId": "b08c527f-5bd1-441e-81b7-45e924493346",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 3.688,
+              "ts": "2026-12-23T15:57:01.877Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.5015
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 164.9,
+              "runId": "d79fe82f-2a20-4813-bec2-f738bd892e74",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 4.354,
+              "ts": "2026-12-23T15:57:02.543Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.42,
+                    "qMvar": 0.102
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.82,
+                    "qMvar": 0.202
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 145.1,
+              "runId": "d901e8f7-9b1c-4659-a86b-4e6fa906a05e",
+              "replica": "simulation-2",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 6,
+            "historyRows": 6,
+            "matched": 6,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 6,
+            "ok": true
+          },
+          "startCmdUtc": "2026-12-23T15:54:34.475Z",
+          "startCmd": {
+            "command": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml start simulation-1",
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "Container ha01-simulation-1-1 Starting \n Container ha01-simulation-1-1 Started",
+            "startCmdUtc": "2026-12-23T15:54:34.475Z",
+            "startCompletedUtc": "2026-12-23T15:55:34.028Z",
+            "startCommandSec": 59.553,
+            "containerStartedAtUtc": "2026-12-23T15:55:33.837185922Z"
+          },
+          "containerStartedAtUtc": "2026-12-23T15:55:33.837185922Z",
+          "secToFirstSuccess": 84.353,
+          "secToRejoin": 85.672,
+          "secToFirstSuccessFromStartCmd": 143.715,
+          "secToRejoinFromStartCmd": 145.034,
+          "recoveryTimedOut": false
+        }
+      },
+      "recovery": {
+        "secToFirstSuccess": 84.353,
+        "secToRejoin": 85.672
+      },
+      "collectionErrors": [],
+      "isolationUnchanged": true,
+      "failures": [
+        {
+          "code": "RECOVERY_FIRST_SUCCESS",
+          "message": "time to first success after restart above threshold"
+        },
+        {
+          "code": "RECOVERY_REJOIN",
+          "message": "time to rejoin after restart above threshold"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "name": "stop-simulation-2",
+      "target": "simulation-2",
+      "survivor": "simulation-1",
+      "faultCommand": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml stop simulation-2",
+      "windows": {
+        "normal": {
+          "requests": 8,
+          "success": 8,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.0,
+          "endedAtT": 2.477,
+          "startedAt": "2026-12-23T15:57:33.569Z",
+          "endedAt": "2026-12-23T15:57:36.500Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-1": 4,
+            "simulation-2": 4
+          },
+          "probes": [
+            {
+              "t": 0.0,
+              "ts": "2026-12-23T15:57:33.569Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.7
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 145.7,
+              "runId": "10a36511-0901-49ef-b27c-0b103b9731d7",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 0.346,
+              "ts": "2026-12-23T15:57:33.915Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.05
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.0,
+                    "qMvar": 0.25
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 138.2,
+              "runId": "d6c2692a-a505-4e47-a60a-106ce382697f",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 0.684,
+              "ts": "2026-12-23T15:57:34.254Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.9
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 140.9,
+              "runId": "43150e60-43ee-4f43-9413-6545f838888c",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 1.026,
+              "ts": "2026-12-23T15:57:34.595Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.6,
+                    "qMvar": 0.07
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.2,
+                    "qMvar": 0.27
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 171.5,
+              "runId": "b5e1d0d6-5110-4c18-9230-052005711478",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 1.398,
+              "ts": "2026-12-23T15:57:34.967Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.1
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 166.3,
+              "runId": "d5a1e368-94f6-49c7-b9ac-1d1415b52ed7",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 1.764,
+              "ts": "2026-12-23T15:57:35.334Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.8,
+                    "qMvar": 0.09
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.4,
+                    "qMvar": 0.29
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 154.9,
+              "runId": "eb22b39f-d004-42eb-9365-02b7ada5be51",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 2.12,
+              "ts": "2026-12-23T15:57:35.689Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.3
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 156.2,
+              "runId": "be392c59-398d-4d9d-81ba-e763c409fc04",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 2.477,
+              "ts": "2026-12-23T15:57:36.046Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.0,
+                    "qMvar": 0.11
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.6,
+                    "qMvar": 0.31
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 153.8,
+              "runId": "189897f1-0a06-4ba5-941a-65b3d47e2234",
+              "replica": "simulation-2",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 8,
+            "historyRows": 8,
+            "matched": 8,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 8,
+            "ok": true
+          }
+        },
+        "fault": {
+          "requests": 12,
+          "success": 12,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.0,
+          "endedAtT": 11.208,
+          "startedAt": "2026-12-23T15:59:18.486Z",
+          "endedAt": "2026-12-23T15:59:30.186Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-1": 12
+          },
+          "probes": [
+            {
+              "t": 0.0,
+              "ts": "2026-12-23T15:59:18.486Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.6429
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 130.9,
+              "runId": "826834ef-099f-41a1-9d57-cee8260f1895",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 0.631,
+              "ts": "2026-12-23T15:59:19.117Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.05
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.0,
+                    "qMvar": 0.25
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 4138.8,
+              "runId": "3db42b11-af29-4b12-8b16-0044f51b2481",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 5.27,
+              "ts": "2026-12-23T15:59:23.756Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.7857
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 181.3,
+              "runId": "ead76cd8-b8bf-4362-a8b8-79d207895166",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 5.952,
+              "ts": "2026-12-23T15:59:24.438Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.6,
+                    "qMvar": 0.07
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.2,
+                    "qMvar": 0.27
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 164.5,
+              "runId": "ae737c75-e03d-4605-b929-0753acf502d2",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 6.617,
+              "ts": "2026-12-23T15:59:25.103Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.9286
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 148.5,
+              "runId": "56cacd8f-fc9b-4eb9-903b-d109bb385977",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 7.266,
+              "ts": "2026-12-23T15:59:25.752Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.8,
+                    "qMvar": 0.09
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.4,
+                    "qMvar": 0.29
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 157.3,
+              "runId": "0e1ba687-6d32-4789-8b8b-3ba7d7a497e7",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 7.923,
+              "ts": "2026-12-23T15:59:26.410Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.0714
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 151.6,
+              "runId": "dfaa3f15-d23d-4ee3-a8b0-f461f5685a39",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 8.575,
+              "ts": "2026-12-23T15:59:27.061Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.0,
+                    "qMvar": 0.11
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.6,
+                    "qMvar": 0.31
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 168.0,
+              "runId": "9fcc8a3b-f6c4-42db-bf5c-35a268af0a52",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 9.244,
+              "ts": "2026-12-23T15:59:27.730Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.2143
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 154.9,
+              "runId": "4e14dbdc-40fb-42aa-ad28-d70e8e1f9da2",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 9.899,
+              "ts": "2026-12-23T15:59:28.385Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.2,
+                    "qMvar": 0.13
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 1.8,
+                    "qMvar": 0.33
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 159.5,
+              "runId": "3cbba53b-6d5c-4ebc-904b-6f9d2c2eab53",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 10.559,
+              "ts": "2026-12-23T15:59:29.045Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 1.3571
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 148.8,
+              "runId": "4586b509-47d3-478c-aa46-8828b792999a",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 11.208,
+              "ts": "2026-12-23T15:59:29.694Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 1.4,
+                    "qMvar": 0.15
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 2.0,
+                    "qMvar": 0.35
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 191.5,
+              "runId": "c31f6a5b-de74-4ae0-b147-c2a5a6b17704",
+              "replica": "simulation-1",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 12,
+            "historyRows": 12,
+            "matched": 12,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 12,
+            "ok": true
+          },
+          "stopCmdUtc": "2026-12-23T15:57:47.958Z",
+          "stopCmd": {
+            "command": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml stop simulation-2",
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "Container ha01-simulation-2-1 Stopping \n Container ha01-simulation-2-1 Stopped",
+            "stopCmdUtc": "2026-12-23T15:57:47.958Z"
+          }
+        },
+        "recovery": {
+          "requests": 6,
+          "success": 6,
+          "failures": 0,
+          "timeouts": 0,
+          "successRate": 1.0,
+          "startedAtT": 0.0,
+          "endedAtT": 4.248,
+          "startedAt": "2026-12-23T16:01:25.742Z",
+          "endedAt": "2026-12-23T16:01:31.968Z",
+          "maxContinuousUnavailableSec": 0.0,
+          "unavailableSpans": [],
+          "firstFailure": null,
+          "replicasServed": {
+            "simulation-2": 3,
+            "simulation-1": 3
+          },
+          "probes": [
+            {
+              "t": 0.0,
+              "ts": "2026-12-23T16:01:25.742Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.5005
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 180.6,
+              "runId": "383ee9bf-12fd-415a-853c-471c5f6a9437",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 0.681,
+              "ts": "2026-12-23T16:01:26.423Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.4,
+                    "qMvar": 0.1
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.8,
+                    "qMvar": 0.2
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 156.9,
+              "runId": "d0662115-7974-4239-b747-58218dc3deb2",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 1.339,
+              "ts": "2026-12-23T16:01:27.081Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.501
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 153.2,
+              "runId": "37171dfc-deb5-4a12-b720-e3bf91a370f2",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 2.934,
+              "ts": "2026-12-23T16:01:28.676Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.41,
+                    "qMvar": 0.101
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.81,
+                    "qMvar": 0.201
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 165.2,
+              "runId": "62919e80-fa49-4ef1-ae05-44a4317e8337",
+              "replica": "simulation-1",
+              "method": "POST"
+            },
+            {
+              "t": 3.6,
+              "ts": "2026-12-23T16:01:29.342Z",
+              "request": {
+                "caseId": "two-bus-20kv-v1",
+                "loadFactor": 0.5015
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 147.8,
+              "runId": "bf68f2bf-1a1b-493a-8c29-b8d7cc806c8a",
+              "replica": "simulation-2",
+              "method": "POST"
+            },
+            {
+              "t": 4.248,
+              "ts": "2026-12-23T16:01:29.990Z",
+              "request": {
+                "caseId": "three-bus-20kv-v1",
+                "loads": [
+                  {
+                    "busId": "BUS-A",
+                    "pMw": 0.42,
+                    "qMvar": 0.102
+                  },
+                  {
+                    "busId": "BUS-B",
+                    "pMw": 0.82,
+                    "qMvar": 0.202
+                  }
+                ]
+              },
+              "httpStatus": 200,
+              "errorCode": null,
+              "clientError": null,
+              "timedOut": false,
+              "latencyMs": 167.0,
+              "runId": "b0894f7c-cc2f-4428-af90-5dc80e4608d4",
+              "replica": "simulation-1",
+              "method": "POST"
+            }
+          ],
+          "history": {
+            "requests": 6,
+            "historyRows": 6,
+            "matched": 6,
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "mismatches": [],
+            "delta": 6,
+            "ok": true
+          },
+          "startCmdUtc": "2026-12-23T15:59:36.895Z",
+          "startCmd": {
+            "command": "docker compose -p ha01 -f deploy/ha01/compose.ha01.yml start simulation-2",
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "Container ha01-simulation-2-1 Starting \n Container ha01-simulation-2-1 Started",
+            "startCmdUtc": "2026-12-23T15:59:36.895Z",
+            "startCompletedUtc": "2026-12-23T16:01:05.793Z",
+            "startCommandSec": 88.898,
+            "containerStartedAtUtc": "2026-12-23T16:01:05.656343788Z"
+          },
+          "containerStartedAtUtc": "2026-12-23T16:01:05.656343788Z",
+          "secToFirstSuccess": 20.086,
+          "secToRejoin": 21.425,
+          "secToFirstSuccessFromStartCmd": 108.847,
+          "secToRejoinFromStartCmd": 110.186,
+          "recoveryTimedOut": false
+        }
+      },
+      "recovery": {
+        "secToFirstSuccess": 20.086,
+        "secToRejoin": 21.425
+      },
+      "collectionErrors": [],
+      "isolationUnchanged": true,
+      "failures": [
+        {
+          "code": "RECOVERY_FIRST_SUCCESS",
+          "message": "time to first success after restart above threshold"
+        },
+        {
+          "code": "RECOVERY_REJOIN",
+          "message": "time to rejoin after restart above threshold"
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "firstFailure": null,
+  "adjustments": [],
+  "singlePoints": [
+    "proxy: single instance; health routing and one retry only, no host port",
+    "core: single instance with one PostgreSQL/Redis dependency set",
+    "postgres/redis: single project-local instances without replicas",
+    "docker host: single machine; no cross-host failover"
+  ],
+  "passed": false,
+  "failures": [
+    {
+      "scenario": "stop-simulation-1",
+      "code": "RECOVERY_FIRST_SUCCESS",
+      "message": "time to first success after restart above threshold"
+    },
+    {
+      "scenario": "stop-simulation-1",
+      "code": "RECOVERY_REJOIN",
+      "message": "time to rejoin after restart above threshold"
+    },
+    {
+      "scenario": "stop-simulation-2",
+      "code": "RECOVERY_FIRST_SUCCESS",
+      "message": "time to first success after restart above threshold"
+    },
+    {
+      "scenario": "stop-simulation-2",
+      "code": "RECOVERY_REJOIN",
+      "message": "time to rejoin after restart above threshold"
+    }
+  ]
+}
