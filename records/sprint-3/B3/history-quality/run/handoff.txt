@@ -1,0 +1,1 @@
+B3-HQ-DSH-20261223 最终交接：requirements 冻结10样本+末次响应场景；tester 新增23例（含integrations A-E），发现计数24；red 16F+6E均为目标功能失败；developer 仅改 run_perf.py 与 README；tester 独立复跑24通过；runner green 24 OK（retries=0）；旧PERF数据保留、未校验项已标明；无阻塞，待人工复核。

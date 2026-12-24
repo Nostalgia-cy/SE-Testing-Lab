@@ -1,0 +1,634 @@
+test_integration_a_final_empty_first_page_contradicts_matching_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_a_final_empty_first_page_contradicts_matching_total) ... ERROR
+test_integration_b_valid_but_total_changed (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_b_valid_but_total_changed) ... ERROR
+test_integration_c_valid_and_unchanged_regression (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_c_valid_and_unchanged_regression) ... ERROR
+test_integration_d_initial_total_bool_aborts_without_report (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_d_initial_total_bool_aborts_without_report) ... FAIL
+test_integration_e_final_http_failure_keeps_reason_and_none_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_e_final_http_failure_keeps_reason_and_none_total) ... ERROR
+test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) ... 
+  test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='bool total + data 非数组') ... FAIL
+  test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='str total + data 非数组') ... FAIL
+  test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='首页空页 + expected 不同') ... FAIL
+  test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='首页行数超总数 + expected 不同') ... FAIL
+test_legacy_bad_json_is_parse_json_decode_error (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_bad_json_is_parse_json_decode_error) ... ok
+test_legacy_data_not_array_is_bad_data (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_data_not_array_is_bad_data) ... ok
+test_legacy_http_500_is_not_parsed (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_http_500_is_not_parsed) ... ok
+test_legacy_missing_total_elements_is_parse_key_error (history_quality.test_history_quality.HistoryValidationSampleTests.test_legacy_missing_total_elements_is_parse_key_error) ... ok
+test_non_first_page_rows_exceed_total_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_non_first_page_rows_exceed_total_rejected) ... ERROR
+test_sample_01_legal_empty_library (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_01_legal_empty_library) ... ok
+test_sample_02_legal_nonempty_first_page_with_partial_rows (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_02_legal_nonempty_first_page_with_partial_rows) ... ok
+test_sample_03_total_bool_true (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_03_total_bool_true) ... FAIL
+test_sample_04_total_string (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_04_total_string) ... FAIL
+test_sample_05_total_negative (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_05_total_negative) ... FAIL
+test_sample_06_total_float (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_06_total_float) ... FAIL
+test_sample_07_empty_first_page_with_positive_total (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_07_empty_first_page_with_positive_total) ... FAIL
+test_sample_08_rows_exceed_total_on_first_page (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_08_rows_exceed_total_on_first_page) ... FAIL
+test_sample_09_total_changed (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_09_total_changed) ... ok
+test_sample_10_beyond_last_empty_page_allowed (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_10_beyond_last_empty_page_allowed) ... ERROR
+test_total_bool_false_is_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_bool_false_is_rejected) ... FAIL
+test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) ... 
+  test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='float 3.0') ... FAIL
+  test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='null') ... FAIL
+  test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='object') ... FAIL
+  test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='array') ... FAIL
+test_measurements (test_measurements.PerformanceResponseTests.test_measurements) ... ok
+
+======================================================================
+ERROR: test_integration_a_final_empty_first_page_contradicts_matching_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_a_final_empty_first_page_contradicts_matching_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 373, in test_integration_a_final_empty_first_page_contradicts_matching_total
+    perf02["historyAfterValid"],
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'historyAfterValid'
+
+======================================================================
+ERROR: test_integration_b_valid_but_total_changed (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_b_valid_but_total_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 409, in test_integration_b_valid_but_total_changed
+    perf02["historyAfterValid"],
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'historyAfterValid'
+
+======================================================================
+ERROR: test_integration_c_valid_and_unchanged_regression (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_c_valid_and_unchanged_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 446, in test_integration_c_valid_and_unchanged_regression
+    perf02["historyAfterValid"],
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'historyAfterValid'
+
+======================================================================
+ERROR: test_integration_e_final_http_failure_keeps_reason_and_none_total (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_e_final_http_failure_keeps_reason_and_none_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 547, in test_integration_e_final_http_failure_keeps_reason_and_none_total
+    perf02["historyAfterValid"],
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'historyAfterValid'
+
+======================================================================
+ERROR: test_non_first_page_rows_exceed_total_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_non_first_page_rows_exceed_total_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 235, in test_non_first_page_rows_exceed_total_rejected
+    actual = run_perf.validate_history_response(
+        200, json.dumps(payload), 1, 2
+    )
+TypeError: validate_history_response() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_sample_10_beyond_last_empty_page_allowed (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_10_beyond_last_empty_page_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 158, in test_sample_10_beyond_last_empty_page_allowed
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #10（越末空页，page=2，首页判定不适用）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        page=2,
+        ^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 76, in _assert_validation
+    actual = run_perf.validate_history_response(
+        200, text, expected_total, page=page
+    )
+TypeError: validate_history_response() got an unexpected keyword argument 'page'
+
+======================================================================
+FAIL: test_integration_d_initial_total_bool_aborts_without_report (history_quality.test_history_quality.HistoryMainIntegrationTests.test_integration_d_initial_total_bool_aborts_without_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 503, in test_integration_d_initial_total_bool_aborts_without_report
+    self._invoke_main()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 343, in _invoke_main
+    return run_perf.main(), stdout.getvalue()
+           ~~~~~~~~~~~~~^^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/run_perf.py", line 312, in main
+    st1, txt1, _, _ = http_request(
+                      ~~~~~~~~~~~~^
+        f"{args.base_url}/api/simulation/history?page=0&pageSize={args.page_size}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        headers=auth_headers,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 306, in fake_http_request
+    raise AssertionError(
+        "http_request 被调用次数超过初始/末次两次，历史请求序列已耗尽"
+    )
+AssertionError: http_request 被调用次数超过初始/末次两次，历史请求序列已耗尽
+
+======================================================================
+FAIL: test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='bool total + data 非数组')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 279, in test_check_order_precedence_for_combined_errors
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"检查顺序（{label}）", payload, expected_total, expected
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'bad_data', 1) != (False, 'total_bool', None)
+
+First differing element 1:
+'bad_data'
+'total_bool'
+
+- (False, 'bad_data', 1)
++ (False, 'total_bool', None) : 检查顺序（bool total + data 非数组）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='str total + data 非数组')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 279, in test_check_order_precedence_for_combined_errors
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"检查顺序（{label}）", payload, expected_total, expected
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'bad_data', 3) != (False, 'total_string', None)
+
+First differing element 1:
+'bad_data'
+'total_string'
+
+- (False, 'bad_data', 3)
++ (False, 'total_string', None) : 检查顺序（str total + data 非数组）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='首页空页 + expected 不同')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 279, in test_check_order_precedence_for_combined_errors
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"检查顺序（{label}）", payload, expected_total, expected
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'total_changed', 3) != (False, 'empty_first_page', 3)
+
+First differing element 1:
+'total_changed'
+'empty_first_page'
+
+- (False, 'total_changed', 3)
++ (False, 'empty_first_page', 3) : 检查顺序（首页空页 + expected 不同）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_check_order_precedence_for_combined_errors (history_quality.test_history_quality.HistoryValidationSampleTests.test_check_order_precedence_for_combined_errors) (case='首页行数超总数 + expected 不同')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 279, in test_check_order_precedence_for_combined_errors
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"检查顺序（{label}）", payload, expected_total, expected
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'total_changed', 1) != (False, 'rows_exceed_total', 1)
+
+First differing element 1:
+'total_changed'
+'rows_exceed_total'
+
+- (False, 'total_changed', 1)
++ (False, 'rows_exceed_total', 1) : 检查顺序（首页行数超总数 + expected 不同）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_03_total_bool_true (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_03_total_bool_true)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 102, in test_sample_03_total_bool_true
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #3（total 为布尔 true）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_bool", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 1) != (False, 'total_bool', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 1)
++ (False, 'total_bool', None) : 样本 #3（total 为布尔 true）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_04_total_string (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_04_total_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 110, in test_sample_04_total_string
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #4（total 为字符串）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_string", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 3) != (False, 'total_string', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 3)
++ (False, 'total_string', None) : 样本 #4（total 为字符串）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_05_total_negative (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_05_total_negative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 118, in test_sample_05_total_negative
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #5（total 为负数）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_negative", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', -1) != (False, 'total_negative', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', -1)
++ (False, 'total_negative', None) : 样本 #5（total 为负数）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_06_total_float (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_06_total_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 126, in test_sample_06_total_float
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #6（total 为小数 3.5）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_not_int", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 3) != (False, 'total_not_int', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 3)
++ (False, 'total_not_int', None) : 样本 #6（total 为小数 3.5）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_07_empty_first_page_with_positive_total (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_07_empty_first_page_with_positive_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 134, in test_sample_07_empty_first_page_with_positive_total
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #7（total>0 而首页空）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "empty_first_page", 3),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 3) != (False, 'empty_first_page', 3)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 3)
++ (False, 'empty_first_page', 3) : 样本 #7（total>0 而首页空）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_sample_08_rows_exceed_total_on_first_page (history_quality.test_history_quality.HistoryValidationSampleTests.test_sample_08_rows_exceed_total_on_first_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 142, in test_sample_08_rows_exceed_total_on_first_page
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "样本 #8（首页行数大于总数）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "rows_exceed_total", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 1) != (False, 'rows_exceed_total', 1)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 1)
++ (False, 'rows_exceed_total', 1) : 样本 #8（首页行数大于总数）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_total_bool_false_is_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_bool_false_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 199, in test_total_bool_false_is_rejected
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        "边界（total 为布尔 false）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_bool", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 0) != (False, 'total_bool', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 0)
++ (False, 'total_bool', None) : 边界（total 为布尔 false）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='float 3.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 221, in test_total_non_int_variants_are_rejected
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"边界（total 为 {label}）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_not_int", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (True, 'ok', 3) != (False, 'total_not_int', None)
+
+First differing element 0:
+True
+False
+
+- (True, 'ok', 3)
++ (False, 'total_not_int', None) : 边界（total 为 float 3.0）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 221, in test_total_non_int_variants_are_rejected
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"边界（total 为 {label}）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_not_int", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'parse_TypeError', None) != (False, 'total_not_int', None)
+
+First differing element 1:
+'parse_TypeError'
+'total_not_int'
+
+- (False, 'parse_TypeError', None)
++ (False, 'total_not_int', None) : 边界（total 为 null）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='object')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 221, in test_total_non_int_variants_are_rejected
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"边界（total 为 {label}）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_not_int", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'parse_TypeError', None) != (False, 'total_not_int', None)
+
+First differing element 1:
+'parse_TypeError'
+'total_not_int'
+
+- (False, 'parse_TypeError', None)
++ (False, 'total_not_int', None) : 边界（total 为 object）：三元组 (ok, reason, total) 不符合冻结契约
+
+======================================================================
+FAIL: test_total_non_int_variants_are_rejected (history_quality.test_history_quality.HistoryValidationSampleTests.test_total_non_int_variants_are_rejected) (total='array')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 221, in test_total_non_int_variants_are_rejected
+    self._assert_validation(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        f"边界（total 为 {label}）",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        (False, "total_not_int", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/chellyma/Documents/学习/大三学习/大三上/软件测试与质量保证/SE-Testing-Lab/tests/performance/history_quality/test_history_quality.py", line 79, in _assert_validation
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        actual,
+        ^^^^^^^
+        expected,
+        ^^^^^^^^^
+        f"{label}：三元组 (ok, reason, total) 不符合冻结契约",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (False, 'parse_TypeError', None) != (False, 'total_not_int', None)
+
+First differing element 1:
+'parse_TypeError'
+'total_not_int'
+
+- (False, 'parse_TypeError', None)
++ (False, 'total_not_int', None) : 边界（total 为 array）：三元组 (ok, reason, total) 不符合冻结契约
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.018s
+
+FAILED (failures=16, errors=6)
