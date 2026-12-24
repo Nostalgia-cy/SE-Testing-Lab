@@ -1,0 +1,48 @@
+{
+  "stage": "ready-for-human",
+  "workspace": "$WORKSPACE",
+  "tests": "tests/runner_regression",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/runner_regression",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "timeout": 180,
+  "retries": 0,
+  "runs": 2,
+  "evidence": "$WORKSPACE\\records\\sprint-3\\runner-regression",
+  "deliveries": {
+    "requirements": {
+      "$WORKSPACE\\records\\sprint-3\\runner-regression\\requirements.md": "9f406bc2fbfeead3b8a1b36d0290bb6236fa9ccb52e8000da117f3fa3e09eb8d"
+    },
+    "developer": {
+      "$WORKSPACE\\agent-team\\evidence_runner.py": "cfd560c0a5320563b3b728f788c55f532bc9f3450dd6a8d43bff3207687758fa",
+      "$WORKSPACE\\agent-team\\README.md": "670a592a545c162aca83f5257669090d38452e358c78b9c83512675e88b9b874"
+    },
+    "tester": {
+      "$WORKSPACE\\tests\\runner_regression\\regression_support.py": "c26aaf2611c1939b7fb0dec19257563bbcca73060647c5a2cd5d991a8242f7c2",
+      "$WORKSPACE\\tests\\runner_regression\\test_delivery_gates.py": "e03dd275e165bc3672d68767f2cb9102bdb2f95dbf868c58407a5b39e4a61540",
+      "$WORKSPACE\\tests\\runner_regression\\test_mode_immutability.py": "521fbe05020efff3685166f328fa4f230d370311550d620c2b2358342e76c9d1",
+      "$WORKSPACE\\tests\\runner_regression\\test_regression_failures.py": "392c0dd2daf610bb10593c223c2da5e6922d0a54fc5ebe2f593c82427bb3f9ff",
+      "$WORKSPACE\\tests\\runner_regression\\test_regression_flow.py": "156b14d4367f5371a4430aedeb465161469985dc8d2fe3d14d00957367d7121b",
+      "$WORKSPACE\\tests\\runner_regression\\test_regression_guards.py": "a9be1bf31169d50b838d2937ea0f1a5ffd734c2f05cc459c7ffb95da84e5f915",
+      "$WORKSPACE\\tests\\runner_regression\\test_tdd_compat.py": "ab5d79e69ec6cec2ec43bcd793a83394cf510ab2c1cd67081844f7b325603e3b"
+    }
+  },
+  "test_hashes": {
+    "regression_support.py": "c26aaf2611c1939b7fb0dec19257563bbcca73060647c5a2cd5d991a8242f7c2",
+    "test_delivery_gates.py": "e03dd275e165bc3672d68767f2cb9102bdb2f95dbf868c58407a5b39e4a61540",
+    "test_mode_immutability.py": "521fbe05020efff3685166f328fa4f230d370311550d620c2b2358342e76c9d1",
+    "test_regression_failures.py": "392c0dd2daf610bb10593c223c2da5e6922d0a54fc5ebe2f593c82427bb3f9ff",
+    "test_regression_flow.py": "156b14d4367f5371a4430aedeb465161469985dc8d2fe3d14d00957367d7121b",
+    "test_regression_guards.py": "a9be1bf31169d50b838d2937ea0f1a5ffd734c2f05cc459c7ffb95da84e5f915",
+    "test_tdd_compat.py": "ab5d79e69ec6cec2ec43bcd793a83394cf510ab2c1cd67081844f7b325603e3b"
+  },
+  "finalized": true
+}
